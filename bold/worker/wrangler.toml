@@ -1,0 +1,18 @@
+# Despliegue (lo hace Ian o Dugoent con su cuenta de Cloudflare; el CTO no despliega).
+#   npx wrangler kv namespace create RS_KV      -> pega el id abajo
+#   npx wrangler secret put BOLD_SECRET_KEY     -> el secreto se escribe en la terminal de Cloudflare, nunca en un chat
+#   npx wrangler secret put ADMIN_TOKEN
+# Aquí NO van llaves ni tokens.
+name = "rasca-bold"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+BOLD_ENV = "sandbox"                                  # cambiar a "production" SOLO con llaves de producción y el OK de Ian
+BOLD_API_KEY = "PENDIENTE_LLAVE_DE_IDENTIDAD_DE_PRUEBAS"  # llave de identidad (pública); la pone Dugoent
+SITE_ORIGINS = "https://ianroavilla02.github.io"
+REDIRECTION_URL = "https://ianroavilla02.github.io/rasca-salinera-web/bold/gracias.html"
+
+[[kv_namespaces]]
+binding = "RS_KV"
+id = "PENDIENTE_ID_DEL_KV"

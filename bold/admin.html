@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pagos Bold · Dugoent</title>
+<style>body{font:15px system-ui;margin:20px;background:#111;color:#eee}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:6px;text-align:left}input,button{font:inherit;padding:6px}.e{color:#7f7}.p{color:#fc6}</style></head>
+<body><h1>Pagos recibidos por Bold</h1>
+<p>Emita en Tickeo una boleta por cada fila pendiente y márquela. Datos personales: no comparta esta página.</p>
+<p><input id="tk" type="password" placeholder="Clave de Dugoent"> <button id="go">Ver pagos</button> <button id="csv">Copiar CSV</button> <span id="amb"></span></p>
+<table id="t"></table>
+<script src="config.js"></script>
+<script>
+const API = window.RS_API || "", t = document.getElementById("t"); let data = [];
+const H = () => ({ authorization: "Bearer " + document.getElementById("tk").value });
+async function cargar() {
+  const r = await fetch(API + "/api/admin/pagadas", { headers: H() });
+  if (!r.ok) { t.textContent = "Clave incorrecta"; return; }
+  const j = await r.json(); data = j.ordenes; document.getElementById("amb").textContent = j.ambiente === "production" ? "" : "[PRUEBAS]";
+  t.innerHTML = "<tr><th>Orden</th><th>Localidad</th><th>Boletas</th><th>Nombre</th><th>Cédula</th><th>Correo</th><th>Celular</th><th>Total</th><th>Estado</th></tr>";
+  for (const o of data) {
+    const tr = t.insertRow();
+    [o.id, o.producto, o.unidades, o.comprador.nombre, o.comprador.cedula, o.comprador.email, o.comprador.celular, o.amount].forEach((v) => (tr.insertCell().textContent = v));
+    const c = tr.insertCell();
+    if (o.emitida) { c.textContent = "emitida"; c.className = "e"; }
+    else { const b = document.createElement("button"); b.textContent = "Marcar emitida"; b.onclick = async () => { await fetch(API + "/api/admin/emitida", { method: "POST", headers: { ...H(), "content-type": "application/json" }, body: JSON.stringify({ id: o.id }) }); cargar(); }; c.append(b); }
+    if (o.alerta || o.pagosExtra) c.append(" ⚠ revisar");
+  }
+}
+document.getElementById("go").onclick = cargar;
+document.getElementById("csv").onclick = () => navigator.clipboard.writeText(data.filter((o) => !o.emitida).map((o) => [o.id, o.producto, o.unidades, o.comprador.nombre, o.comprador.cedula, o.comprador.email, o.comprador.celular].join("\t")).join("\n"));
+</script></body></html>
