@@ -1,0 +1,106 @@
+{
+ "evento": 46,
+ "generado": "2026-11-30T03:59:55-05:00",
+ "fuente": "api",
+ "servicio_incluido": true,
+ "personas_por_palco": 10,
+ "etapa": {
+  "nombre": "Etapa 2",
+  "proximo_cambio": "2026-12-02T00:00:00-05:00"
+ },
+ "localidades": [
+  {
+   "id": "rey",
+   "tipo": "palco",
+   "nombre": "Rey Del Chupe",
+   "personas": 10,
+   "etapa": "Etapa 2",
+   "precio_persona": 402940,
+   "precio_unidad": 4029400,
+   "siguiente": {
+    "etapa": "Precio Full",
+    "desde": "2026-12-02T00:00:00-05:00",
+    "precio_persona": 559600
+   },
+   "palcos_total": 57,
+   "palcos_libres": 40,
+   "palcos_parciales": 4,
+   "palcos_vendidos": 13,
+   "puestos_total": 570,
+   "puestos_libres": 419,
+   "ocupacion": 0.265
+  },
+  {
+   "id": "intenso",
+   "tipo": "palco",
+   "nombre": "El Intenso",
+   "personas": 10,
+   "etapa": "Etapa 2",
+   "precio_persona": 291040,
+   "precio_unidad": 2910400,
+   "siguiente": {
+    "etapa": "Precio Full",
+    "desde": "2026-12-02T00:00:00-05:00",
+    "precio_persona": 391750
+   },
+   "palcos_total": 58,
+   "palcos_libres": 35,
+   "palcos_parciales": 7,
+   "palcos_vendidos": 16,
+   "puestos_total": 580,
+   "puestos_libres": 377,
+   "ocupacion": 0.35
+  },
+  {
+   "id": "pegao",
+   "tipo": "palco",
+   "nombre": "El Pegao",
+   "personas": 10,
+   "etapa": "Etapa 2",
+   "precio_persona": 174105,
+   "precio_unidad": 1741045,
+   "siguiente": {
+    "etapa": "Precio Full",
+    "desde": "2026-12-02T00:00:00-05:00",
+    "precio_persona": 279850
+   },
+   "palcos_total": 59,
+   "palcos_libres": 16,
+   "palcos_parciales": 7,
+   "palcos_vendidos": 36,
+   "puestos_total": 590,
+   "puestos_libres": 182,
+   "ocupacion": 0.692
+  },
+  {
+   "id": "vip",
+   "tipo": "zona",
+   "nombre": "Vip",
+   "personas": 1,
+   "etapa": "Etapa 3",
+   "precio_persona": 135280,
+   "precio_unidad": 135280,
+   "siguiente": {
+    "etapa": "Precio Full",
+    "desde": "2026-12-02T00:00:00-05:00",
+    "precio_persona": 247180
+   },
+   "disponible": true
+  },
+  {
+   "id": "platino",
+   "tipo": "zona",
+   "nombre": "Platino",
+   "personas": 1,
+   "etapa": "Etapa 3",
+   "precio_persona": 90520,
+   "precio_unidad": 90520,
+   "siguiente": {
+    "etapa": "Precio Full",
+    "desde": "2026-12-02T00:00:00-05:00",
+    "precio_persona": 174445
+   },
+   "disponible": true
+  }
+ ]
+}

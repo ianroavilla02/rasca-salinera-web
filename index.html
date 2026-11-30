@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#390007">
+<title>La Rasca Salinera · 5 de diciembre · Zipaquirá</title>
+<meta name="description" content="La Rasca Salinera. Sábado 5 de diciembre en el Gran Pabellón La Fraguita, Zipaquirá. Jhonny Rivera y Jhon Alex Castaño.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E060E'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F8C000' font-family='Georgia,serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/TAN-Harmoni-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/logo-oro.webp" as="image">
+<script>
+/* Modo ligero: sin intro animada si la persona pide menos movimiento, ya la vio en esta visita o el navegador no responde (patrón de la web de Miselia).
+   «fx» = hay movimiento (los recortes entran al terminar la intro). Con «reducir movimiento» la página queda quieta y completa. */
+(function () {
+  var d = document.documentElement, q = function (m) { return window.matchMedia && matchMedia(m).matches; }, vista = false;
+  try { vista = sessionStorage.getItem("intro") === "1"; } catch (e) {}
+  var forzar = /[?&]intro\b/.test(location.search), sin = /[?&]sinintro\b/.test(location.search), quieto = q("(prefers-reduced-motion:reduce)");
+  d.classList.add(sin || (!forzar && (quieto || vista)) ? "ligero" : "anim");
+  if (!quieto) { d.classList.add("fx"); setTimeout(function () { d.classList.add("go"); }, 7000); }   /* respaldo: nada se queda escondido */
+  window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
+})();
+</script>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/pop.css">
+</head>
+<body class="pop">
+
+<div id="intro" aria-hidden="true">
+  <canvas id="polvo"></canvas>
+  <button class="in-saltar" type="button" id="saltar">Saltar</button>
+  <div class="in-centro">
+    <img src="assets/img/logo-oro.webp" alt="" width="720" height="169">
+    <div class="in-hilo"></div>
+    <p class="in-linea">Sábado 5 de diciembre · Zipaquirá</p>
+  </div>
+</div>
+
+<header class="cab" id="cab">
+  <div class="wrap">
+    <a class="marca" href="#hero" data-cfg="nombre">La Rasca Salinera</a>
+    <div class="fecha-cab"><i></i><span data-cfg="fechaCorta">Sáb. 5 dic.</span> · Zipaquirá</div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: el cartel -->
+  <section id="hero">
+    <div class="trama-fondo" aria-hidden="true"></div>
+    <div class="rayos" aria-hidden="true"></div>
+    <div class="brasas" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <h1 class="sr">La Rasca Salinera · sábado 5 de diciembre de 2026 · Zipaquirá</h1>
+        <img class="titulo-img" src="assets/img/logo-oro.webp" alt="Rasca Salinera" width="720" height="169">
+        <p class="farra"><span class="tag">Una farra pa' borrar cassete!</span></p>
+
+        <div class="duo">
+          <img class="art art-jhon" src="assets/img/jhon.webp" alt="Jhon Alex Castaño" width="696" height="732">
+          <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732">
+          <span class="nombre n-jhon tag" aria-hidden="true">Jhon Alex Castaño</span>
+          <span class="nombre n-jhonny tag" aria-hidden="true">Jhonny Rivera</span>
+          <img class="sello-bf" data-bf hidden loading="lazy" src="assets/img/sticker-bf.webp" alt="Black Friday" width="480" height="230">
+        </div>
+
+        <div class="panel">
+          <p class="bf-vigencia ticket" data-bf hidden><span data-bf-texto>Del viernes 27 al lunes 30 de noviembre</span></p>
+          <div class="bf-precios" data-bf hidden>
+            <div class="bf-caja"><span class="tag">VIP</span><b class="cifra num" id="bfp-vip">$124.000</b></div>
+            <div class="bf-caja"><span class="tag">Platino</span><b class="cifra num" id="bfp-platino">$89.900</b></div>
+          </div>
+          <p class="bf-nota" data-bf hidden>Precio final por persona · servicio incluido</p>
+          <p class="hero-fecha">Sábado 5 de diciembre</p>
+          <p class="hero-lugar"><span data-cfg="lugar.nombre"></span> · <span data-cfg="lugar.ciudadCorta"></span></p>
+          <div class="ctas" id="ctas">
+            <button class="btn btn-oro" type="button" id="btnComprar" data-abrir="dlgCompra">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.500L3 21l2-5.600A8.500 8.500 0 1 1 21 11.500Z"/><path d="M8.500 9.500c.5 2.500 2.500 4.500 5 5.500l1.500-1.300-1.800-1-.9.700a4 4 0 0 1-1.700-1.700l.7-.9-1-1.800Z" fill="currentColor" stroke="none"/></svg>
+              Compre sus boletas
+            </button>
+            <a class="btn btn-linea" id="btnWA" data-wa target="_blank" rel="noopener" href="#">Escríbanos por WhatsApp</a>
+            <button class="btn btn-linea" type="button" id="btnParticipa" data-abrir="dlgRegistro" data-sorteo hidden>Participe y gane</button>
+          </div>
+          <div class="hero-datos">
+            <div><span>Puertas</span><b class="num">5:00 p. m.</b></div>
+            <div><span>Dirección</span><b data-cfg="lugar.direccion"></b></div>
+            <div><span>Edad mínima</span><b>18 años</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa-col">
+        <div class="mapa-caja" id="mapaCaja">
+          <!-- Vista Sabana: mapa ilustrado (SVG generado por js/mapa-sabana.js) -->
+          <div class="sab" id="sab">
+            <div class="sab-cab">
+              <p class="eb">Puntos de venta</p>
+              <h2 class="sab-tit">La Sabana</h2>
+              <p class="sab-ayuda" id="sabAyuda">Toque su municipio y vea dónde comprar.</p>
+            </div>
+            <div class="escena" id="escena">
+              <noscript><p class="sab-sin">Boletas por WhatsApp: 322 204 5398.</p></noscript>
+            </div>
+            <ul class="sab-leyenda" id="sabLeyenda" aria-label="Leyenda del mapa">
+              <li><i class="lg lg-sede"></i>Sede del evento</li>
+              <li><i class="lg lg-pv"></i>Punto de venta</li>
+            </ul>
+          </div>
+
+          <!-- Vista municipio: puntos de venta y mapa de detalle -->
+          <section class="det" id="det" hidden aria-labelledby="detTit">
+            <div class="det-cab">
+              <div class="det-ico" id="detIco" aria-hidden="true"></div>
+              <button class="atras" type="button" id="detAtras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>La Sabana</button>
+              <p class="eb" id="detEb">Puntos de venta</p>
+              <h3 id="detTit" tabindex="-1"></h3>
+              <p class="det-sub" id="detSub"></p>
+            </div>
+            <div class="det-mapa" id="detMapaCaja" hidden>
+              <div id="detMapa" role="application" aria-label="Mapa de los puntos de venta del municipio"></div>
+              <div class="mapa-aviso" id="mapaAviso">Toque el mapa para moverlo</div>
+            </div>
+            <div class="det-lista" id="detLista"></div>
+          </section>
+
+          <p class="sr" id="sabVoz" role="status" aria-live="polite"></p>
+
+          <div class="mapa-info">
+            <div>
+              <strong data-cfg="lugar.nombre"></strong>
+              <p><span data-cfg="lugar.direccion"></span> · <span data-cfg="lugar.detalle"></span></p>
+            </div>
+            <div class="mapa-links">
+              <a class="btn btn-linea btn-mini" id="linkRuta" target="_blank" rel="noopener" href="#">Cómo llegar</a>
+              <a class="btn btn-linea btn-mini" id="linkWaze" target="_blank" rel="noopener" href="#">Waze</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUENTA REGRESIVA -->
+  <section class="bloque" id="cuenta-bloque">
+    <div class="wrap centro rv">
+      <p class="eb" id="cuentaEb">El precio sube</p>
+      <h2 id="cuentaTitulo">El 2 de diciembre sube el precio</h2>
+      <p class="sub" id="cuentaSub">Hoy rigen los precios de la etapa 2. Desde el miércoles 2 de diciembre, precio full.</p>
+      <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
+        <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
+        <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
+        <div class="cuenta-caja"><b id="cM">--</b><span>Min</span></div>
+        <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
+      </div>
+      <p class="cuenta-pie" id="cuentaPie"></p>
+    </div>
+  </section>
+
+  <!-- LOCALIDADES -->
+  <section class="bloque" id="boletas">
+    <div class="wrap">
+      <div class="cabeza rv">
+        <p class="eb">Boletas</p>
+        <h2>Escoja su lugar</h2>
+        <p class="sub">Precio por persona, con el servicio incluido. El palco es de 10 personas.</p>
+      </div>
+      <div class="loc-lista" id="locLista" aria-live="polite"></div>
+      <p class="loc-pie"><span id="locActualizado">Cargando precios…</span><span>Confirme el cupo por WhatsApp.</span></p>
+
+      <!-- Combo con bus: solo desde Chía y Cajicá -->
+      <div class="combo rv" id="combo">
+        <div class="combo-txt">
+          <p class="combo-tit">Combo: boleta + bus de ida y vuelta</p>
+          <p class="combo-sub">Salimos desde Chía y Cajicá y lo traemos de vuelta. Escríbanos y le armamos su combo.</p>
+        </div>
+        <div class="combo-btns" id="comboBtns"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUÁNDO Y DÓNDE -->
+  <section class="bloque" id="info">
+    <div class="wrap">
+      <div class="cabeza rv">
+        <p class="eb">Cuándo y dónde</p>
+        <h2><span data-cfg="fechaTexto"></span></h2>
+        <p class="sub"><span data-cfg="lugar.nombre"></span>, <span data-cfg="lugar.direccion"></span>, Cundinamarca. Solo mayores de 18 años.</p>
+      </div>
+      <dl class="filas rv" id="filas"></dl>
+      <ul class="notas rv" id="notas"></ul>
+      <div class="venta-fisica rv" id="ventaFisica">
+        <p class="eb">Puntos de venta física</p>
+        <div id="vfLista"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTICIPE Y GANE: oculto hasta que el sorteo tenga autorización (evento.config.js > sorteo.activo) -->
+  <section class="bloque" id="participa" data-sorteo hidden>
+    <div class="wrap">
+      <div class="participa rv">
+        <p class="eb" style="justify-content:center">Participe y gane</p>
+        <h2>Participe por 2 boletas</h2>
+        <p class="sub" style="margin-inline:auto">Regístrese con sus datos y quede en la lista de participantes. Le escribimos si resulta ganador.</p>
+        <button class="btn btn-oro" type="button" data-abrir="dlgRegistro">Quiero participar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section class="bloque" id="whatsapp">
+    <div class="wrap">
+      <div class="wa-bloque rv">
+        <p class="eb">WhatsApp</p>
+        <h2>Escríbanos y le ayudamos con su boleta</h2>
+        <p class="wa-num num" data-cfg="whatsapp.visible">322 204 5398</p>
+        <a class="btn btn-oro" data-wa target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.500L3 21l2-5.600A8.500 8.500 0 1 1 21 11.500Z"/><path d="M8.500 9.500c.5 2.500 2.500 4.500 5 5.500l1.500-1.300-1.800-1-.9.700a4 4 0 0 1-1.700-1.700l.7-.9-1-1.800Z" fill="currentColor" stroke="none"/></svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="pulep">PULEP <span data-cfg="pulep"></span> · SOLO MAYORES DE 18 AÑOS</p>
+    <p><b data-cfg="productor"></b> presenta La Rasca Salinera. El exceso de alcohol es perjudicial para la salud.</p>
+    <p><a id="linkPolitica" href="#" target="_blank" rel="noopener">Política de tratamiento de datos personales</a><span data-sorteo hidden><span id="sepBases"> · </span><a id="linkBases" href="#" target="_blank" rel="noopener">Bases de «Participe y gane»</a></span></p>
+  </div>
+</footer>
+
+<div class="fija" id="fija">
+  <button class="btn btn-oro" type="button" data-abrir="dlgCompra">Compre sus boletas</button>
+  <a class="btn btn-linea" data-wa target="_blank" rel="noopener" href="#">WhatsApp</a>
+  <button class="btn btn-linea" type="button" data-abrir="dlgRegistro" data-sorteo hidden>Participe y gane</button>
+</div>
+
+<!-- Compra: abre WhatsApp con el mensaje de la elección -->
+<dialog id="dlgCompra" aria-labelledby="tCompra">
+  <div class="dlg">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="tCompra">¿Qué boletas busca?</h2>
+    <p class="sub" style="margin:0">Escoja una y le abrimos WhatsApp con el mensaje listo. Le respondemos y le ayudamos a comprar.</p>
+    <div id="opcLista"></div>
+    <a class="btn btn-linea" id="opcLibre" target="_blank" rel="noopener" href="#">Prefiero preguntar primero</a>
+  </div>
+</dialog>
+
+<!-- Registro «Participe y gane»: oculto (ver sorteo.activo en evento.config.js) -->
+<dialog id="dlgRegistro" aria-labelledby="tReg" data-sorteo hidden>
+  <div class="dlg">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="tReg">Participe por 2 boletas</h2>
+    <form id="formReg" novalidate autocomplete="on">
+      <div id="regCampos" style="display:grid;gap:14px">
+        <label class="c">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
+        <label class="c">Correo electrónico<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
+        <label class="c">Celular (con WhatsApp)<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>
+        <label class="c">Usuario de Instagram (opcional)<input type="text" name="instagram" autocomplete="off" placeholder="@usuario"></label>
+        <div class="trampa" aria-hidden="true"><label>Sitio web<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="mayor" required><span>Soy mayor de 18 años.</span></label>
+        <p class="legal" id="legalTxt">
+          <b>Autorización de datos personales (Ley 1581 de 2012).</b> Autorizo a <span data-cfg="productor"></span>, responsable del tratamiento, para usar mi nombre, correo, celular y usuario de Instagram con una sola finalidad: registrar mi participación en «Participe y gane» y contactarme si resulto ganador para entregarme el premio. Los datos se guardan en Google (Drive y Apps Script). Tengo derecho a conocer, actualizar, rectificar y suprimir mis datos y a revocar esta autorización, como indica la <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Política de tratamiento de datos</a>.
+        </p>
+        <label class="check"><input type="checkbox" name="autoriza" required><span>Leí y autorizo el tratamiento de mis datos para esa finalidad.</span></label>
+        <label class="check"><input type="checkbox" name="novedades"><span>Opcional: también quiero recibir información de los próximos eventos de <span data-cfg="productor"></span></span></label>
+      </div>
+      <p class="msg" id="regMsg" role="status" aria-live="polite"></p>
+      <button class="btn btn-oro" type="submit" id="regEnviar">Enviar mi registro</button>
+    </form>
+  </div>
+</dialog>
+
+<div class="cookies" id="cookies" hidden>
+  <p>Usamos cookies de medición y publicidad (Meta) solo si usted las acepta.</p>
+  <div class="fila-b"><button class="btn btn-linea" type="button" id="ckNo">Rechazar</button><button class="btn btn-oro" type="button" id="ckSi">Aceptar</button></div>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
+
+<script src="evento.config.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/sabana-geo.js" defer></script>
+<script src="js/mapa-sabana.js" defer></script>
+</body>
+</html>
