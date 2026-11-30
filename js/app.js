@@ -169,24 +169,18 @@
     claveVista = claveEstado();
     var t0 = ahora(), tCambio = new Date(cambio).getTime(), tEvento = new Date(CFG.fecha).getTime();
     var alCambio = tCambio > t0, bfOn = bfVigente();
-    objetivo = bfOn ? new Date(BF.hasta).getTime() : (alCambio ? tCambio : tEvento);
+    objetivo = bfOn ? new Date(BF.hasta).getTime() : tEvento;
     var fechaCambio = new Date(tCambio).toLocaleDateString("es-CO", { timeZone: BOGOTA, weekday: "long", day: "numeric", month: "long" });
     if (bfOn) {
       var finBF = new Date(BF.hasta).toLocaleDateString("es-CO", { timeZone: BOGOTA, weekday: "long", day: "numeric", month: "long" }).replace(",", "");
       $("#cuentaEb").textContent = "Black\u00a0Friday";
       $("#cuentaTitulo").textContent = "Black\u00a0Friday termina el " + finBF;
-      $("#cuentaSub").textContent = "VIP y Platino con precio de Black\u00a0Friday hasta las 11:59 p.\u00a0m." + (alCambio ? " Los palcos suben el " + fechaCambio.replace(",", "") + "." : "");
+      if ($("#cuentaSub")) $("#cuentaSub").textContent = "VIP y Platino con precio de Black\u00a0Friday hasta las 11:59 p.\u00a0m." + (alCambio ? " Los palcos suben el " + fechaCambio.replace(",", "") + "." : "");
       $("#cuentaPie").textContent = "Cuenta regresiva hasta el fin de Black\u00a0Friday.";
-    } else if (alCambio) {
-      $("#cuentaEb").textContent = "Cambio de etapa";
-      $("#cuentaTitulo").textContent = "El " + fechaCambio.replace(/^[^,]*,\s*/, "") + " sube el precio";
-      $("#cuentaSub").textContent = "Hoy rigen los precios que ve en esta página. A partir del " + fechaCambio + ", precio full.";
-      $("#cuentaPie").textContent = "Cuenta regresiva hasta el cambio de etapa.";
     } else {
-      $("#cuentaEb").textContent = "Falta poco";
-      $("#cuentaTitulo").textContent = "La Rasca Salinera empieza en";
-      $("#cuentaSub").textContent = "Las puertas abren el " + CFG.fechaTexto.toLowerCase() + " a las 5:00 p. m.";
-      $("#cuentaPie").textContent = "";
+      $("#cuentaEb").textContent = "Sábado 5 de diciembre";
+      $("#cuentaTitulo").textContent = "Cuenta regresiva";
+      $("#cuentaPie").textContent = "Cuenta regresiva para la Rasca Salinera.";
     }
     clearInterval(cuentaTimer); tic(); cuentaTimer = setInterval(tic, 1000);
   }
