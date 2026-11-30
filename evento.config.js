@@ -60,7 +60,7 @@ window.EVENTO = {
     { id: "rey",     grupo: "palco",   nombre: "Palco Rey del Chupe", sub: "Palco de 10 personas", color: "#F8C000", msg: "un palco Rey del Chupe" },
     { id: "intenso", grupo: "palco",   nombre: "Palco El Intenso",    sub: "Palco de 10 personas", color: "#FAEED6", msg: "un palco El Intenso" },
     { id: "pegao",   grupo: "palco",   nombre: "Palco El Pegao",      sub: "Palco de 10 personas", color: "#C9573A", msg: "un palco El Pegao" },
-    { id: "vip",     grupo: "vip",     nombre: "VIP",                 sub: "Con silla",            color: "#B02C48", msg: "boletas VIP con silla" },
+    { id: "vip",     grupo: "vip",     nombre: "VIP",                 sub: "Silla por orden de llegada",            color: "#B02C48", msg: "boletas VIP (silla por orden de llegada)" },
     { id: "platino", grupo: "general", nombre: "Platino",             sub: "Entrada general",      color: "#E5C8B6", msg: "boletas de entrada general (Platino)" }
   ],
 
@@ -91,7 +91,6 @@ window.EVENTO = {
     general: "Hola, quiero comprar {que} para La Rasca Salinera del 5 de diciembre. ¿Me indican cómo hacerlo?",
     libre:   "Hola, quiero información de las boletas de La Rasca Salinera del 5 de diciembre.",
     
-    bf:      "Hola, quiero comprar {que} al precio de Black Friday ({precio} por persona) para La Rasca Salinera del 5 de diciembre. ¿Me indican cómo hacerlo?",
     
     puntoSinDireccion: "Hola, quiero comprar boletas de La Rasca Salinera del 5 de diciembre en {lugar} ({municipio}). ¿Me indican la dirección y el horario?",
     

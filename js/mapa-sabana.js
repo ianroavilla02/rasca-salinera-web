@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
   var GS = window.GS, G = window.SABANA_GEO;
@@ -7,7 +8,7 @@
   var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
   var MUN = {}; CFG.municipios.forEach(function (m) { MUN[m.id] = m; });
 
-  /* ---------- proyección (la misma de tools/generar_sabana.py) ---------- */
+  
   function proy(lat, lng) {
     var kx = 111.32 * Math.cos(P.lat0 * Math.PI / 180), ky = 110.57, x = (lng - P.lng0) * kx, y = (P.lat0 - lat) * ky;
     var u = x * Math.cos(P.rot) - y * Math.sin(P.rot), v = x * Math.sin(P.rot) + y * Math.cos(P.rot);
@@ -21,32 +22,32 @@
     return "#" + ("000000" + o.toString(16)).slice(-6);
   }
 
-  /* ---------- colores de las caras superiores: [base, resaltado] ---------- */
+  
   var M1 = ["#5C1623", "#8A3A1E"], M2 = ["#6A1B28", "#93401F"], T1 = ["#702A15", "#9C5A1E"], T2 = ["#7C3315", "#A5621F"];
   var COL = { zipaquira: ["#A97414", "#D9A21F"], cogua: M1, nemocon: T1, gachancipa: M2, tocancipa: T2, sopo: M1, cajica: T1, chia: M2, tabio: M1, tenjo: T2, cota: M2 };
-  /* ajuste fino del ícono y del rótulo por municipio: [dx, dy del ícono, escala, dx, dy del rótulo] */
+  
   var AJ = {
     zipaquira: [-40, -8, 2.2, 8, 8], cogua: [96, -2, 1.7, 0, 8], nemocon: [-14, 2, 1.7, -34, 8], gachancipa: [2, 0, 1.55, 16, 10],
     tocancipa: [-4, 6, 1.6, -8, 8], sopo: [4, 2, 1.7, 0, 8], cajica: [0, -2, 1.6, 0, 8], chia: [-4, 2, 1.7, 0, 8],
     tabio: [0, 0, 1.65, 0, 8], tenjo: [-6, 8, 1.7, 0, 8], cota: [0, -2, 1.5, 0, 8]
   };
-  /* densidad de edificios y árboles por municipio: [edificios, árboles] */
+  
   var DENS = { zipaquira: [16, 4], cogua: [3, 12], nemocon: [6, 6], gachancipa: [5, 6], tocancipa: [8, 4], sopo: [9, 6], cajica: [11, 4], chia: [15, 4], tabio: [6, 10], tenjo: [4, 13], cota: [9, 6] };
 
 
-  /* ---------- piezas isométricas para los íconos (base = (0,0), crece hacia arriba) ---------- */
+  
   function at(c) { return c.charAt(0) === "#" ? 'fill="' + c + '"' : 'class="' + c + '"'; }
-  function bx(cx, cy, a, b, h, k) {                       /* caja: centro de la huella (cx,cy), medios lados a (derecha) y b (izquierda). k = clases o colores #hex */
+  function bx(cx, cy, a, b, h, k) {                       
     var x = cx - (a - b), y = cy - (a + b) / 2, v0 = [x, y], v1 = [x + 2 * a, y + a], v3 = [x - 2 * b, y + b], v2 = [x + 2 * a - 2 * b, y + a + b];
     return '<path ' + at(k[1]) + ' d="M' + pt(v3) + 'L' + pt(v2) + 'L' + pt(v2, h) + 'L' + pt(v3, h) + 'z"/>' +
       '<path ' + at(k[2]) + ' d="M' + pt(v2) + 'L' + pt(v1) + 'L' + pt(v1, h) + 'L' + pt(v2, h) + 'z"/>' +
       '<path ' + at(k[0]) + ' d="M' + pt(v0, h) + 'L' + pt(v1, h) + 'L' + pt(v2, h) + 'L' + pt(v3, h) + 'z"/>';
   }
-  function pir(cx, cy, a, b, h0, h1, k) {                  /* techo en pirámide sobre una caja de altura h0 */
+  function pir(cx, cy, a, b, h0, h1, k) {                  
     var x = cx - (a - b), y = cy - (a + b) / 2, v1 = [x + 2 * a, y + a], v3 = [x - 2 * b, y + b], v2 = [x + 2 * a - 2 * b, y + a + b], A = [cx, cy - h1];
     return '<path class="' + k[0] + '" d="M' + pt(v3, h0) + 'L' + pt(v2, h0) + 'L' + pt(A) + 'z"/><path class="' + k[1] + '" d="M' + pt(v2, h0) + 'L' + pt(v1, h0) + 'L' + pt(A) + 'z"/>';
   }
-  function cil(cx, cy, r, h, k) {                          /* cilindro: lado claro + mitad oscura + tapa */
+  function cil(cx, cy, r, h, k) {                          
     var ry = r / 2;
     return '<path class="' + k[0] + '" d="M' + (cx - r) + ',' + cy + 'L' + (cx - r) + ',' + (cy - h) + 'L' + (cx + r) + ',' + (cy - h) + 'L' + (cx + r) + ',' + cy + 'A' + r + ',' + ry + ' 0 0 1 ' + (cx - r) + ',' + cy + 'z"/>' +
       '<path class="' + k[1] + '" d="M' + cx + ',' + (cy + ry) + 'L' + cx + ',' + (cy - h + ry) + 'L' + (cx + r) + ',' + (cy - h) + 'L' + (cx + r) + ',' + cy + 'A' + r + ',' + ry + ' 0 0 1 ' + cx + ',' + (cy + ry) + 'z"/>' +
@@ -63,49 +64,49 @@
   }
   var L1 = ["k1", "k2", "k3"], C1 = ["kc", "kcd", "kcr"], BG = ["bg1", "bg2", "bg3"];
   var ICO = {
-    zipaquira: function () {                              /* Catedral de Sal: la montaña, la boca de la mina y la cruz iluminada */
+    zipaquira: function () {                              
       return '<circle class="halo" cx="0" cy="-30" r="44"/>' +
         '<path class="k2" d="M-38,0L-2,-46L3,0z"/><path class="k3" d="M3,0L-2,-46L40,0z"/><path class="k1" d="M-38,0L-2,-46L-12,-18L-24,-8z" opacity=".5"/>' +
         '<path class="kd" d="M-9,0V-11A9,9 0 0 1 9,-11V0z"/><path class="kg" d="M-5,0V-10A5,5 0 0 1 5,-10V0z" opacity=".9"/>' +
         '<path class="kg" d="M-2.2,-18V-64h4.4V-18z"/><path class="kg" d="M-11,-52v-4.6h22v4.6z"/><path class="k4" d="M-0.8,-20V-62h1.6V-20z"/>' +
         '<path class="kc" d="M-42,4l-4,-7l4,-5l4,5zM-27,6l-3,-5l3,-4l3,4zM37,4l-4,-6l4,-5l4,5z"/>';
     },
-    cajica: function () {                                 /* iglesia del parque con su campanario */
+    cajica: function () {                                 
       return bx(5, -5, 8, 6, 13, L1) + pir(5, -5, 8, 6, 13, 23, L1) + bx(-11, -3, 4, 4, 28, L1) + pir(-11, -3, 4, 4, 28, 42, L1) +
         '<path class="kg" d="M-11.8,-43v-9h1.6v9zM-14,-48.5h6v1.6h-6z"/><path class="kd" d="M-14,0v-7a2.6,2.6 0 0 1 5.2,0v3.5z" opacity=".8"/>';
     },
-    chia: function () {                                   /* la luna de Chía */
+    chia: function () {                                   
       return '<circle class="halo" cx="0" cy="-40" r="34"/>' + bx(0, -4, 7, 7, 7, L1) +
         '<circle class="kc" cx="0" cy="-34" r="19" mask="url(#lunaM)"/><circle class="k4" cx="-8" cy="-28" r="1.8" opacity=".9"/>';
     },
-    sopo: function () {                                   /* lácteos: silos y planta */
+    sopo: function () {                                   
       return bx(4, 4, 12, 5, 9, L1) + cil(-10, -3, 7.5, 26, L1) + cil(8, -5, 6.5, 20, L1) + '<path class="kg" d="M-17.5,-17h15v2.6h-15z" opacity=".8"/>';
     },
-    tocancipa: function () {                              /* el autódromo: pista, bandera y tribuna */
+    tocancipa: function () {                              
       return '<ellipse cx="0" cy="-3" rx="37" ry="16" fill="#2A0A0C"/><ellipse cx="0" cy="-3" rx="26" ry="9" style="fill:var(--c)"/>' +
         '<ellipse cx="0" cy="-3" rx="31.5" ry="12.5" fill="none" stroke="#F8C000" stroke-width="1.6" stroke-dasharray="5 4"/>' +
         bx(-28, -14, 2.4, 9, 6, L1) + '<path class="kc" d="M24,-2V-34"  stroke="#E5C8B6" stroke-width="1.6" fill="none"/><path class="kg" d="M24,-34h14v9h-14z"/><path class="kd" d="M24,-34h7v4.5h-7zM31,-29.5h7v4.5h-7z"/>';
     },
-    gachancipa: function () {                             /* casa de campo */
+    gachancipa: function () {                             
       return bx(0, -3, 9, 7, 10, L1) + pir(0, -3, 9, 7, 10, 25, L1) + '<path class="kd" d="M-9,-4v-8h5v9z" opacity=".75"/>' + arbol(-26, 2, .9) + arbol(24, 3, .75);
     },
-    cogua: function () {                                  /* páramo, pinos y embalse */
+    cogua: function () {                                  
       return '<path class="k2" d="M-34,0L-8,-42L6,0z"/><path class="k3" d="M6,0L-8,-42L22,0z"/><path class="k2" d="M2,0L16,-26L34,0z"/><path class="k3" d="M10,0L16,-26L34,0z" opacity=".8"/>' +
         '<path class="k4" d="M-8,-42L-3,-32L-8,-35L-12,-30z" opacity=".8"/><ellipse class="kcd" cx="-2" cy="6" rx="16" ry="5.5"/><ellipse class="kg" cx="-2" cy="5.5" rx="11" ry="3.2" opacity=".55"/>' +
         '<path class="k1" d="M-30,2l4,-16l4,16z"/><path class="k1" d="M26,5l3.5,-14l3.5,14z"/>';
     },
-    nemocon: function () {                                /* mina de sal: cristales */
+    nemocon: function () {                                
       return '<circle class="halo" cx="2" cy="-18" r="34"/>' + cristal(-12, 3, 6.5, 16) + cristal(5, 5, 9, 30) + cristal(19, 0, 5, 11) + cristal(-24, 6, 4, 7);
     },
-    tabio: function () {                                  /* termales */
+    tabio: function () {                                  
       return '<ellipse class="kcr" cx="0" cy="0" rx="25" ry="11.5"/><ellipse class="kcd" cx="0" cy="-2" rx="25" ry="11.5"/><ellipse class="kg" cx="0" cy="-3" rx="19" ry="8" opacity=".92"/><ellipse class="k4" cx="-6" cy="-5" rx="7" ry="2.2" opacity=".6"/>' +
         '<path d="M-7,-8c-5,-7 5,-11 0,-19c-4,-6 3,-9 1,-14M5,-9c-5,-7 5,-11 0,-18c-4,-5 3,-9 1,-13" fill="none" stroke="#FFF1B8" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>';
     },
-    tenjo: function () {                                  /* hacienda: cultivos y establo */
+    tenjo: function () {                                  
       return '<path class="k3" d="M10,-12L36,0L10,12L-16,0z" opacity=".55"/><path class="kg" d="M1,-8L25,4M9,-12L33,0M-5,-4L19,8" stroke="#F8C000" stroke-width="2" opacity=".8"/>' +
         bx(-14, -4, 7, 6, 9, L1) + pir(-14, -4, 7, 6, 9, 20, L1) + arbol(24, -2, .8);
     },
-    cota: function () {                                   /* invernadero y flores */
+    cota: function () {                                   
       return bx(0, -4, 11, 6, 9, ["kc", "kcd", "kcr"]) + pir(0, -4, 11, 6, 9, 20, ["kc", "kcd"]) + '<path class="k4" d="M-8,-9L2,-16" stroke="#FFF1B8" stroke-width="1.4" opacity=".7"/>' +
         '<circle class="kg" cx="-18" cy="7" r="2.4"/><circle class="k3" cx="-10" cy="10" r="2.4"/><circle class="kg" cx="0" cy="12" r="2.4"/><circle class="k2" cx="10" cy="10" r="2.4"/><circle class="kg" cx="19" cy="7" r="2.4"/>';
     }
@@ -113,7 +114,7 @@
   var PIN_EVENTO = '<path class="pin-e" d="M0,0C-4,-11 -16,-19 -16,-32A16,16 0 1 1 16,-32C16,-19 4,-11 0,0z"/><circle cx="0" cy="-32" r="6.5" fill="#2A0A0C"/>';
   var PIN_VENTA = '<path class="pin-v" d="M0,0C-3,-8 -11,-14 -11,-23A11,11 0 1 1 11,-23C11,-14 3,-8 0,0z"/><circle cx="0" cy="-23" r="4.2" fill="#2A0A0C"/>';
 
-  /* ---------- geometría por municipio ---------- */
+  
   function datosCelda(id) {
     var g = G.mun[id], p = g.p, n = p.length / 2, pts = [], i, cx = 0, cy = 0;
     for (i = 0; i < n; i++) { pts.push([p[2 * i], p[2 * i + 1]]); cx += p[2 * i]; cy += p[2 * i + 1]; }
@@ -144,7 +145,7 @@
   });
   ORDEN.sort(function (a, b) { return a.cy - b.cy; });
 
-  /* ---------- edificios y árboles de relleno (determinista) ---------- */
+  
   function rng(sem) {
     var a = 0, i; for (i = 0; i < sem.length; i++) a = (a * 31 + sem.charCodeAt(i)) >>> 0;
     return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -182,12 +183,12 @@
     return o + '</g>';
   }
 
-  /* ---------- puntos de venta visibles por municipio ---------- */
+  
   function porMunicipio() {
     var o = {}; GS.puntosVisibles().forEach(function (p) { (o[p.municipio] = o[p.municipio] || []).push(p); }); return o;
   }
 
-  /* ---------- dibujo de la escena ---------- */
+  
   var escena = $("#escena"), ZIP = CELDAS.zipaquira, Lg = CFG.lugar;
   function dPoli(pts, dz) { return "M" + pts.map(function (p) { return pt(p, dz); }).join("L") + "z"; }
   function dLados(c) { return c.lados.map(function (l) { return "M" + pt(l.a) + "L" + pt(l.b) + "L" + pt(l.b, c.z) + "L" + pt(l.a, c.z) + "z"; }).join(""); }
@@ -205,7 +206,7 @@
       '<filter id="fSombra" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur stdDeviation="8"/></filter></defs>';
     s += '<rect width="' + W + '" height="' + H + '" fill="url(#gFondo)"/><rect width="' + W + '" height="' + H + '" fill="url(#pCalles)"/>';
 
-    /* cerros orientales (decorado: al sureste, hacia La Calera) */
+    
     s += '<g class="cerros" aria-hidden="true">';
     [[800, 880, 1.2], [865, 905, .9], [735, 912, .85], [900, 830, .7], [690, 860, .6]].forEach(function (c) {
       var x = c[0], y = c[1], k = c[2];
@@ -213,10 +214,10 @@
     });
     s += '</g>';
 
-    /* sombras */
+    
     s += '<g filter="url(#fSombra)" opacity=".6">' + ORDEN.map(function (c) { return '<path fill="#000" d="' + dPoli(c.pts, -14) + '"/>'; }).join("") + '</g>';
 
-    /* municipios, de norte a sur */
+    
     s += '<g id="celdas">';
     ORDEN.forEach(function (c) {
       var col = COL[c.id] || M1, lado1 = mezcla(col[0], "#0E0E0E", .5), lado2 = mezcla(col[0], "#0E0E0E", .68), ld = "";
@@ -240,17 +241,17 @@
     });
     s += '</g>';
 
-    /* sede del evento */
+    
     var ev = proy(Lg.lat, Lg.lng), ez = ZIP.z;
     s += '<g id="sede" transform="translate(' + f(ev[0]) + ',' + f(ev[1] - ez) + ') scale(1.55)"><ellipse class="onda" cx="0" cy="1" rx="14" ry="6"/><ellipse class="onda o2" cx="0" cy="1" rx="14" ry="6"/><ellipse class="pin-s" cx="0" cy="1" rx="9" ry="3.6"/>' + PIN_EVENTO + '</g>';
-    /* brújula */
+    
     s += '<g transform="translate(86,76)" aria-hidden="true"><circle r="34" fill="rgba(14,14,14,.55)" stroke="#EBC17D" stroke-opacity=".5" stroke-width="1.5"/><g transform="rotate(' + f(nang) + ')"><path d="M0,-27L6.5,0L-6.5,0z" fill="#F8C000"/><path d="M0,27L6.5,0L-6.5,0z" fill="#8A5A1A"/></g>' +
       '<text x="' + f(46 * Math.sin(nang * Math.PI / 180)) + '" y="' + f(-46 * Math.cos(nang * Math.PI / 180) + 10) + '" text-anchor="middle" class="nte">N</text></g>';
     s += '</svg>';
     return s;
   }
 
-  /* ---------- rótulos (botones reales) ---------- */
+  
   function pctX(x) { return (x / W * 100).toFixed(2) + "%"; }
   function pctY(y) { return (y / H * 100).toFixed(2) + "%"; }
   function etiquetas(PV) {
@@ -266,7 +267,7 @@
     return h;
   }
 
-  /* ---------- estado y eventos ---------- */
+  
   var caja = $("#mapaCaja"), sab = $("#sab"), det = $("#det"), voz = $("#sabVoz"), actual = null, PV = porMunicipio();
 
   function iniciar() {
@@ -299,7 +300,7 @@
     if (m0 && MUN[m0]) abrir(m0, true);
   }
 
-  /* ---------- transición sabana <-> municipio ---------- */
+  
   function abrir(id, rapido) {
     if (actual) return;
     var c = CELDAS[id], m = MUN[id]; if (!c || !m) return;
@@ -327,7 +328,7 @@
     if (reducido) seguir(); else setTimeout(seguir, 220);
   }
 
-  /* ---------- vista municipio ---------- */
+  
   function vineta(id) {
     var c = COL[id] || M1, ic = ICO[id] ? ICO[id]().replace(/class="halo"/g, 'fill="url(#vHalo)"').replace(/url\(#lunaM\)/g, "url(#vLuna)") : "";
     return '<svg viewBox="-82 -118 164 150" focusable="false" style="--c:' + c[0] + '"><defs><radialGradient id="vHalo"><stop offset="0" stop-color="#F8C000" stop-opacity=".5"/><stop offset="1" stop-color="#F8C000" stop-opacity="0"/></radialGradient>' +

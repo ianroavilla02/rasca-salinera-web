@@ -1,9 +1,4 @@
-/* ============ D2-POP · CARTEL VIVO EN RECORTE POP ============
-   Se apila sobre css/estilo.css (el de la web real, sin tocar): aquí solo cambia lo visual.
-   Idea: D2 (rayos de luz, cifras condensadas, boletas con forma de entrada) con el lenguaje de las piezas aprobadas
-   (portada del anuncio oficial, post Black Friday, motions de los artistas): vino con trama de medio tono dorada,
-   recortes con contorno de papel, etiquetas champaña rotadas, panel negro con filete dorado, boleta dorada, brasas y logo oro.
-   Letras: Bebas Neue (etiquetas, titulares, horarios) y Fraunces Black (solo cifras, con plancha dorada). Todo el color vive en :root. */
+
 @font-face{font-family:"Bebas Neue";font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Fraunces Black";font-weight:900;font-style:normal;font-display:swap;src:url(../assets/fonts/fraunces-black-cifras.woff2) format("woff2")}
 :root{
@@ -19,27 +14,27 @@
 }
 html{background:var(--noir)}
 body{background:var(--vino);color:var(--champan)}
-/* grano de película, casi invisible */
+
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .num{font-variant-numeric:lining-nums tabular-nums}
 
-/* ---------- piezas del lenguaje pop ---------- */
-/* etiqueta champaña rotada */
+
+
 .tag,.eb{display:inline-block;width:max-content;max-width:100%;padding:.34em .8em .26em;background:var(--papel);color:var(--tinta);font:400 17px/1 var(--impacto);letter-spacing:.14em;text-transform:uppercase;
   border-radius:3px;transform:rotate(var(--r,-2deg));box-shadow:var(--sombra-papel)}
 .eb{display:inline-flex;justify-self:start;font-size:18px;gap:0}
 .eb::before,.centro .eb::before{display:none}
 .centro .eb{margin-inline:auto}
-/* boleta dorada con muescas a los lados */
+
 .ticket{display:block;width:max-content;max-width:100%;padding:.5em 1.5em .42em;background:var(--oro-grad);color:var(--tinta);font:400 clamp(14px,4.2vw,22px)/1.1 var(--impacto);letter-spacing:.07em;text-wrap:balance;text-transform:uppercase;text-align:center;
   -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
   filter:drop-shadow(4px 6px 5px rgba(0,0,0,.6));transform:rotate(-.6deg)}
-/* cifra crema con plancha dorada desplazada (como los precios del post) */
+
 .cifra{font:900 1em/1 var(--cifra);color:var(--champan);text-shadow:.06em .06em 0 var(--oro-vivo);font-variant-numeric:lining-nums}
 
-/* ---------- tipografía ---------- */
+
 h2{text-wrap:balance;font:400 clamp(46px,13.4vw,92px)/.94 var(--impacto);letter-spacing:.01em;text-transform:uppercase;color:var(--crema);text-shadow:.045em .05em 0 var(--cobre)}
 .sub{font-size:16px;max-width:36em}
 .cab .marca{font:400 clamp(17px,4.8vw,22px)/1 var(--harmoni);letter-spacing:.08em;color:var(--oro-vivo)}
@@ -54,24 +49,24 @@ h2{text-wrap:balance;font:400 clamp(46px,13.4vw,92px)/.94 var(--impacto);letter-
 .btn-linea:hover{background:var(--crema);color:var(--tinta)}
 .btn-mini{min-height:44px}
 .cookies .btn{min-height:44px}
-/* amarillo de marca también en el mapa */
+
 .kg,.pin-e{fill:#EBB314}.onda{stroke:#EBB314}
 
-/* ---------- hero: el cartel ---------- */
+
 #hero{position:relative;isolation:isolate;overflow:hidden;padding:72px 0 44px;
   background:radial-gradient(90% 46% at 50% 0%,#5a0510,transparent 72%),radial-gradient(80% 40% at 100% 100%,rgba(189,96,20,.38),transparent 72%),var(--vino)}
 #hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 85% at 50% 38%,transparent 52%,rgba(8,1,3,.6))}
 .hero-grid{position:relative;z-index:2}
 @media (max-width:899px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
-/* trama de medio tono en dos esquinas */
+
 .trama-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(circle,var(--oro-vivo) 1.7px,transparent 2.3px) 0 0/16px 16px;
   -webkit-mask:radial-gradient(60% 34% at 0 100%,#000,transparent 72%),radial-gradient(52% 28% at 100% 0,#000,transparent 72%);mask:radial-gradient(60% 34% at 0 100%,#000,transparent 72%),radial-gradient(52% 28% at 100% 0,#000,transparent 72%)}
-/* rayos de luz (la animación continua de D2) */
+
 .rayos{position:absolute;z-index:-1;left:50%;top:24%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,rgba(235,179,20,.1) 0 6deg,transparent 6deg 18deg);
   -webkit-mask:radial-gradient(circle,#000 0,transparent 40%);mask:radial-gradient(circle,#000 0,transparent 40%);animation:gira 200s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-/* brasas: puntos dorados que suben, una sola capa que se mueve por transform */
+
 .brasas{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);z-index:-1;pointer-events:none;opacity:.8;will-change:transform;
   background:radial-gradient(circle,rgba(255,206,90,.95) 0 2px,transparent 3.2px) 20px 30px/240px 240px,radial-gradient(circle,rgba(235,179,20,.8) 0 1.6px,transparent 2.6px) 140px 120px/240px 240px,
     radial-gradient(circle,rgba(255,226,140,.85) 0 2.4px,transparent 3.6px) 70px 190px/240px 240px,radial-gradient(circle,rgba(235,179,20,.7) 0 1.3px,transparent 2.3px) 200px 20px/240px 240px,
@@ -83,7 +78,7 @@ h2{text-wrap:balance;font:400 clamp(46px,13.4vw,92px)/.94 var(--impacto);letter-
 .farra{margin-top:2px;text-align:center}
 .farra .tag{--r:-1.6deg;font-size:clamp(15px,4.2vw,19px)}
 
-/* los dos artistas: recortes con contorno de papel; en celular sangran hasta el borde de la pantalla, como en la portada */
+
 .duo{position:relative;z-index:4;isolation:isolate;display:flex;margin:8px calc(var(--g) * -1) 0;pointer-events:none}
 .duo::before{content:"";position:absolute;z-index:-1;inset:-9% -12% 0;background:url(../assets/img/trama.webp) center top/100% auto no-repeat}
 .art{display:block;height:auto;filter:drop-shadow(5px 8px 7px rgba(0,0,0,.6))}
@@ -94,7 +89,7 @@ h2{text-wrap:balance;font:400 clamp(46px,13.4vw,92px)/.94 var(--impacto);letter-
 .n-jhonny{right:3%;bottom:40%;--r:2deg}
 .sello-bf{position:absolute;z-index:4;left:50%;bottom:-54px;width:60%;max-width:330px;height:auto;transform:translateX(-50%);filter:drop-shadow(5px 8px 7px rgba(0,0,0,.7))}
 
-/* panel negro con filete dorado, inclinado detrás del texto (el texto queda derecho) */
+
 .panel{position:relative;z-index:3;margin:-10px calc(var(--g) * -1 + 10px) 0;padding:26px 20px 22px;text-align:center}
 .panel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--noir);border-top:5px solid var(--oro-vivo);transform:rotate(.8deg);box-shadow:8px 14px 20px -6px rgba(0,0,0,.8)}
 html.bf .panel{padding-top:62px}
@@ -115,7 +110,7 @@ html.bf .hero-fecha{margin-top:14px}
 .hero-datos b[data-cfg]{white-space:normal;text-align:right}
 .hero-datos .num{font:400 24px/1 var(--impacto);letter-spacing:.04em}
 
-/* ---------- mapa: recorte de papel alrededor de la tarjeta oscura ---------- */
+
 .mapa-col{margin-top:30px;padding:9px;border-radius:18px;background:linear-gradient(180deg,#FBEBDD,#E5C8B6);box-shadow:0 18px 34px -14px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.25)}
 .mapa-caja{border:0;border-radius:11px;background:linear-gradient(180deg,#2a0a12,#150709);box-shadow:none}
 .sab{padding:20px 12px 4px}
@@ -138,7 +133,7 @@ html.bf .hero-fecha{margin-top:14px}
 .mapa-info strong{font:400 28px/1.1 var(--impacto);letter-spacing:.03em;text-transform:uppercase;color:var(--oro-vivo)}
 .mapa-info .btn-linea{border-color:var(--oro-vivo);color:var(--oro-vivo)}
 .mapa-info .btn-linea:hover{background:var(--oro-vivo);color:var(--noir)}
-/* vista de cada municipio: fichas de papel */
+
 .det h3{color:var(--oro-vivo);text-shadow:none;font-family:var(--impacto)}
 .atras{color:var(--champan)}
 .pv{background:var(--papel);color:var(--tinta);border:0;border-radius:4px;box-shadow:var(--sombra-papel)}
@@ -153,13 +148,13 @@ html.bf .hero-fecha{margin-top:14px}
 .pv.combo{background:var(--oro-grad)}
 .pv.combo .btn-oro{background:var(--noir)}
 
-/* ---------- bloques ---------- */
+
 section.bloque{padding:clamp(60px,11vw,120px) 0}
 section.bloque + section.bloque::before{display:none}
 .cabeza{gap:14px;margin-bottom:32px}
 .cabeza h2{max-width:9em}
 
-/* cuenta regresiva: franja negra, fichas como las cajas de precio del post */
+
 #cuenta-bloque{background:var(--noir);border-top:5px solid var(--oro-vivo);background-image:radial-gradient(rgba(235,179,20,.13) 1.3px,transparent 1.8px);background-size:15px 15px}
 #cuenta-bloque h2{margin:16px auto 0;max-width:10em}
 #cuenta-bloque .sub{color:var(--champan)}
@@ -170,7 +165,7 @@ section.bloque + section.bloque::before{display:none}
 .cuenta-caja:nth-child(even) span{transform:translateX(-50%) rotate(2deg)}
 .cuenta-pie{color:var(--champan);margin-top:26px}
 
-/* boletas: entradas oscuras con filete dorado, talón de color y etiqueta champaña con el nombre */
+
 #boletas{background:var(--vino);background-image:radial-gradient(rgba(0,0,0,.3) 1.4px,transparent 1.6px);background-size:14px 14px}
 .loc-lista{gap:18px}
 .loc{background:var(--boleta);color:var(--crema);border:2px solid rgba(235,179,20,.6);border-radius:10px;padding:22px 20px 20px 36px;gap:14px;
@@ -195,13 +190,13 @@ section.bloque + section.bloque::before{display:none}
 .loc .btn{background:var(--oro-vivo);color:var(--noir);box-shadow:none;border-radius:6px}
 .loc .btn:hover{background:#FFC62E;transform:translateY(-2px)}
 .loc-pie{color:var(--champan);margin-top:18px}
-/* Black Friday: la boleta lleva el sello rojo aprobado */
+
 .loc.bf{border-color:var(--oro-vivo)}
 .bf-sello{position:absolute;z-index:2;top:12px;right:14px;width:96px;height:auto;transform:rotate(3deg);filter:drop-shadow(3px 5px 5px rgba(0,0,0,.7))}
 .loc.bf .loc-id{padding-right:104px}
 .loc.bf .loc-id h3{max-width:100%}
 
-/* combo con bus: boleta dorada */
+
 .combo{position:relative;margin-top:34px;display:grid;gap:16px;padding:22px 24px 22px 36px;background:var(--oro-grad);color:var(--tinta);border-radius:8px;transform:rotate(-.5deg);
   -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 11px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
@@ -211,7 +206,7 @@ section.bloque + section.bloque::before{display:none}
 .combo-btns .btn-oro{background:var(--noir);color:var(--oro-vivo);flex:1 1 130px}
 .combo-btns .btn-oro:hover{background:#000}
 
-/* cuándo y dónde: panel negro, horarios en cifras grandes */
+
 #info{background:var(--vino-2);border-top:5px solid var(--cobre);color:var(--champan)}
 #info h2{color:var(--crema)}
 #info .sub{color:var(--champan)}
@@ -229,7 +224,7 @@ section.bloque + section.bloque::before{display:none}
 .vf small{color:#4a1018;font-weight:600;font-size:14px}
 #info .eb{margin-top:6px}
 
-/* participe y gane: oculto salvo autorización; si vuelve, queda como boleta dorada */
+
 #participa{background:var(--vino);background-image:radial-gradient(rgba(0,0,0,.3) 1.4px,transparent 1.6px);background-size:14px 14px}
 .participa{background:var(--oro-grad);color:var(--tinta);border:0;border-radius:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.8);padding:clamp(28px,6vw,56px) clamp(20px,5vw,48px)}
 .participa .eb{background:var(--noir);color:var(--oro-vivo)}
@@ -237,7 +232,7 @@ section.bloque + section.bloque::before{display:none}
 .participa .sub{color:#2a0a0c;font-weight:600}
 .participa .btn-oro{background:var(--noir);color:var(--oro-vivo);box-shadow:none}
 
-/* whatsapp: panel negro como el del post, con el número en cifra dorada */
+
 #whatsapp{background:var(--vino);background-image:radial-gradient(rgba(0,0,0,.3) 1.4px,transparent 1.6px);background-size:14px 14px}
 .wa-bloque{position:relative;z-index:0;display:grid;gap:18px;justify-items:center;text-align:center;padding:clamp(34px,7vw,60px) clamp(18px,5vw,48px)}
 .wa-bloque::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--noir);border-top:5px solid var(--oro-vivo);transform:rotate(-.7deg);box-shadow:8px 14px 20px -6px rgba(0,0,0,.8)}
@@ -248,7 +243,7 @@ footer{background:var(--noir);border-top:0}
 footer a{color:var(--oro-vivo)}
 .pulep{color:var(--oro-vivo)}
 
-/* diálogos */
+
 dialog{border:2px solid var(--oro-vivo);border-radius:10px;background:linear-gradient(180deg,#2a0a12,#150709)}
 .dlg h2{font-size:clamp(34px,9vw,46px);text-shadow:.04em .05em 0 var(--cobre)}
 .dlg .x{border-radius:6px;border:2px solid var(--champan);color:var(--champan)}
@@ -259,7 +254,7 @@ dialog{border:2px solid var(--oro-vivo);border-radius:10px;background:linear-gra
 .opc-grupo{color:var(--oro-vivo)}
 .fija{background:linear-gradient(180deg,transparent,rgba(14,14,14,.94) 38%)}
 
-/* ---------- movimiento: la entrada ocurre una vez, al terminar la intro; solo hay brasas y rayos continuos ---------- */
+
 .rv{transition:opacity .6s var(--ease),transform .6s var(--ease);transform:translateY(20px)}
 .rv.ya{transform:none}
 html.fx:not(.go) .titulo-img,html.fx:not(.go) .art,html.fx:not(.go) .nombre,html.fx:not(.go) .sello-bf,html.fx:not(.go) .farra .tag{opacity:0}
@@ -275,7 +270,7 @@ html.fx.go .sello-bf{animation:sella .55s 1.2s var(--rebote) both}
 @keyframes desde-der{from{opacity:0;transform:translateX(14%)}to{opacity:1;transform:none}}
 @keyframes pega{from{opacity:0;transform:scale(1.4) rotate(calc(var(--r,-2deg) * 2.2))}to{opacity:1;transform:rotate(var(--r,-2deg))}}
 @keyframes sella{from{opacity:0;transform:translateX(-50%) scale(2.1) rotate(-12deg)}to{opacity:1;transform:translateX(-50%)}}
-/* las etiquetas de cada bloque se «pegan» al entrar */
+
 html.fx .rv .eb{opacity:0;transform:scale(1.35) rotate(calc(var(--r,-2deg) * 2.2))}
 html.fx .rv.ya .eb{opacity:1;transform:rotate(var(--r,-2deg));transition:opacity .35s .15s,transform .5s .15s var(--rebote)}
 @media (prefers-reduced-motion:reduce){
@@ -283,14 +278,14 @@ html.fx .rv.ya .eb{opacity:1;transform:rotate(var(--r,-2deg));transition:opacity
   .rv{transform:none}
 }
 
-/* ---------- celular ancho y tableta ---------- */
+
 @media (min-width:600px){
   .duo{margin-inline:auto;max-width:560px}
   .panel{margin-inline:0}
   .titulo-img{width:min(70%,520px)}
 }
 
-/* ---------- escritorio ---------- */
+
 @media (min-width:900px){
   #hero{padding:96px 0 80px}
   .rayos{left:30%;top:36%}
@@ -328,8 +323,17 @@ html.fx .rv.ya .eb{opacity:1;transform:rotate(var(--r,-2deg));transition:opacity
   .ctas{grid-template-columns:1fr 1fr}
 }
 
-/* la etiqueta de la sede no debe tapar ni quedar tapada por el rótulo de Cogua (la geometría del mapa no se toca) */
+
 .etq-sede{margin-top:3.6cqi;margin-top:max(10px,3.6cqi)}
 @media (min-width:900px){.etq-sede{margin-left:-2.2cqi}}
 @media (max-width:520px){.etq-sede{margin-top:10px;padding-top:4px;padding-bottom:4px}}
 .etq-sede .lg-l{display:none}
+
+
+.opc .der{display:flex;align-items:center;gap:6px}
+.opc .col{text-align:right}
+.opc .pp{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--champan)}
+.precio .palco-total{color:var(--crema)}
+.opc{flex-wrap:wrap}
+.opc>span:first-child{flex:1 1 150px}
+.opc .der{flex:0 0 auto;margin-left:auto}

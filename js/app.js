@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
   var CFG = window.EVENTO, REV = !!window.REVISION;
@@ -9,16 +10,14 @@
   var get = function (o, ruta) { return ruta.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o); };
   var BOGOTA = "America/Bogota";
 
-  /* ================= reloj y Black Friday =================
-     La vigencia sale de CFG.blackFriday. El reloj es el del servidor (cabecera Date de data/disponibilidad.json) para que un celular con la hora mal puesta no muestre ni oculte el precio por error.
-     En revisión: ?ahora=2026-12-01T10:00:00-05:00 simula otra fecha. */
+  
   var BF = CFG.blackFriday || null, reloj = 0, relojFijo = false, bfEstado = false;
   if (REV) { var qa = new URLSearchParams(location.search).get("ahora"); if (qa && !isNaN(new Date(qa).getTime())) { reloj = new Date(qa).getTime() - Date.now(); relojFijo = true; } }
   function ahora() { return Date.now() + reloj; }
   function bfVigente() { if (!BF) return false; var t = ahora(); return t >= new Date(BF.desde).getTime() && t <= new Date(BF.hasta).getTime(); }
   function precioBF(loc) { return bfVigente() && BF.precios && BF.precios[loc.id] ? BF.precios[loc.id] : 0; }
 
-  /* ================= 5 eventos ================= */
+  
   var PERMITIDOS = { visit: 1, lead: 1, conversion: 1, revenue: 1, source: 1 };
   var utm = (function () {
     var q = new URLSearchParams(location.search), o = {};
@@ -39,15 +38,14 @@
     if (pixelListo && consentimiento && window.fbq) { try { window.fbq("trackCustom", nombre, datos || {}); } catch (e) {} }
     if (REV) console.log("[evento]", nombre, p);
   }
-  /* conversion y revenue NO salen de esta página: la venta se cierra en WhatsApp. Quedan listas para quien registre la venta
-     (por ejemplo una página de confirmación o la lectura de la hoja de ventas): GSEventos.conversion({localidad, boletas}); GSEventos.revenue({valor}) */
+  
   window.GSEventos = {
     visit: function (x) { emitir("visit", x); }, lead: function (x) { emitir("lead", x); }, source: function (x) { emitir("source", x); },
     conversion: function (x) { emitir("conversion", x); },
     revenue: function (x) { emitir("revenue", Object.assign({ moneda: "COP" }, x || {})); }
   };
 
-  /* ================= píxel (solo si hay ID y la persona acepta) ================= */
+  
   function cargarPixel() {
     if (!CFG.pixelId || pixelListo) return;
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
@@ -63,10 +61,10 @@
     $("#ckNo").onclick = function () { try { localStorage.setItem("ck_meta", "no"); } catch (e) {} caja.hidden = true; };
   })();
 
-  /* ================= «Participe y gane»: oculto salvo autorización (CFG.sorteo.activo) ================= */
+  
   if (CFG.sorteo && CFG.sorteo.activo) $$("[data-sorteo]").forEach(function (e) { e.hidden = false; });
 
-  /* ================= Black Friday en pantalla (todo lo que lleva data-bf) ================= */
+  
   function pintarBF() {
     var on = bfVigente(); bfEstado = on;
     d.classList.toggle("bf", on);
@@ -77,7 +75,7 @@
   }
   pintarBF();
 
-  /* ================= textos desde la configuración ================= */
+  
   $$("[data-cfg]").forEach(function (el) { var v = get(CFG, el.getAttribute("data-cfg")); if (v != null) el.textContent = v; });
   $("#linkPolitica").href = $("#linkPolitica2").href = CFG.politicaUrl || "#";
   if (CFG.basesUrl) { $("#linkBases").href = CFG.basesUrl; } else { $("#linkBases").hidden = true; $("#sepBases").hidden = true; }
@@ -88,17 +86,17 @@
   $("#filas").innerHTML = CFG.horarios.map(function (h) { return "<div class='fila'><dt>" + esc(h.etiqueta) + "</dt><dd>" + esc(h.hora) + "</dd></div>"; }).join("");
   $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
 
-  /* ================= WhatsApp ================= */
+  
   function marca() { return "[web" + (utm.utm_content ? " · " + utm.utm_content : "") + "] "; }
   function wa(texto) { return "https://wa.me/" + CFG.whatsapp.numero + "?text=" + encodeURIComponent(marca() + texto); }
   function msgLoc(loc, bf) { return bf ? CFG.mensajes.bf.replace("{que}", loc.msg).replace("{precio}", cop(bf)) : CFG.mensajes[loc.grupo].replace("{que}", loc.msg); }
   function clicWA(producto) { return function () { emitir("lead", { tipo: "whatsapp", producto: producto }); }; }
 
-  /* ================= datos de la boletería ================= */
+  
   var DATOS = null;
-  /* desde la fecha de `siguiente` (cambio de etapa) rige ese precio, sin esperar a que se regenere el JSON */
+  
   function vigente(x) {
-    if (x && x.siguiente && ahora() >= new Date(x.siguiente.desde).getTime()) return Object.assign({}, x, { precio_persona: x.siguiente.precio_persona, siguiente: null });
+    if (x && x.siguiente && ahora() >= new Date(x.siguiente.desde).getTime()) return Object.assign({}, x, { precio_persona: x.siguiente.precio_persona, precio_unidad: x.siguiente.precio_unidad || x.precio_unidad, siguiente: null });
     return x;
   }
   function claveEstado() {
@@ -115,6 +113,7 @@
     cont.innerHTML = CFG.localidades.map(function (loc, i) {
       var x = dat[loc.id], bf = precioBF(loc), val = bf || (x && x.precio_persona);
       var precio = val ? "<b class='num'>" + cop(val) + "</b><small>por persona · servicio incluido</small>" +
+        (!bf && x && x.tipo === "palco" && x.precio_unidad ? "<small class='palco-total'>Palco completo (10 personas): <span class='num'>" + cop(x.precio_unidad) + "</span></small>" : "") +
         (bf ? "<small class='luego'>Black\u00a0Friday · " + esc(BF.textoVigencia.toLowerCase()) + "</small>"
           : (x.siguiente ? "<small class='luego num'>Desde el " + new Date(x.siguiente.desde).toLocaleDateString("es-CO", { timeZone: BOGOTA, day: "numeric", month: "long" }) + ": " + cop(x.siguiente.precio_persona) + "</small>" : ""))
         : "<b>Consulte</b><small>el precio por WhatsApp</small>";
@@ -142,7 +141,7 @@
     CFG.localidades.forEach(function (loc) {
       if (loc.grupo !== ult) { html += "<p class='opc-grupo'>" + grupos[loc.grupo] + "</p>"; ult = loc.grupo; }
       var x = dat[loc.id], bf = precioBF(loc), val = bf || (x ? x.precio_persona : 0);
-      html += "<a class='opc' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'><span><b>" + esc(loc.nombre) + "</b><small>" + esc(loc.sub) + (bf ? " · Black\u00a0Friday" : "") + "</small></span><span><em class='num'>" + (val ? cop(val) : "") + "</em><span class='ir'>→</span></span></a>";
+      html += "<a class='opc' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'><span><b>" + esc(loc.nombre) + "</b><small>" + esc(loc.sub) + (!bf && x && x.tipo === "palco" && x.precio_unidad ? " · palco completo " + cop(x.precio_unidad) : "") + (bf ? " · Black\u00a0Friday" : "") + "</small></span><span class='der'><span class='col'><em class='num'>" + (val ? cop(val) : "") + "</em>" + (val ? "<small class='pp'>por persona</small>" : "") + "</span><span class='ir'>→</span></span></a>";
     });
     $("#opcLista").innerHTML = html;
     $$("#opcLista a").forEach(function (a) { a.addEventListener("click", clicWA(a.getAttribute("data-loc"))); });
@@ -163,7 +162,7 @@
       .then(function () { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); });
   }
 
-  /* ================= cuenta regresiva ================= */
+  
   var cuentaTimer = 0, objetivo = null;
   function iniciarCuenta() {
     var cambio = (DATOS && DATOS.etapa && DATOS.etapa.proximo_cambio) || CFG.cuenta.respaldoCambioEtapa;
@@ -181,7 +180,7 @@
     } else if (alCambio) {
       $("#cuentaEb").textContent = "Cambio de etapa";
       $("#cuentaTitulo").textContent = "El " + fechaCambio.replace(/^[^,]*,\s*/, "") + " sube el precio";
-      $("#cuentaSub").textContent = "Hoy rigen los precios de la " + ((DATOS && DATOS.etapa && DATOS.etapa.nombre) || "etapa vigente").toLowerCase() + ". A partir del " + fechaCambio + ", precio full.";
+      $("#cuentaSub").textContent = "Hoy rigen los precios que ve en esta página. A partir del " + fechaCambio + ", precio full.";
       $("#cuentaPie").textContent = "Cuenta regresiva hasta el cambio de etapa.";
     } else {
       $("#cuentaEb").textContent = "Falta poco";
@@ -192,18 +191,16 @@
     clearInterval(cuentaTimer); tic(); cuentaTimer = setInterval(tic, 1000);
   }
   function tic() {
-    if (claveVista !== claveEstado()) { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); return; }   /* Black Friday empezó o terminó con la página abierta */
+    if (claveVista !== claveEstado()) { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); return; }   
     if (document.hidden && cuentaTimer) return;
     var r = Math.max(0, objetivo - ahora()), s = Math.floor(r / 1000);
     var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
     $("#cD").textContent = z(dd); $("#cH").textContent = z(hh); $("#cM").textContent = z(mm); $("#cS").textContent = z(ss);
   }
 
-  /* ================= mapa de la Sabana (js/mapa-sabana.js) =================
-     Aquí solo quedan las piezas compartidas: puntos visibles, el cargador de Leaflet (mapa de detalle, se carga al elegir
-     un municipio con puntos de venta) y los helpers. El mapa ilustrado vive en js/mapa-sabana.js. */
+  
   function puntosVisibles() { return CFG.puntosVenta.filter(function (p) { return REV || !p.pendiente; }); }
-  var leafletEstado = 0, leafletCola = [];                     /* 0 sin pedir · 1 cargando · 2 listo · 3 falló */
+  var leafletEstado = 0, leafletCola = [];                     
   function cargarLeaflet(cb) {
     if (leafletEstado === 2) return cb(true);
     if (leafletEstado === 3) return cb(false);
@@ -218,18 +215,18 @@
   }
   window.GS = { CFG: CFG, REV: REV, $: $, $$: $$, esc: esc, wa: wa, emitir: emitir, puntosVisibles: puntosVisibles, cargarLeaflet: cargarLeaflet, utm: utm };
 
-  /* cómo llegar a la sede: enlaces bajo el mapa */
+  
   $("#linkRuta").addEventListener("click", function () { emitir("lead", { tipo: "como_llegar", destino: "evento", origen: "mapa" }); });
   $("#linkWaze").addEventListener("click", function () { emitir("lead", { tipo: "waze", destino: "evento", origen: "mapa" }); });
 
-  /* puntos de venta en la lista de «Cuándo y dónde» */
+  
   (function () {
     var pv = puntosVisibles(), cont = $("#vfLista");
     if (!pv.length) { $("#ventaFisica").innerHTML = ""; return; }
     cont.innerHTML = pv.map(function (p) { return "<div class='vf'><b>" + esc(p.nombre) + (p.pendiente ? "<span class='pendiente'>PENDIENTE · EJEMPLO</span>" : "") + "</b><small>" + esc(p.direccion) + "</small>" + (p.horario ? "<small>" + esc(p.horario) + "</small>" : "") + "</div>"; }).join("");
   })();
 
-  /* ================= WhatsApp directo (hero, bloque final y barra fija) y combos con bus ================= */
+  
   $$("[data-wa]").forEach(function (a) { a.href = wa(CFG.mensajes.libre); a.addEventListener("click", clicWA("consulta")); });
   (function () {
     var cb = $("#comboBtns"); if (!cb) return;
@@ -239,7 +236,7 @@
     $$("a[data-mun]", cb).forEach(function (a) { a.addEventListener("click", function () { emitir("lead", { tipo: "whatsapp", producto: "combo", origen: "boletas", municipio: a.getAttribute("data-mun") }); }); });
   })();
 
-  /* ================= diálogos ================= */
+  
   $$("[data-abrir]").forEach(function (b) {
     b.addEventListener("click", function () {
       var dlg = document.getElementById(b.getAttribute("data-abrir"));
@@ -251,14 +248,14 @@
     $$("[data-cerrar]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
   });
 
-  /* ================= registro «Participe y gane» ================= */
+  
   var form = $("#formReg"), msg = $("#regMsg");
   if (form) form.addEventListener("input", function () { if (msg.className.indexOf("error") > -1) { msg.textContent = ""; msg.className = "msg"; } });
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = Object.fromEntries(new FormData(form).entries());
     var error = function (t) { msg.textContent = t; msg.className = "msg error"; };
-    if (f.sitio) return;                                           /* trampa para bots */
+    if (f.sitio) return;                                           
     if (!f.nombre || f.nombre.trim().length < 5 || f.nombre.trim().indexOf(" ") < 0) return error("Escriba su nombre y apellido.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.correo || "").trim())) return error("Revise el correo electrónico.");
     if (!/^\+?\d[\d\s-]{8,14}$/.test((f.celular || "").trim())) return error("Revise el celular: 10 dígitos.");
@@ -280,7 +277,7 @@
       .then(listo).catch(function () { boton.disabled = false; error("No pudimos enviar su registro. Intente de nuevo en un momento."); });
   });
 
-  /* ================= intro animada ================= */
+  
   var intro = $("#intro"), introHecha = false;
   function cerrarIntro(rapido) {
     if (introHecha) return; introHecha = true;
@@ -315,12 +312,12 @@
     addEventListener("resize", ajustar);
   }
 
-  /* ================= arranque ================= */
+  
   var revelar = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("ya"); revelar.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
   $$(".rv").forEach(function (e) { revelar.observe(e); });
 
-  function comenzar() { d.classList.add("go"); /* la intro terminó: entran los recortes del hero. El mapa ya está pintado; Leaflet solo se pide al elegir un municipio */ }
-  /* barra fija de compra: aparece cuando los botones del hero salen de pantalla */
+  function comenzar() { d.classList.add("go");  }
+  
   new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#ctas"));
   addEventListener("scroll", function () { $("#cab").classList.toggle("fondo", scrollY > 30); }, { passive: true });
 
@@ -335,5 +332,5 @@
     intro.addEventListener("click", function () { cerrarIntro(true); });
     setTimeout(function () { cerrarIntro(false); }, 3600);
   } else { if (intro) intro.parentNode.removeChild(intro); comenzar(); }
-  setTimeout(function () { if (!introHecha && intro && intro.parentNode) cerrarIntro(true); }, 5500);  /* respaldo: nunca se queda trabada */
+  setTimeout(function () { if (!introHecha && intro && intro.parentNode) cerrarIntro(true); }, 5500);  
 })();

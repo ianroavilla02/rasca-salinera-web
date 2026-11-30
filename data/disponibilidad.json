@@ -1,6 +1,6 @@
 {
  "evento": 46,
- "generado": "2026-11-30T03:59:55-05:00",
+ "generado": "2026-11-30T04:15:57-05:00",
  "fuente": "api",
  "servicio_incluido": true,
  "personas_por_palco": 10,
@@ -20,7 +20,8 @@
    "siguiente": {
     "etapa": "Precio Full",
     "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 559600
+    "precio_persona": 559600,
+    "precio_unidad": 5596000
    },
    "palcos_total": 57,
    "palcos_libres": 40,
@@ -41,7 +42,8 @@
    "siguiente": {
     "etapa": "Precio Full",
     "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 391750
+    "precio_persona": 391750,
+    "precio_unidad": 3917500
    },
    "palcos_total": 58,
    "palcos_libres": 35,
@@ -62,7 +64,8 @@
    "siguiente": {
     "etapa": "Precio Full",
     "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 279850
+    "precio_persona": 279850,
+    "precio_unidad": 2798500
    },
    "palcos_total": 59,
    "palcos_libres": 16,
@@ -83,7 +86,8 @@
    "siguiente": {
     "etapa": "Precio Full",
     "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 247180
+    "precio_persona": 247180,
+    "precio_unidad": 247180
    },
    "disponible": true
   },
@@ -98,7 +102,8 @@
    "siguiente": {
     "etapa": "Precio Full",
     "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 174445
+    "precio_persona": 174445,
+    "precio_unidad": 174445
    },
    "disponible": true
   }

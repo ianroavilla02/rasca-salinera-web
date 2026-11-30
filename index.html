@@ -13,14 +13,13 @@
 <link rel="preload" href="assets/fonts/TAN-Harmoni-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/logo-oro.webp" as="image">
 <script>
-/* Modo ligero: sin intro animada si la persona pide menos movimiento, ya la vio en esta visita o el navegador no responde (patrón de la web de Miselia).
-   «fx» = hay movimiento (los recortes entran al terminar la intro). Con «reducir movimiento» la página queda quieta y completa. */
+
 (function () {
   var d = document.documentElement, q = function (m) { return window.matchMedia && matchMedia(m).matches; }, vista = false;
   try { vista = sessionStorage.getItem("intro") === "1"; } catch (e) {}
   var forzar = /[?&]intro\b/.test(location.search), sin = /[?&]sinintro\b/.test(location.search), quieto = q("(prefers-reduced-motion:reduce)");
   d.classList.add(sin || (!forzar && (quieto || vista)) ? "ligero" : "anim");
-  if (!quieto) { d.classList.add("fx"); setTimeout(function () { d.classList.add("go"); }, 7000); }   /* respaldo: nada se queda escondido */
+  if (!quieto) { d.classList.add("fx"); setTimeout(function () { d.classList.add("go"); }, 7000); }   
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
@@ -47,7 +46,7 @@
 </header>
 
 <main>
-  <!-- HERO: el cartel -->
+  
   <section id="hero">
     <div class="trama-fondo" aria-hidden="true"></div>
     <div class="rayos" aria-hidden="true"></div>
@@ -63,16 +62,9 @@
           <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732">
           <span class="nombre n-jhon tag" aria-hidden="true">Jhon Alex Castaño</span>
           <span class="nombre n-jhonny tag" aria-hidden="true">Jhonny Rivera</span>
-          <img class="sello-bf" data-bf hidden loading="lazy" src="assets/img/sticker-bf.webp" alt="Black Friday" width="480" height="230">
         </div>
 
         <div class="panel">
-          <p class="bf-vigencia ticket" data-bf hidden><span data-bf-texto>Del viernes 27 al lunes 30 de noviembre</span></p>
-          <div class="bf-precios" data-bf hidden>
-            <div class="bf-caja"><span class="tag">VIP</span><b class="cifra num" id="bfp-vip">$124.000</b></div>
-            <div class="bf-caja"><span class="tag">Platino</span><b class="cifra num" id="bfp-platino">$89.900</b></div>
-          </div>
-          <p class="bf-nota" data-bf hidden>Precio final por persona · servicio incluido</p>
           <p class="hero-fecha">Sábado 5 de diciembre</p>
           <p class="hero-lugar"><span data-cfg="lugar.nombre"></span> · <span data-cfg="lugar.ciudadCorta"></span></p>
           <div class="ctas" id="ctas">
@@ -93,7 +85,7 @@
 
       <div class="mapa-col">
         <div class="mapa-caja" id="mapaCaja">
-          <!-- Vista Sabana: mapa ilustrado (SVG generado por js/mapa-sabana.js) -->
+          
           <div class="sab" id="sab">
             <div class="sab-cab">
               <p class="eb">Puntos de venta</p>
@@ -109,7 +101,7 @@
             </ul>
           </div>
 
-          <!-- Vista municipio: puntos de venta y mapa de detalle -->
+          
           <section class="det" id="det" hidden aria-labelledby="detTit">
             <div class="det-cab">
               <div class="det-ico" id="detIco" aria-hidden="true"></div>
@@ -142,12 +134,12 @@
     </div>
   </section>
 
-  <!-- CUENTA REGRESIVA -->
+  
   <section class="bloque" id="cuenta-bloque">
     <div class="wrap centro rv">
       <p class="eb" id="cuentaEb">El precio sube</p>
       <h2 id="cuentaTitulo">El 2 de diciembre sube el precio</h2>
-      <p class="sub" id="cuentaSub">Hoy rigen los precios de la etapa 2. Desde el miércoles 2 de diciembre, precio full.</p>
+      <p class="sub" id="cuentaSub">Hoy rigen los precios que ve en esta página. Desde el miércoles 2 de diciembre, precio full.</p>
       <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
         <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
         <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
@@ -158,7 +150,7 @@
     </div>
   </section>
 
-  <!-- LOCALIDADES -->
+  
   <section class="bloque" id="boletas">
     <div class="wrap">
       <div class="cabeza rv">
@@ -169,7 +161,7 @@
       <div class="loc-lista" id="locLista" aria-live="polite"></div>
       <p class="loc-pie"><span id="locActualizado">Cargando precios…</span><span>Confirme el cupo por WhatsApp.</span></p>
 
-      <!-- Combo con bus: solo desde Chía y Cajicá -->
+      
       <div class="combo rv" id="combo">
         <div class="combo-txt">
           <p class="combo-tit">Combo: boleta + bus de ida y vuelta</p>
@@ -180,7 +172,7 @@
     </div>
   </section>
 
-  <!-- CUÁNDO Y DÓNDE -->
+  
   <section class="bloque" id="info">
     <div class="wrap">
       <div class="cabeza rv">
@@ -197,7 +189,7 @@
     </div>
   </section>
 
-  <!-- PARTICIPE Y GANE: oculto hasta que el sorteo tenga autorización (evento.config.js > sorteo.activo) -->
+  
   <section class="bloque" id="participa" data-sorteo hidden>
     <div class="wrap">
       <div class="participa rv">
@@ -209,7 +201,7 @@
     </div>
   </section>
 
-  <!-- WHATSAPP -->
+  
   <section class="bloque" id="whatsapp">
     <div class="wrap">
       <div class="wa-bloque rv">
@@ -239,7 +231,7 @@
   <button class="btn btn-linea" type="button" data-abrir="dlgRegistro" data-sorteo hidden>Participe y gane</button>
 </div>
 
-<!-- Compra: abre WhatsApp con el mensaje de la elección -->
+
 <dialog id="dlgCompra" aria-labelledby="tCompra">
   <div class="dlg">
     <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
@@ -250,7 +242,7 @@
   </div>
 </dialog>
 
-<!-- Registro «Participe y gane»: oculto (ver sorteo.activo en evento.config.js) -->
+
 <dialog id="dlgRegistro" aria-labelledby="tReg" data-sorteo hidden>
   <div class="dlg">
     <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>

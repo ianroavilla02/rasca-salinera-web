@@ -62,7 +62,8 @@ def etapas(cat):
     for s in cat.get("stages", []):
         out.append(dict(nombre=s["name"].strip(), base=Decimal(str(s["price"])), ini=al_dt(s.get("startDate"), s.get("startTime")),
                         fin=al_dt(s.get("endDate"), s.get("endTime"))))
-    out.sort(key=lambda s: s["ini"] or dt.datetime.min.replace(tzinfo=BOGOTA))
+    # desempate: a igual inicio, la etapa con fin (más específica) pesa más que la abierta (p. ej. una etapa promocional frente a «Precio Full»)
+    out.sort(key=lambda s: (s["ini"] or dt.datetime.min.replace(tzinfo=BOGOTA), 0 if s["fin"] is None else 1))
     return out
 
 
@@ -156,7 +157,7 @@ def main():
             etapa=vig["nombre"],
             precio_persona=con_servicio(vig["base"], a.recargo, personas, a.cargo),
             precio_unidad=con_servicio(vig["base"], a.recargo, 1, a.cargo),
-            siguiente=dict(etapa=sig["nombre"], desde=desde.isoformat(), precio_persona=con_servicio(sig["base"], a.recargo, personas, a.cargo)) if sig else None,
+            siguiente=dict(etapa=sig["nombre"], desde=desde.isoformat(), precio_persona=con_servicio(sig["base"], a.recargo, personas, a.cargo), precio_unidad=con_servicio(sig["base"], a.recargo, 1, a.cargo)) if sig else None,
         )
         if sig and (proximo is None or desde < proximo):
             proximo = desde

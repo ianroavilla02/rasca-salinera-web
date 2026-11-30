@@ -1,5 +1,4 @@
-/* Landing de evento · plantilla G*S. Estilo de Rasca Salinera: noche de teatro, oro y bordó.
-   Tokens medidos sobre el flyer y la capa del título (moodboard 2026-11-16). Todo el color vive en :root. */
+
 @font-face{font-family:"Marcellus";font-weight:400;font-display:swap;src:url(../assets/fonts/Marcellus-Regular.woff2) format("woff2")}
 @font-face{font-family:"TAN Harmoni";font-weight:400;font-display:swap;src:url(../assets/fonts/TAN-Harmoni-Regular.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(../assets/fonts/Montserrat-Regular.woff2) format("woff2")}
@@ -29,14 +28,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 [hidden]{display:none!important}
 
-/* ---------- tipografía ---------- */
+
 .eb{font:600 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--oro);display:flex;align-items:center;gap:12px}
 .eb::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
 h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-spacing:.01em}
 .sub{margin-top:10px;max-width:38em;color:var(--champan)}
 .num{font-variant-numeric:tabular-nums lining-nums}
 
-/* ---------- botones ---------- */
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;
   font:700 15px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s,background .2s,color .2s;white-space:nowrap}
 .btn:active{transform:scale(.98)}
@@ -47,7 +46,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .btn-mini{min-height:42px;padding:0 18px;font-size:12.5px}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* ---------- encabezado ---------- */
+
 .cab{position:fixed;inset:0 0 auto 0;z-index:30;height:58px;transition:background .3s,box-shadow .3s}
 .cab.fondo{background:rgba(14,14,14,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--filete)}
 .cab .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -55,7 +54,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .cab .fecha-cab{font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--oro-luz);display:flex;align-items:center;gap:10px;white-space:nowrap}
 .cab .fecha-cab i{width:6px;height:6px;background:var(--oro-vivo);transform:rotate(45deg);display:block}
 
-/* ---------- hero ---------- */
+
 #hero{padding:78px 0 40px}
 .hero-grid{display:grid;gap:22px}
 .hero-txt{text-align:center}
@@ -71,7 +70,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .mapa-info p{font-size:14px;color:var(--champan)}
 .mapa-links{display:flex;gap:8px;flex-wrap:wrap}
 .ruta-dato{font-size:13px;color:var(--oro);font-weight:600}
-/* mapa en tonos cálidos: el oscuro de la base se tiñe de bordó, sin gris frío */
+
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) sepia(.7) saturate(1.7) brightness(.82) contrast(1.05)}
 .leaflet-container{background:#150709;font-family:var(--sans)}
 .leaflet-control-attribution{background:rgba(14,14,14,.7)!important;color:#9c8873!important;font-size:10px}
@@ -88,7 +87,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .pin-origen{background:var(--crema);border:3px solid var(--oro-cobre)}
 @keyframes latido{0%{box-shadow:0 0 0 0 rgba(248,192,0,.55)}70%{box-shadow:0 0 0 22px rgba(248,192,0,0)}100%{box-shadow:0 0 0 0 rgba(248,192,0,0)}}
 
-/* ---------- mapa ilustrado de la Sabana ---------- */
+
 .mapa-caja{background:linear-gradient(180deg,#2A0A12,#150709)}
 .sab{padding:18px 14px 6px}
 .sab-cab{display:grid;gap:6px;padding:0 6px 6px}
@@ -126,7 +125,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .via1{fill:none;stroke:#F8C000;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 11;opacity:.95}
 .orig{fill:#FAEED6;stroke:#A5661C;stroke-width:3.5}
 #sede{pointer-events:none}
-/* rótulos: botones HTML sobre el dibujo */
+
 .mb{position:absolute;z-index:3;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:999px;
   font:400 clamp(12.5px,3.5vw,16px)/1 var(--harmoni);letter-spacing:.02em;color:var(--oro-luz);background:rgba(14,14,14,.84);border:1px solid var(--filete-fuerte);white-space:nowrap;
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 18px -8px #000;transition:background .2s,color .2s,border-color .2s,transform .25s var(--ease)}
@@ -153,7 +152,7 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .lg-pv{width:12px;height:12px;border-radius:50%;background:var(--champan);border:2px solid #2A0A0C;outline:1px solid var(--filete-fuerte)}
 .lg-via{width:24px;height:0;border-top:4px dotted var(--oro-vivo)}
 .sab-sin{padding:20px;text-align:center}
-/* vista municipio */
+
 .det{padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
 .det.entra{animation:entra .42s var(--ease)}
 .det.sale{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
@@ -182,13 +181,13 @@ h2{font:400 clamp(30px,6.2vw,52px)/1.1 var(--serif);color:var(--oro-luz);letter-
 .pv.sedepv{border-color:var(--filete-fuerte);background:linear-gradient(180deg,rgba(248,192,0,.1),rgba(14,14,14,.4))}
 .pv.vacio{border-style:dashed;border-color:var(--filete-fuerte)}
 
-/* ---------- secciones ---------- */
+
 section.bloque{padding:clamp(52px,9vw,100px) 0;position:relative}
 section.bloque + section.bloque::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(88%,520px);height:1px;
   background:linear-gradient(90deg,transparent,var(--filete-fuerte),transparent)}
 .cabeza{display:grid;gap:12px;margin-bottom:30px}
 
-/* cuenta regresiva */
+
 .cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,18px);max-width:680px;margin:6px auto 0}
 .cuenta-caja{border:1px solid var(--filete-fuerte);border-radius:var(--radio);padding:clamp(14px,3.4vw,26px) 4px;text-align:center;background:linear-gradient(180deg,var(--tarjeta-2),var(--tarjeta))}
 .cuenta-caja b{display:block;font:400 clamp(40px,11.5vw,84px)/1 var(--serif);color:var(--oro-luz);font-variant-numeric:tabular-nums lining-nums;
@@ -197,7 +196,7 @@ section.bloque + section.bloque::before{content:"";position:absolute;top:0;left:
 .cuenta-pie{text-align:center;margin-top:18px;font-size:14px}
 .centro{text-align:center}.centro .eb{justify-content:center}.centro .eb::before{display:none}.centro .sub{margin-inline:auto}
 
-/* localidades */
+
 .loc-lista{display:grid;gap:12px}
 .loc{display:grid;gap:14px;padding:18px;border-radius:var(--radio);border:1px solid var(--filete);background:linear-gradient(180deg,var(--tarjeta-2),var(--tarjeta));position:relative;overflow:hidden}
 .loc::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--oro-vivo))}
@@ -220,7 +219,7 @@ section.bloque + section.bloque::before{content:"";position:absolute;top:0;left:
 .loc-pie{margin-top:14px;font-size:12.5px;color:#a58d7e;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
 .skel{opacity:.5}
 
-/* cuándo y dónde */
+
 .filas{border-top:1px solid var(--filete-fuerte)}
 .fila{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--filete)}
 .fila dt{font:400 clamp(20px,4.6vw,28px)/1.15 var(--serif);color:var(--oro-luz)}
@@ -232,26 +231,26 @@ section.bloque + section.bloque::before{content:"";position:absolute;top:0;left:
 .vf small{color:var(--champan);font-size:13px}
 .pendiente{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:#7a1d1d;color:#fff;font:800 10px/1 var(--sans);letter-spacing:.1em;vertical-align:middle}
 
-/* participa */
+
 .participa{border:1px solid var(--filete-fuerte);border-radius:24px;padding:clamp(26px,6vw,56px);text-align:center;
   background:radial-gradient(80% 120% at 50% 0%,rgba(248,192,0,.13),transparent 60%),linear-gradient(180deg,var(--tarjeta-2),var(--tarjeta))}
 .participa h2{margin:14px 0 12px}
 .participa .btn{margin-top:22px}
 
-/* pie */
+
 footer{padding:44px 0 120px;border-top:1px solid var(--filete);font-size:13px;color:#a58d7e}
 footer .wrap{display:grid;gap:14px}
 footer b{color:var(--champan);font-weight:600}
 footer a{color:var(--oro)}
 .pulep{font:700 12px/1 var(--sans);letter-spacing:.18em;color:var(--oro)}
 
-/* barra fija de compra */
+
 .fija{position:fixed;z-index:25;left:0;right:0;bottom:0;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;
   background:linear-gradient(180deg,transparent,rgba(14,14,14,.92) 38%);transform:translateY(120%);transition:transform .35s var(--ease)}
 .fija.ver{transform:none}
 .fija .btn{flex:1 1 0;min-width:0;min-height:50px;padding:0 8px;font-size:12px;letter-spacing:.03em}
 
-/* diálogos */
+
 dialog{margin:auto;width:min(94vw,560px);max-height:92dvh;overflow:auto;border-radius:22px;border:1px solid var(--filete-fuerte);color:var(--champan);
   background:linear-gradient(180deg,#2a0a12,#150709);padding:0;overflow-x:hidden;box-shadow:0 40px 120px -20px #000}
 dialog::backdrop{background:rgba(8,2,3,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -279,11 +278,11 @@ input:focus{outline:2px solid var(--oro-vivo);outline-offset:1px}
 .trampa{position:absolute!important;left:-9999px;opacity:0;height:0;overflow:hidden}
 .nota-rev{font-size:12px;padding:8px 12px;border-radius:8px;background:#7a1d1d;color:#fff}
 
-/* aviso de cookies (solo si hay píxel) */
+
 .cookies{position:fixed;z-index:40;left:12px;right:12px;bottom:12px;max-width:560px;padding:16px;border-radius:16px;border:1px solid var(--filete-fuerte);background:#1c0a10;font-size:13px;display:grid;gap:12px}
 .cookies .fila-b{display:flex;gap:8px}.cookies .btn{min-height:42px;flex:1;padding:0 10px;font-size:12px}
 
-/* ---------- intro ---------- */
+
 #intro{position:fixed;inset:0;z-index:2000;background:#080203;display:grid;place-items:center;overflow:hidden;
   transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .6s .45s}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -298,12 +297,12 @@ input:focus{outline:2px solid var(--oro-vivo);outline-offset:1px}
 @keyframes hilo{to{width:min(70%,380px)}}
 html.ligero #intro{display:none}
 
-/* entrada suave de bloques */
+
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.ya{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-/* ---------- escritorio ---------- */
+
 @media (min-width:900px){
   #hero{padding:96px 0 70px}
   .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
