@@ -83,7 +83,6 @@
   $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
   $("#linkWaze").href = "https://waze.com/ul?ll=" + L.lat + "," + L.lng + "&navigate=yes";
 
-  $("#filas").innerHTML = CFG.horarios.map(function (h) { return "<div class='fila'><dt>" + esc(h.etiqueta) + "</dt><dd>" + esc(h.hora) + "</dd></div>"; }).join("");
   $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
 
   
