@@ -5,7 +5,7 @@ y cupo de palcos, leídos del mapa del evento en la boletería.
 Uso:   python -I tools/exportar_disponibilidad.py [--id-evento 46] [--sin-red] [--copia RUTA.json] [--salida data/disponibilidad.json]
 
 - El endpoint del mapa es público y no lleva token. La página NO lo llama directo (no trae cabeceras CORS):
-  lee el JSON que deja este script, que se vuelve a correr y a publicar cada pocos minutos.
+  lee el JSON que deja este script, que se vuelve a correr a mano antes de cada publicación (no hay tarea programada).
 - Si la API no responde, sale con error y no toca el JSON publicado.
 - Lo que sale: precios y cupo de palcos. NO salen ventas de VIP ni Platino, ni tokens, ni datos de compradores.
 - Reglas heredadas del mapa v2 aprobado: precio con servicio x1,119; precio por persona de palco = precio del palco / 10,

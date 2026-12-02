@@ -364,11 +364,6 @@
       h += '<article class="pv vacio"><div class="pv-id"><h4>Compre por WhatsApp</h4><p>Todavía no hay punto de venta física en ' + esc(nombre) + '. Escríbanos y le ayudamos a comprar sus boletas.</p></div>' +
         '<div class="pv-b"><a class="btn btn-oro btn-mini" data-lead="whatsapp" data-dest="consulta" target="_blank" rel="noopener" href="' + GS.wa(t2) + '">Escribir al ' + esc(CFG.whatsapp.visible) + '</a></div></article>';
     }
-    if (m.combo) {
-      var tc = CFG.mensajes.combo.replace("{municipio}", nombre);
-      h += '<article class="pv combo"><div class="pv-id"><h4>Combo con bus de ida y vuelta</h4><p>Boleta y bus de ida y vuelta desde ' + esc(nombre) + '. Escríbanos y le armamos su combo.</p></div>' +
-        '<div class="pv-b"><a class="btn btn-oro btn-mini" data-lead="whatsapp" data-dest="combo" target="_blank" rel="noopener" href="' + GS.wa(tc) + '">Pregunte por el combo</a></div></article>';
-    }
     var lista = $("#detLista"); lista.innerHTML = h;
     $$("a[data-lead]", lista).forEach(function (a) {
       a.addEventListener("click", function () {

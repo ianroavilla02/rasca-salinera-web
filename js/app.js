@@ -62,7 +62,7 @@
   })();
 
   
-  if (CFG.sorteo && CFG.sorteo.activo) $$("[data-sorteo]").forEach(function (e) { e.hidden = false; });
+  var PART = CFG.participe || {};
 
   
   function pintarBF() {
@@ -77,8 +77,7 @@
 
   
   $$("[data-cfg]").forEach(function (el) { var v = get(CFG, el.getAttribute("data-cfg")); if (v != null) el.textContent = v; });
-  $("#linkPolitica").href = $("#linkPolitica2").href = CFG.politicaUrl || "#";
-  if (CFG.basesUrl) { $("#linkBases").href = CFG.basesUrl; } else { $("#linkBases").hidden = true; $("#sepBases").hidden = true; }
+  $$("#linkPolitica, #linkPolitica2, #linkPolitica3").forEach(function (a) { if (CFG.politicaUrl) a.href = CFG.politicaUrl; else { a.removeAttribute("href"); a.removeAttribute("target"); a.textContent = "[POLÍTICA DE DATOS — DUGOENT]"; } });
   var L = CFG.lugar;
   $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
   $("#linkWaze").href = "https://waze.com/ul?ll=" + L.lat + "," + L.lng + "&navigate=yes";
@@ -86,7 +85,7 @@
   $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
 
   
-  function marca() { return "[web" + (utm.utm_content ? " · " + utm.utm_content : "") + "] "; }
+  function marca() { var c = utm.utm_content || ""; if (/^prueba/i.test(c) && !REV) c = ""; return "[web" + (c ? " · " + c : "") + "] "; }
   function wa(texto) { return "https://wa.me/" + CFG.whatsapp.numero + "?text=" + encodeURIComponent(marca() + texto); }
   function msgLoc(loc, bf) { return bf ? CFG.mensajes.bf.replace("{que}", loc.msg).replace("{precio}", cop(bf)) : CFG.mensajes[loc.grupo].replace("{que}", loc.msg); }
   function clicWA(producto) { return function () { emitir("lead", { tipo: "whatsapp", producto: producto }); }; }
@@ -158,7 +157,7 @@
       })
       .then(function (j) { DATOS = j; })
       .catch(function (e) { if (REV) console.warn("[datos] sin disponibilidad:", e); })
-      .then(function () { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); });
+      .then(function () { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); if (window.__regRevisar) window.__regRevisar(); });
   }
 
   
@@ -206,6 +205,10 @@
     js.onload = function () { fin(!!window.L); }; js.onerror = function () { fin(false); }; document.head.appendChild(js);
     setTimeout(function () { if (leafletEstado === 1) fin(false); }, 9000);
   }
+  if (REV) document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (a && /^(https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)|whatsapp:)/i.test(a.getAttribute("href"))) { e.preventDefault(); console.log("[revisión] WhatsApp NO se abre. URL:", a.href); window.__waUltimo = a.href; }
+  }, true);
   window.GS = { CFG: CFG, REV: REV, $: $, $$: $$, esc: esc, wa: wa, emitir: emitir, puntosVisibles: puntosVisibles, cargarLeaflet: cargarLeaflet, utm: utm };
 
   
@@ -222,11 +225,9 @@
   
   $$("[data-wa]").forEach(function (a) { a.href = wa(CFG.mensajes.libre); a.addEventListener("click", clicWA("consulta")); });
   (function () {
-    var cb = $("#comboBtns"); if (!cb) return;
-    cb.innerHTML = CFG.municipios.filter(function (m) { return m.combo; }).map(function (m) {
-      return "<a class='btn btn-oro btn-mini' data-mun='" + m.id + "' target='_blank' rel='noopener' href='" + wa(CFG.mensajes.combo.replace("{municipio}", m.nombre)) + "'>Desde " + esc(m.nombre) + "</a>";
-    }).join("");
-    $$("a[data-mun]", cb).forEach(function (a) { a.addEventListener("click", function () { emitir("lead", { tipo: "whatsapp", producto: "combo", origen: "boletas", municipio: a.getAttribute("data-mun") }); }); });
+    var b = $("#bonoBtn"); if (!b) return;
+    b.href = wa(CFG.mensajes.parqueadero);
+    b.addEventListener("click", clicWA("parqueadero"));
   })();
 
   
@@ -242,36 +243,153 @@
   });
 
   
+  // «Lista de invitados» (registro para cortesías): 3 pasos obligatorios (1 datos · 2 seguir a Dugoent · 3 seguir a GROWTH*Stars).
+  // Los pasos 2 y 3 son una DECLARACIÓN de la persona: Instagram no permite verificarlos desde la página (botón que abre el perfil + casilla «ya lo sigo»).
   var form = $("#formReg"), msg = $("#regMsg");
-  if (form) form.addEventListener("input", function () { if (msg.className.indexOf("error") > -1) { msg.textContent = ""; msg.className = "msg"; } });
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = Object.fromEntries(new FormData(form).entries());
-    var error = function (t) { msg.textContent = t; msg.className = "msg error"; };
-    if (f.sitio) return;                                           
-    if (!f.nombre || f.nombre.trim().length < 5 || f.nombre.trim().indexOf(" ") < 0) return error("Escriba su nombre y apellido.");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.correo || "").trim())) return error("Revise el correo electrónico.");
-    if (!/^\+?\d[\d\s-]{8,14}$/.test((f.celular || "").trim())) return error("Revise el celular: 10 dígitos.");
-    if (!f.mayor) return error("La participación es solo para mayores de 18 años.");
-    if (!f.autoriza) return error("Para participar necesitamos su autorización de datos.");
-    var cuerpo = { evento: CFG.slug, nombre: f.nombre.trim(), correo: f.correo.trim().toLowerCase(), celular: f.celular.replace(/[^\d+]/g, ""), instagram: (f.instagram || "").trim(),
-      autoriza_datos: "si", novedades: f.novedades ? "si" : "no", mayor_18: "si", origen: fuente, politica: CFG.politicaUrl, texto_autorizacion: $("#legalTxt").textContent.trim().slice(0, 900) };
-    var boton = $("#regEnviar"); boton.disabled = true; msg.className = "msg"; msg.textContent = "Enviando…";
-    var listo = function () {
-      emitir("lead", { tipo: "registro" });
-      $("#regCampos").hidden = true; boton.hidden = true; msg.className = "msg";
-      msg.textContent = "Listo, quedó registrado. Le escribiremos al correo o al WhatsApp que nos dejó si resulta ganador. Gracias por participar.";
-    };
-    if (!CFG.formUrl) {
-      if (REV) { console.warn("[registro] formUrl vacío (PENDIENTE). Modo revisión: se simula el envío.", cuerpo); setTimeout(function () { listo(); msg.textContent += " [Revisión: el formulario aún no está conectado; no se guardó nada.]"; }, 400); return; }
-      boton.disabled = false; return error("Por ahora no podemos recibir registros desde esta página. Escríbanos por WhatsApp al " + CFG.whatsapp.visible + ".");
-    }
-    fetch(CFG.formUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams(cuerpo) })
-      .then(listo).catch(function () { boton.disabled = false; error("No pudimos enviar su registro. Intente de nuevo en un momento."); });
-  });
+  var LOCAL = /^(localhost|127\.|\[::1\])/.test(location.hostname);                  // solo el servidor de pruebas; NUNCA ?revision
+  var RX_RECEPTOR = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+  var registro = (function () {
+    if (!form) return { revisar: function () {} };
+    var paso = 1, tAbierto = Date.now(), enviando = false;
+    var sigue = $("#regSigue"), atras = $("#regAtras"), enviar = $("#regEnviar");
 
-  
-  var intro = $("#intro"), introHecha = false;
+    // Receptor: solo una aplicación web de Google Apps Script (https://script.google.com/macros/s/…/exec). Nada más se acepta.
+    // En el servidor de pruebas (localhost / 127.x) se admite además ?form=/_mock/… (misma página, ruta local de prueba).
+    var urlForm = CFG.participe && CFG.participe.formUrl || "";
+    if (LOCAL) { var qf = new URLSearchParams(location.search).get("form"); if (qf && /^\/_mock\/[\w\-\/]*$/.test(qf)) urlForm = qf; }
+    var receptorOk = RX_RECEPTOR.test(urlForm) || (LOCAL && /^\/_mock\//.test(urlForm));
+
+    // ¿Hay algún texto entre [CORCHETES] visible (marcador sin resolver)? En producción bloquea el registro.
+    function marcadores() {
+      var t = (document.body.textContent || "").replace(/\s+/g, " ");
+      var m = t.match(/\[[^\]\s][^\]]*\]/g);
+      return m || [];
+    }
+    var avisoMarcado = false;                                               // el aviso de privacidad tiene [marcadores] o no se pudo leer
+    function disponible() { return LOCAL || (receptorOk && !!PART.igGsUrl && !!PART.igDugoentUrl && !avisoMarcado && !marcadores().length); }
+
+    var sel = $("#regMun");
+    CFG.municipios.forEach(function (m) { sel.add(new Option(m.nombre, m.id)); });
+    sel.add(new Option("Otro municipio", "otro"));
+
+    $("#igDugoent").href = PART.igDugoentUrl || "#";
+    var igGs = $("#igGs");
+    if (PART.igGsUrl) igGs.href = PART.igGsUrl;
+    else { igGs.href = "#"; igGs.removeAttribute("target"); igGs.setAttribute("aria-disabled", "true"); igGs.addEventListener("click", function (e) { e.preventDefault(); }); }
+
+    var error = function (t) { msg.textContent = t; msg.className = "msg error"; };
+    var limpiar = function () { msg.textContent = ""; msg.className = "msg"; };
+    form.addEventListener("input", function () { if (msg.className.indexOf("error") > -1) limpiar(); });
+    form.addEventListener("change", function () { if (msg.className.indexOf("error") > -1) limpiar(); });
+
+    function cerrado() { return !!(PART.cierre && ahora() >= new Date(PART.cierre).getTime()); }
+    function ocultarForm() { form.hidden = true; $("#pasos").hidden = true; $(".reg-sub").hidden = true; $("#regTit").hidden = true; }
+    function revisar() {
+      if (cerrado()) { ocultarForm(); $("#regCerrado").hidden = false; return; }
+      if (!disponible()) {                                   // todavía no se puede recibir: no se le pide nada a nadie
+        ocultarForm(); var c = $("#regCerrado"); c.hidden = false;
+        $(".listo-sello", c).textContent = "Registro próximamente";
+        $(".listo-txt", c).textContent = "Pronto abrimos el registro de la lista de invitados. Mientras tanto, las boletas están a la venta.";
+      }
+    }
+
+    function irPaso(n, mover) {
+      paso = n;
+      $$(".paso", form).forEach(function (f) { f.hidden = +f.getAttribute("data-paso") !== n; });
+      $$("#pasos li").forEach(function (li) {
+        var p = +li.getAttribute("data-p");
+        li.classList.toggle("on", p === n); li.classList.toggle("hecho", p < n);
+        if (p === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      atras.hidden = n === 1; sigue.hidden = n === 3; enviar.hidden = n !== 3;
+      limpiar();
+      if (mover) {
+        var r = $("#registro").getBoundingClientRect();
+        if (r.top < 0 || r.top > innerHeight * .5) $("#registro").scrollIntoView({ block: "start", behavior: d.classList.contains("fx") ? "smooth" : "auto" });
+        var f = $(".paso:not([hidden]) a, .paso:not([hidden]) input", form); if (f) f.focus({ preventScroll: true });
+      }
+    }
+
+    function celularValido(v) {
+      var n = String(v || "").replace(/\D/g, "");
+      if (n.length === 12 && n.indexOf("57") === 0) n = n.slice(2);
+      return /^3\d{9}$/.test(n) ? n : "";
+    }
+    function datos() { return Object.fromEntries(new FormData(form).entries()); }
+
+    function validar(n) {
+      var f = datos();
+      if (n === 1) {
+        if (!f.nombre || f.nombre.trim().length < 5 || f.nombre.trim().indexOf(" ") < 0) return "Escriba su nombre y apellido.";
+        if (!celularValido(f.celular)) return "Revise el celular: 10 dígitos, empieza por 3.";
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.correo || "").trim())) return "Revise el correo electrónico.";
+        if (!f.municipio) return "Escoja su municipio.";
+        if (!f.mayor) return "Para registrarse debe ser mayor de 18 años y aceptar las condiciones.";
+        if (!f.autoriza) return "Para registrarse necesitamos su autorización de datos.";
+      }
+      if (n === 2 && !f.sigue_dugoent) return "Siga a " + PART.igDugoent + " en Instagram y marque la casilla.";
+      if (n === 3 && !f.sigue_gs) return "Siga a " + PART.igGs + " en Instagram y marque la casilla.";
+      return "";
+    }
+
+    sigue.addEventListener("click", function () {
+      var e = validar(paso); if (e) return error(e);
+      irPaso(paso + 1, true);
+    });
+    atras.addEventListener("click", function () { irPaso(paso - 1, true); });
+
+    function terminar() {
+      ocultarForm();
+      $("#regListo").hidden = false;
+      emitir("lead", { tipo: "registro", origen: "formulario" });
+      try { $("#regListo").focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    // Envío por POST (los datos personales NO viajan en la dirección). La respuesta de Google no se puede leer desde otra página (no-cors),
+    // y el receptor responde igual haya o no un registro previo: nadie puede averiguar si un correo o celular ya está en la lista.
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (enviando) return;
+      var f = datos();
+      if (f.sitio) return;                                           // trampa de bots
+      if (cerrado()) { revisar(); return; }
+      for (var n = 1; n <= 3; n++) { var er = validar(n); if (er) { irPaso(n, true); return error(er); } }
+      if (!disponible()) { revisar(); return; }
+      var cuerpo = {
+        evento: CFG.slug, nombre: f.nombre.trim(), celular: celularValido(f.celular), correo: f.correo.trim().toLowerCase(), municipio: f.municipio,
+        mayor_18: "si", acepta_bases: "si", autoriza_datos: "si", novedades: f.novedades ? "si" : "no", sigue_dugoent: "si", sigue_gs: "si",
+        autorizacion_version: "2026-12-02", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
+        utm_content: utm.utm_content || "", utm_source: utm.utm_source || "", utm_medium: utm.utm_medium || "", utm_campaign: utm.utm_campaign || ""
+      };
+      if (!urlForm) {                                                    // solo servidor de pruebas sin receptor: se simula
+        if (LOCAL) { console.warn("[registro] sin receptor: se simula el envío (solo local).", cuerpo); terminar(); $(".listo-txt", $("#regListo")).insertAdjacentHTML("beforeend", " [Prueba local: no se guardó nada.]"); }
+        return;
+      }
+      enviando = true; enviar.disabled = true; msg.className = "msg"; msg.textContent = "Enviando…";
+      var libre = function () { enviando = false; enviar.disabled = false; };
+      fetch(urlForm, { method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", body: new URLSearchParams(cuerpo) })
+        .then(function () { libre(); terminar(); })
+        .catch(function () { libre(); error("No pudimos enviar su registro. Revise su conexión e intente de nuevo."); });
+    });
+
+    $$("[data-bases]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); var b = $("#bases"); b.open = true; b.scrollIntoView({ block: "start", behavior: "auto" }); });
+    });
+    if (location.hash === "#bases") $("#bases").open = true;
+
+    if (CFG.politicaUrl && !/^[a-z]+:/i.test(CFG.politicaUrl)) {            // aviso propio de la web: se lee y se buscan marcadores
+      fetch(CFG.politicaUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+        var doc = new DOMParser().parseFromString(t, "text/html");
+        if (/\[[^\]\s][^\]]*\]/.test((doc.body ? doc.body.textContent : "").replace(/\s+/g, " "))) { avisoMarcado = true; revisar(); }
+      }).catch(function () { avisoMarcado = true; revisar(); });
+    }
+    irPaso(1, false);
+    window.__regRevisar = revisar;
+    setTimeout(revisar, 0);                                  // después de pintar los textos de la configuración
+    return { revisar: revisar };
+  })();
+
+    var intro = $("#intro"), introHecha = false;
   function cerrarIntro(rapido) {
     if (introHecha) return; introHecha = true;
     try { sessionStorage.setItem("intro", "1"); } catch (e) {}
@@ -311,7 +429,7 @@
 
   function comenzar() { d.classList.add("go");  }
   
-  new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#ctas"));
+  new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#hero"));
   addEventListener("scroll", function () { $("#cab").classList.toggle("fondo", scrollY > 30); }, { passive: true });
 
   emitir("visit", { pagina: location.pathname });

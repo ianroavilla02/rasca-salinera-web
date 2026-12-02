@@ -1,12 +1,12 @@
 {
  "evento": 46,
- "generado": "2026-11-30T04:15:57-05:00",
+ "generado": "2026-12-02T16:33:00-05:00",
  "fuente": "api",
  "servicio_incluido": true,
  "personas_por_palco": 10,
  "etapa": {
   "nombre": "Etapa 2",
-  "proximo_cambio": "2026-12-02T00:00:00-05:00"
+  "proximo_cambio": null
  },
  "localidades": [
   {
@@ -17,19 +17,14 @@
    "etapa": "Etapa 2",
    "precio_persona": 402940,
    "precio_unidad": 4029400,
-   "siguiente": {
-    "etapa": "Precio Full",
-    "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 559600,
-    "precio_unidad": 5596000
-   },
+   "siguiente": null,
    "palcos_total": 57,
    "palcos_libres": 40,
-   "palcos_parciales": 4,
-   "palcos_vendidos": 13,
+   "palcos_parciales": 3,
+   "palcos_vendidos": 14,
    "puestos_total": 570,
-   "puestos_libres": 419,
-   "ocupacion": 0.265
+   "puestos_libres": 415,
+   "ocupacion": 0.272
   },
   {
    "id": "intenso",
@@ -39,19 +34,14 @@
    "etapa": "Etapa 2",
    "precio_persona": 291040,
    "precio_unidad": 2910400,
-   "siguiente": {
-    "etapa": "Precio Full",
-    "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 391750,
-    "precio_unidad": 3917500
-   },
+   "siguiente": null,
    "palcos_total": 58,
    "palcos_libres": 35,
-   "palcos_parciales": 7,
-   "palcos_vendidos": 16,
+   "palcos_parciales": 6,
+   "palcos_vendidos": 17,
    "puestos_total": 580,
-   "puestos_libres": 377,
-   "ocupacion": 0.35
+   "puestos_libres": 374,
+   "ocupacion": 0.355
   },
   {
    "id": "pegao",
@@ -61,19 +51,14 @@
    "etapa": "Etapa 2",
    "precio_persona": 174105,
    "precio_unidad": 1741045,
-   "siguiente": {
-    "etapa": "Precio Full",
-    "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 279850,
-    "precio_unidad": 2798500
-   },
-   "palcos_total": 59,
-   "palcos_libres": 16,
-   "palcos_parciales": 7,
-   "palcos_vendidos": 36,
-   "puestos_total": 590,
-   "puestos_libres": 182,
-   "ocupacion": 0.692
+   "siguiente": null,
+   "palcos_total": 60,
+   "palcos_libres": 12,
+   "palcos_parciales": 8,
+   "palcos_vendidos": 40,
+   "puestos_total": 600,
+   "puestos_libres": 153,
+   "ocupacion": 0.745
   },
   {
    "id": "vip",
@@ -83,12 +68,7 @@
    "etapa": "Etapa 3",
    "precio_persona": 135280,
    "precio_unidad": 135280,
-   "siguiente": {
-    "etapa": "Precio Full",
-    "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 247180,
-    "precio_unidad": 247180
-   },
+   "siguiente": null,
    "disponible": true
   },
   {
@@ -99,12 +79,7 @@
    "etapa": "Etapa 3",
    "precio_persona": 90520,
    "precio_unidad": 90520,
-   "siguiente": {
-    "etapa": "Precio Full",
-    "desde": "2026-12-02T00:00:00-05:00",
-    "precio_persona": 174445,
-    "precio_unidad": 174445
-   },
+   "siguiente": null,
    "disponible": true
   }
  ]

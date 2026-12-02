@@ -28,7 +28,7 @@ window.EVENTO = {
     { etiqueta: "Cierre", hora: "3:00 a. m." }
   ],
   notas: [
-    "Parqueadero del evento: $40.000 por toda la noche.",
+    "Bono de parqueadero: $40.000 por toda la noche.",
     "Llegue temprano: en Platino el puesto se coge llegando."
   ],
 
@@ -38,8 +38,8 @@ window.EVENTO = {
   
   municipios: [
     { id: "zipaquira",  nombre: "Zipaquirá",  lat: 5.0225, lng: -74.0046, zoom: 14, sede: true, puntoSinDireccion: "el local de los hermanos Verdugo" },
-    { id: "cajica",     nombre: "Cajicá",     lat: 4.9186, lng: -74.0278, zoom: 14, combo: true },
-    { id: "chia",       nombre: "Chía",       lat: 4.8614, lng: -74.0586, zoom: 14, combo: true },
+    { id: "cajica",     nombre: "Cajicá",     lat: 4.9186, lng: -74.0278, zoom: 14 },
+    { id: "chia",       nombre: "Chía",       lat: 4.8614, lng: -74.0586, zoom: 14 },
     { id: "sopo",       nombre: "Sopó",       lat: 4.9064, lng: -73.9411, zoom: 14 },
     { id: "tocancipa",  nombre: "Tocancipá",  lat: 4.9658, lng: -73.9136, zoom: 14 },
     { id: "gachancipa", nombre: "Gachancipá", lat: 4.9908, lng: -73.8736, zoom: 14 },
@@ -72,15 +72,29 @@ window.EVENTO = {
 
   
   
-  sorteo: { activo: false },
+  // Lista de invitados: registro para recibir cortesías el día del evento. Lo que va entre [CORCHETES] es un marcador y bloquea el registro en producción.
+  participe: {
+    activo: true,
+    // Cierre del registro: viernes 4 de diciembre, 6:00 p. m. (hora de Colombia)
+    cierre: "2026-12-04T18:00:00-05:00",
+    igDugoent: "@dugoent_producciones",
+    igDugoentUrl: "https://www.instagram.com/dugoent_producciones/",
+    igGs: "@growth.stars",
+    igGsUrl: "https://www.instagram.com/growth.stars/",
+    // Qué se entrega: sin cantidad ni localidad prometidas
+    cortesias: "Cortesías el día del evento, sin cantidad definida: pueden ser General, VIP o incluso palcos, según el público y el aforo.",
+    cierreTexto: "el viernes 4 de diciembre a las 6:00 p. m.",
+    // Avisos a quienes reciben cortesía: dos momentos
+    avisoTexto: "El viernes 4 de diciembre antes de las 7:00 p. m. y el sábado 5 desde las 8:00 a. m.",
+    // Receptor de los registros (Google Apps Script): tools/apps-script-registro.gs. Vacío = el formulario no envía.
+    formUrl: ""
+  },
 
   productor: "Dugoent Producciones S.A.S.",
   
-  politicaUrl: "https://sancormgmt-blip.github.io/rasca-salinera/politica-datos.html",
-  basesUrl: "",                                           
+  // Aviso de privacidad de la lista de invitados (página propia). Vacío = la página muestra un marcador y no recibe registros.
+  politicaUrl: "privacidad.html",
 
-  
-  formUrl: "",
   
   pixelId: "",
 
@@ -94,7 +108,7 @@ window.EVENTO = {
     
     puntoSinDireccion: "Hola, quiero comprar boletas de La Rasca Salinera del 5 de diciembre en {lugar} ({municipio}). ¿Me indican la dirección y el horario?",
     
-    combo:   "Hola, quiero el combo de boleta con bus de ida y vuelta desde {municipio} para La Rasca Salinera del 5 de diciembre. ¿Me indican cómo hacerlo?",
+    parqueadero: "Hola, quiero el bono de parqueadero toda la noche ($40.000) para La Rasca Salinera del 5 de diciembre. ¿Me indican cómo conseguirlo?",
     
     municipio: "Hola, quiero comprar boletas de La Rasca Salinera del 5 de diciembre. Estoy en {municipio}. ¿Me indican cómo hacerlo?",
     punto:     "Hola, quiero comprar boletas de La Rasca Salinera del 5 de diciembre en el punto de venta «{punto}» ({municipio}). ¿Me confirman horario y precios?"
