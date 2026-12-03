@@ -110,36 +110,32 @@
     if (DATOS) DATOS.localidades.forEach(function (l) { dat[l.id] = vigente(l); });
     cont.innerHTML = CFG.localidades.map(function (loc, i) {
       var x = dat[loc.id], bf = precioBF(loc), val = bf || (x && x.precio_persona);
-      var precio = val ? "<b class='num'>" + cop(val) + "</b><small>por persona · servicio incluido</small>" +
-        (!bf && x && x.tipo === "palco" && x.precio_unidad ? "<small class='palco-total'>Palco completo (10 personas): <span class='num'>" + cop(x.precio_unidad) + "</span></small>" : "") +
+      var precio = val ? "<b class='num'>" + cop(val) + "</b><small>por persona</small>" +
+        (!bf && x && x.tipo === "palco" && x.precio_unidad ? "<small class='palco-total'>Palco completo: <span class='num'>" + cop(x.precio_unidad) + "</span></small>" : "") +
         (bf ? "<small class='luego'>Black\u00a0Friday · " + esc(BF.textoVigencia.toLowerCase()) + "</small>"
           : (x.siguiente ? "<small class='luego num'>Desde el " + new Date(x.siguiente.desde).toLocaleDateString("es-CO", { timeZone: BOGOTA, day: "numeric", month: "long" }) + ": " + cop(x.siguiente.precio_persona) + "</small>" : ""))
-        : "<b>Consulte</b><small>el precio por WhatsApp</small>";
+        : "<b>Consulte</b><small>por WhatsApp</small>";
       var barra = "";
       if (x && x.tipo === "palco") {
-        var pct = x.palcos_total ? Math.round(x.palcos_libres / x.palcos_total * 100) : 0;
-        barra = "<div class='barra'><div class='barra-pista'><div class='barra-relleno' data-w='" + pct + "'></div></div>" +
-          "<div class='barra-txt'><span>" + (x.palcos_libres > 0 ? "Quedan <b class='num'>" + x.palcos_libres + "</b> palcos con lugar" : "<b>Palcos agotados</b>") + "</span><span class='num'>de " + x.palcos_total + "</span></div></div>";
-      } else if (x) {
-        barra = "<div class='barra'><span class='estado" + (x.disponible ? "" : " no") + "'>" + (x.disponible ? "Disponible" : "Agotado") + "</span></div>";
-      } else { barra = "<div class='barra'><span class='estado no'>Cupo por confirmar</span></div>"; }
+        barra = x.palcos_libres > 0 ? "<p class='quedan'>" + (x.palcos_libres === 1 ? "Queda <b class='num'>1</b> palco" : "Quedan <b class='num'>" + x.palcos_libres + "</b> palcos") + "</p>" : "<p class='quedan no'><b>Palcos agotados</b></p>";
+      } else if (x && !x.disponible) { barra = "<p class='quedan no'><b>Agotado</b></p>"; }
+      var sub = loc.grupo === "palco" ? "" : "<p class='sub2'>" + esc(loc.sub) + "</p>";
       return "<article class='loc rv" + (bf ? " bf" : "") + "' style='--c:" + loc.color + "'>" +
         (bf ? "<img class='bf-sello' src='assets/img/sticker-bf.webp' alt='Black Friday' width='120' height='57' loading='lazy'>" : "") +
-        "<div class='loc-cab'><div class='loc-id'><h3>" + esc(loc.nombre) + "</h3><p class='sub2'>" + esc(loc.sub) + "</p></div><div class='precio'>" + precio + "</div></div>" +
+        "<div class='loc-cab'><div class='loc-id'><h3>" + esc(loc.nombre) + "</h3>" + sub + "</div><div class='precio'>" + precio + "</div></div>" +
         barra + "<a class='btn btn-oro btn-mini' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'>Comprar por WhatsApp</a></article>";
     }).join("");
     $$("a[data-loc]", cont).forEach(function (a) { a.addEventListener("click", clicWA(a.getAttribute("data-loc"))); });
     $$(".rv", cont).forEach(function (e) { revelar.observe(e); });
-    requestAnimationFrame(function () { setTimeout(function () { $$(".barra-relleno", cont).forEach(function (b) { b.style.width = b.getAttribute("data-w") + "%"; }); }, 60); });
-    $("#locActualizado").textContent = DATOS ? "Precios y cupos actualizados el " + etiquetaFecha(DATOS.generado) : "No pudimos leer los precios en este momento. Escríbanos por WhatsApp.";
+    $("#locActualizado").textContent = DATOS ? "Precios actualizados el " + etiquetaFecha(DATOS.generado) : "No pudimos leer los precios. Escríbanos por WhatsApp.";
   }
   function pintarOpciones() {
     var dat = {}; if (DATOS) DATOS.localidades.forEach(function (l) { dat[l.id] = vigente(l); });
-    var grupos = { palco: "Palco · para 10 personas", vip: "VIP", general: "General" }, html = "", ult = "";
+    var grupos = { palco: "Palcos de 10 personas", vip: "VIP", general: "General" }, html = "", ult = "";
     CFG.localidades.forEach(function (loc) {
       if (loc.grupo !== ult) { html += "<p class='opc-grupo'>" + grupos[loc.grupo] + "</p>"; ult = loc.grupo; }
       var x = dat[loc.id], bf = precioBF(loc), val = bf || (x ? x.precio_persona : 0);
-      html += "<a class='opc' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'><span><b>" + esc(loc.nombre) + "</b><small>" + esc(loc.sub) + (!bf && x && x.tipo === "palco" && x.precio_unidad ? " · palco completo " + cop(x.precio_unidad) : "") + (bf ? " · Black\u00a0Friday" : "") + "</small></span><span class='der'><span class='col'><em class='num'>" + (val ? cop(val) : "") + "</em>" + (val ? "<small class='pp'>por persona</small>" : "") + "</span><span class='ir'>→</span></span></a>";
+      html += "<a class='opc' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'><span><b>" + esc(loc.nombre) + "</b><small>" + (!bf && x && x.tipo === "palco" && x.precio_unidad ? "Palco completo " + cop(x.precio_unidad) : esc(loc.sub)) + (bf ? " · Black\u00a0Friday" : "") + "</small></span><span class='der'><span class='col'><em class='num'>" + (val ? cop(val) : "") + "</em>" + (val ? "<small class='pp'>por persona</small>" : "") + "</span><span class='ir'>→</span></span></a>";
     });
     $("#opcLista").innerHTML = html;
     $$("#opcLista a").forEach(function (a) { a.addEventListener("click", clicWA(a.getAttribute("data-loc"))); });
@@ -176,7 +172,7 @@
       if ($("#cuentaSub")) $("#cuentaSub").textContent = "VIP y Platino con precio de Black\u00a0Friday hasta las 11:59 p.\u00a0m." + (alCambio ? " Los palcos suben el " + fechaCambio.replace(",", "") + "." : "");
       $("#cuentaPie").textContent = "Cuenta regresiva hasta el fin de Black\u00a0Friday.";
     } else {
-      $("#cuentaEb").textContent = "Sábado 5 de diciembre";
+      $("#cuentaEb").textContent = "Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.";
       $("#cuentaTitulo").textContent = "Cuenta regresiva";
       $("#cuentaPie").textContent = "Cuenta regresiva para la Rasca Salinera.";
     }
@@ -216,6 +212,15 @@
   $("#linkWaze").addEventListener("click", function () { emitir("lead", { tipo: "waze", destino: "evento", origen: "mapa" }); });
 
   
+  (function () {
+    var cont = $("#pvLista"); if (!cont) return;
+    var h = puntosVisibles().map(function (p) { return "<li><b>" + esc(p.nombre) + " · " + esc(p.direccion) + "</b>" + (p.horario ? "<span>" + esc(p.horario) + "</span>" : "") + "</li>"; });
+    CFG.municipios.forEach(function (m) {
+      if (m.puntoSinDireccion && !CFG.puntosVenta.some(function (p) { return p.municipio === m.id; })) h.push("<li><b>" + esc(m.nombre) + " · " + esc(m.puntoSinDireccion.charAt(0).toUpperCase() + m.puntoSinDireccion.slice(1)) + "</b><span>Pida la dirección por WhatsApp.</span></li>");
+    });
+    cont.insertAdjacentHTML("beforeend", h.join(""));
+  })();
+
   (function () {
     var pv = puntosVisibles(), cont = $("#vfLista");
     if (!cont) return;

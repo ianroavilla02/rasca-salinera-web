@@ -79,8 +79,8 @@ window.EVENTO = {
     cierre: "2026-12-04T18:00:00-05:00",
     igDugoent: "@dugoent_producciones",
     igDugoentUrl: "https://www.instagram.com/dugoent_producciones/",
-    // Qué se entrega: sin cantidad ni localidad prometidas
-    cortesias: "Cortesías el día del evento, sin cantidad definida: pueden ser General, VIP o incluso palcos, según el público y el aforo.",
+    // Qué se entrega: cortesía asegurada a los primeros 50 por orden de registro; la localidad no se promete
+    cortesias: "Cortesía asegurada para las primeras 50 personas con el registro completo. La localidad la define Dugoent según el aforo.",
     cierreTexto: "el viernes 4 de diciembre a las 6:00 p. m.",
     // Avisos a quienes reciben cortesía: dos momentos
     avisoTexto: "El viernes 4 de diciembre antes de las 7:00 p. m. y el sábado 5 desde las 8:00 a. m.",
