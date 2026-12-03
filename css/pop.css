@@ -622,3 +622,9 @@ footer{font-size:14px}
 /* aviso obligatorio de Instagram (pasos 1 y 2) */
 .aviso-ig{margin:0;padding:12px 14px;border:2px solid var(--oro-vivo);border-radius:6px;background:rgba(235,179,20,.12);color:var(--crema);font:600 15px/1.45 var(--sans)}
 .aviso-ig b{color:var(--oro-vivo);font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+
+/* r10 */
+.pv-lista .pv-sin .btn{margin-top:8px;background:var(--noir);color:var(--oro-vivo)}
+.pv-lista .pv-sin .btn:hover{background:#000}
+.aviso-ig b{text-transform:none;letter-spacing:0}
+@media (min-width:900px){.paso[data-paso="1"] .aviso-ig{grid-column:1 / -1}}

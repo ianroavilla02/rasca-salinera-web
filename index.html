@@ -23,8 +23,8 @@
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261203d">
-<link rel="stylesheet" href="css/pop.css?v=20261203d">
+<link rel="stylesheet" href="css/estilo.css?v=20261203f">
+<link rel="stylesheet" href="css/pop.css?v=20261203f">
 </head>
 <body class="pop">
 
@@ -82,7 +82,7 @@
           <video id="cunaVideo" loop playsinline preload="auto" poster="assets/video/cuna-poster.webp"><source src="assets/video/cuna.mp4" type="video/mp4"></video>
         </div>
         <div class="reg-fila"><p class="eb reg-eb">Lista de invitados</p><button class="reg-sonido" type="button" id="cunaSonido">Activar sonido</button></div>
-        <h2 class="reg-tit" id="regTit">Regístrese gratis</h2>
+        <h2 class="reg-tit" id="regTit">Nos llevamos a 50. ¿Va a ser uno de ellos? Regístrese</h2>
         <p class="reg-sub">Gratis y sin comprar boleta. <b>Cupo seguro solo para los primeros 50.</b> Cierra <span data-cfg="participe.cierreTexto"></span></p>
         <ol class="pasos" id="pasos" aria-label="Pasos del registro">
           <li class="on" data-p="1"><b class="num">1</b><span>Sus datos</span></li>
@@ -92,7 +92,7 @@
         <form id="formReg" novalidate autocomplete="on">
           <fieldset class="paso" data-paso="1">
             <legend class="sr">Paso 1 de 2: sus datos</legend>
-            <p class="aviso-ig" role="note"><b>Obligatorio:</b> si no sigue a <span data-cfg="participe.igDugoent"></span> en Instagram, no queda en la lista de invitados. Lo revisamos.</p>
+            <p class="aviso-ig" role="note"><b>Falta poco para quedar en la lista.</b> Al final le pedimos seguir a <span data-cfg="participe.igDugoent"></span> en Instagram. Es lo único que necesitamos: sin esto, su registro no cuenta.</p>
             <label class="c">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
             <label class="c">Celular (WhatsApp)<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>
             <label class="c">Correo<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
@@ -106,7 +106,7 @@
           <fieldset class="paso" data-paso="2" hidden>
             <legend class="sr">Paso 2 de 2: seguir a Dugoent</legend>
             <p class="paso-tit">Siga a Dugoent en Instagram</p>
-            <p class="aviso-ig" role="note"><b>Obligatorio:</b> si no sigue a <span data-cfg="participe.igDugoent"></span> en Instagram, no queda en la lista de invitados. Lo revisamos.</p>
+            <p class="aviso-ig" role="note"><b>Último paso y queda en la lista:</b> siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es lo único que le pedimos: sin esto, su registro no cuenta.</p>
             <a class="btn btn-oro btn-ig" id="igDugoent" target="_blank" rel="noopener" href="#">Abrir <span data-cfg="participe.igDugoent"></span></a>
             <label class="check"><input type="checkbox" name="sigue_dugoent" required><span>Ya sigo a <span data-cfg="participe.igDugoent"></span>.</span></label>
           </fieldset>
@@ -213,7 +213,7 @@
             <dt>Quién organiza</dt>
             <dd><span data-cfg="productor"></span>, productora de La Rasca Salinera (PULEP <span data-cfg="pulep"></span>).</dd>
             <dt>Cómo se registra</dt>
-            <dd>Paso 1: complete el formulario con nombre, celular, correo y municipio. Paso 2: siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es obligatorio: si no lo sigue, no queda en la lista de invitados. Lo revisamos. Un registro por persona.</dd>
+            <dd>Paso 1: complete el formulario con nombre, celular, correo y municipio. Paso 2: siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es obligatorio y lo revisamos: sin ese paso, el registro no cuenta y no queda en la lista de invitados. Un registro por persona.</dd>
             <dt>Costo</dt>
             <dd>Registrarse no tiene costo y no exige comprar boletas.</dd>
             <dt>Quién puede registrarse</dt>
@@ -251,7 +251,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261203d"></script>
-<script src="js/app.js?v=20261203d" defer></script>
+<script src="evento.config.js?v=20261203f"></script>
+<script src="js/app.js?v=20261203f" defer></script>
 </body>
 </html>

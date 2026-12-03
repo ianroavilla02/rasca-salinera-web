@@ -61,7 +61,7 @@ window.EVENTO = {
     { id: "intenso", grupo: "palco",   nombre: "Palco El Intenso",    sub: "Palco de 10 personas", color: "#FAEED6", msg: "un palco El Intenso" },
     { id: "pegao",   grupo: "palco",   nombre: "Palco El Pegao",      sub: "Palco de 10 personas", color: "#C9573A", msg: "un palco El Pegao" },
     { id: "vip",     grupo: "vip",     nombre: "VIP",                 sub: "Silla por orden de llegada",            color: "#B02C48", msg: "boletas VIP (silla por orden de llegada)" },
-    { id: "platino", grupo: "general", nombre: "Platino",             sub: "Entrada general",      color: "#E5C8B6", msg: "boletas de entrada general (Platino)" }
+    { id: "platino", grupo: "general", nombre: "Platino",             sub: "",                     color: "#E5C8B6", msg: "boletas de entrada general (Platino)" }
   ],
 
   

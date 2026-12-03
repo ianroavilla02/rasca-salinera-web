@@ -119,7 +119,7 @@
       if (x && x.tipo === "palco") {
         barra = x.palcos_libres > 0 ? "<p class='quedan'>" + (x.palcos_libres === 1 ? "Queda <b class='num'>1</b> palco" : "Quedan <b class='num'>" + x.palcos_libres + "</b> palcos") + "</p>" : "<p class='quedan no'><b>Palcos agotados</b></p>";
       } else if (x && !x.disponible) { barra = "<p class='quedan no'><b>Agotado</b></p>"; }
-      var sub = loc.grupo === "palco" ? "" : "<p class='sub2'>" + esc(loc.sub) + "</p>";
+      var sub = loc.grupo === "palco" || !loc.sub ? "" : "<p class='sub2'>" + esc(loc.sub) + "</p>";
       return "<article class='loc rv" + (bf ? " bf" : "") + "' style='--c:" + loc.color + "'>" +
         (bf ? "<img class='bf-sello' src='assets/img/sticker-bf.webp' alt='Black Friday' width='120' height='57' loading='lazy'>" : "") +
         "<div class='loc-cab'><div class='loc-id'><h3>" + esc(loc.nombre) + "</h3>" + sub + "</div><div class='precio'>" + precio + "</div></div>" +
@@ -216,9 +216,13 @@
     var cont = $("#pvLista"); if (!cont) return;
     var h = puntosVisibles().map(function (p) { return "<li><b>" + esc(p.nombre) + " · " + esc(p.direccion) + "</b>" + (p.horario ? "<span>" + esc(p.horario) + "</span>" : "") + "</li>"; });
     CFG.municipios.forEach(function (m) {
-      if (m.puntoSinDireccion && !CFG.puntosVenta.some(function (p) { return p.municipio === m.id; })) h.push("<li><b>" + esc(m.nombre) + " · " + esc(m.puntoSinDireccion.charAt(0).toUpperCase() + m.puntoSinDireccion.slice(1)) + "</b><span>Pida la dirección por WhatsApp.</span></li>");
+      if (m.puntoSinDireccion && !CFG.puntosVenta.some(function (p) { return p.municipio === m.id; })) {
+        var lugar = m.puntoSinDireccion.replace(/^el /i, ""), msgPV = CFG.mensajes.puntoSinDireccion.replace("{lugar}", m.puntoSinDireccion).replace("{municipio}", m.nombre);
+        h.push("<li class='pv-sin'><b>" + esc(m.nombre) + " · " + esc(lugar.charAt(0).toUpperCase() + lugar.slice(1)) + "</b><span>Escríbanos y le damos la dirección.</span><a class='btn btn-oro btn-mini' data-pv-wa target='_blank' rel='noopener' href='" + wa(msgPV) + "'>Escribir por WhatsApp</a></li>");
+      }
     });
     cont.insertAdjacentHTML("beforeend", h.join(""));
+    $$("a[data-pv-wa]", cont).forEach(function (x) { x.addEventListener("click", clicWA("punto_venta")); });
   })();
 
   (function () {
