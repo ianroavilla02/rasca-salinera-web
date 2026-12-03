@@ -85,7 +85,7 @@ window.EVENTO = {
     // Avisos a quienes reciben cortesía: dos momentos
     avisoTexto: "El viernes 4 de diciembre antes de las 7:00 p. m. y el sábado 5 desde las 8:00 a. m.",
     // Receptor de los registros (Google Apps Script): tools/apps-script-registro.gs. Vacío = el formulario no envía.
-    formUrl: ""
+    formUrl: "https://script.google.com/macros/s/AKfycbwRkp9OCeYyyHsfZSpCgXRhu7Uma-g_Qw6FFrwAbuUHn5wKu2-BRLPZcaTLBgftIDJ04w/exec"
   },
 
   productor: "Dugoent Producciones S.A.S.",
