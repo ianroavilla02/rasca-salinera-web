@@ -79,8 +79,6 @@ window.EVENTO = {
     cierre: "2026-12-04T18:00:00-05:00",
     igDugoent: "@dugoent_producciones",
     igDugoentUrl: "https://www.instagram.com/dugoent_producciones/",
-    igGs: "@growth.stars",
-    igGsUrl: "https://www.instagram.com/growth.stars/",
     // Qué se entrega: sin cantidad ni localidad prometidas
     cortesias: "Cortesías el día del evento, sin cantidad definida: pueden ser General, VIP o incluso palcos, según el público y el aforo.",
     cierreTexto: "el viernes 4 de diciembre a las 6:00 p. m.",

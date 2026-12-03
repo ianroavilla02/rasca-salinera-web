@@ -1,6 +1,6 @@
 {
  "evento": 46,
- "generado": "2026-12-02T16:33:00-05:00",
+ "generado": "2026-12-03T08:08:29-05:00",
  "fuente": "api",
  "servicio_incluido": true,
  "personas_por_palco": 10,
@@ -18,13 +18,13 @@
    "precio_persona": 402940,
    "precio_unidad": 4029400,
    "siguiente": null,
-   "palcos_total": 57,
-   "palcos_libres": 40,
-   "palcos_parciales": 3,
+   "palcos_total": 33,
+   "palcos_libres": 15,
+   "palcos_parciales": 4,
    "palcos_vendidos": 14,
-   "puestos_total": 570,
-   "puestos_libres": 415,
-   "ocupacion": 0.272
+   "puestos_total": 330,
+   "puestos_libres": 172,
+   "ocupacion": 0.479
   },
   {
    "id": "intenso",
@@ -35,13 +35,13 @@
    "precio_persona": 291040,
    "precio_unidad": 2910400,
    "siguiente": null,
-   "palcos_total": 58,
-   "palcos_libres": 35,
+   "palcos_total": 46,
+   "palcos_libres": 23,
    "palcos_parciales": 6,
    "palcos_vendidos": 17,
-   "puestos_total": 580,
-   "puestos_libres": 374,
-   "ocupacion": 0.355
+   "puestos_total": 460,
+   "puestos_libres": 254,
+   "ocupacion": 0.448
   },
   {
    "id": "pegao",
@@ -52,13 +52,13 @@
    "precio_persona": 174105,
    "precio_unidad": 1741045,
    "siguiente": null,
-   "palcos_total": 60,
-   "palcos_libres": 12,
-   "palcos_parciales": 8,
+   "palcos_total": 96,
+   "palcos_libres": 47,
+   "palcos_parciales": 9,
    "palcos_vendidos": 40,
-   "puestos_total": 600,
-   "puestos_libres": 153,
-   "ocupacion": 0.745
+   "puestos_total": 960,
+   "puestos_libres": 511,
+   "ocupacion": 0.468
   },
   {
    "id": "vip",

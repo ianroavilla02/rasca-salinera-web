@@ -23,8 +23,8 @@
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261202a">
-<link rel="stylesheet" href="css/pop.css?v=20261202a">
+<link rel="stylesheet" href="css/estilo.css?v=20261202i">
+<link rel="stylesheet" href="css/pop.css?v=20261202i">
 </head>
 <body class="pop">
 
@@ -38,14 +38,23 @@
   </div>
 </div>
 
-<header class="cab" id="cab">
-  <div class="wrap">
-    <a class="marca" href="#hero" data-cfg="nombre">La Rasca Salinera</a>
-    <div class="fecha-cab"><i></i><span data-cfg="fechaCorta">Sáb. 5 dic.</span> · Zipaquirá</div>
-  </div>
-</header>
-
 <main>
+
+  <section class="franja" id="cuenta-bloque" aria-label="Cuenta regresiva">
+    <div class="franja-in">
+      <div class="franja-txt">
+        <p class="eb" id="cuentaEb">Sábado 5 de diciembre</p>
+        <h2 id="cuentaTitulo">Cuenta regresiva</h2>
+      </div>
+      <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
+        <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
+        <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
+        <div class="cuenta-caja"><b id="cM">--</b><span>Min</span></div>
+        <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
+      </div>
+      <p class="sr" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
+    </div>
+  </section>
 
   <section id="hero">
     <div class="trama-fondo" aria-hidden="true"></div>
@@ -54,49 +63,47 @@
     <div class="wrap hero-grid">
       <h1 class="sr">La Rasca Salinera · sábado 5 de diciembre de 2026 · Zipaquirá</h1>
       <div class="duo">
-        <img class="art art-jhon" src="assets/img/jhon.webp" alt="Jhon Alex Castaño" width="696" height="732">
-        <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732">
-        <span class="nombre n-jhon tag" aria-hidden="true">Jhon Alex Castaño</span>
-        <span class="nombre n-jhonny tag" aria-hidden="true">Jhonny Rivera</span>
+        <figure class="lado lado-jhonny">
+          <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732">
+          <span class="nombre n-jhonny tag" aria-hidden="true">Jhonny Rivera</span>
+        </figure>
+        <figure class="lado lado-jhon">
+          <img class="art art-jhon" src="assets/img/jhon.webp" alt="Jhon Alex Castaño" width="696" height="732">
+          <span class="nombre n-jhon tag" aria-hidden="true">Jhon Alex Castaño</span>
+        </figure>
       </div>
 
       <div class="reg" id="registro">
-        <p class="eb reg-eb">Lista de invitados</p>
-        <h2 class="reg-tit" id="regTit">Regístrese en 3 pasos</h2>
-        <p class="reg-sub">Gratis y sin comprar nada. El día del evento podemos entregar cortesías a personas de la lista: pueden ser General, VIP o incluso palcos, según el público y el aforo. <b>Registrarse no garantiza una cortesía.</b> Puede registrarse hasta <span data-cfg="participe.cierreTexto"></span> <span data-cfg="participe.avisoTexto"></span> avisamos por WhatsApp a quienes reciben una.</p>
+        <div class="reg-video" aria-hidden="true">
+          <video id="cunaVideo" loop playsinline preload="auto" poster="assets/video/cuna-poster.webp"><source src="assets/video/cuna.mp4" type="video/mp4"></video>
+        </div>
+        <div class="reg-fila"><p class="eb reg-eb">Lista de invitados</p><button class="reg-sonido" type="button" id="cunaSonido">Activar sonido</button></div>
+        <h2 class="reg-tit" id="regTit">¿No tiene boleta todavía? Nosotros lo llevamos. Regístrese</h2>
+        <p class="reg-sub">Gratis y sin comprar boleta. <b>Registrarse no garantiza una cortesía.</b> Cierra <span data-cfg="participe.cierreTexto"></span></p>
         <ol class="pasos" id="pasos" aria-label="Pasos del registro">
           <li class="on" data-p="1"><b class="num">1</b><span>Sus datos</span></li>
           <li data-p="2"><b class="num">2</b><span>Dugoent</span></li>
-          <li data-p="3"><b class="num">3</b><span>G*Stars</span></li>
         </ol>
 
         <form id="formReg" novalidate autocomplete="on">
           <fieldset class="paso" data-paso="1">
-            <legend class="sr">Paso 1 de 3: sus datos</legend>
+            <legend class="sr">Paso 1 de 2: sus datos</legend>
             <label class="c">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
             <label class="c">Celular (con WhatsApp)<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>
             <label class="c">Correo electrónico<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
             <label class="c">Municipio<select name="municipio" id="regMun" autocomplete="address-level2" required><option value="">Escoja su municipio</option></select></label>
             <div class="trampa" aria-hidden="true"><label>Sitio web<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
-            <label class="check"><input type="checkbox" name="mayor" required><span>Soy mayor de 18 años y acepto las <a href="#bases" data-bases>condiciones del registro</a>.</span></label>
-            <label class="check"><input type="checkbox" name="autoriza" required><span id="legalTxt">Autorizo a <span data-cfg="productor"></span> a usar mi nombre, celular, correo y municipio solo para registrar mi lugar en la lista de invitados y contactarme por WhatsApp o correo sobre mi cortesía y sobre este evento (Ley 1581 de 2012). Los datos se guardan en Google. Puedo conocer, actualizar o suprimir mis datos y revocar esta autorización según el <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
-            <label class="check"><input type="checkbox" name="novedades"><span>Opcional: quiero recibir información de los próximos eventos de <span data-cfg="productor"></span></span></label>
+            <label class="check"><input type="checkbox" name="mayor" required><span>Soy mayor de 18 y acepto las <a href="#bases" data-bases>condiciones</a>.</span></label>
+            <label class="check"><input type="checkbox" name="autoriza" required><span id="legalTxt">Autorizo a <span data-cfg="productor"></span> a usar mis datos (se guardan en Google) solo para esta lista y para contactarme sobre este evento (Ley 1581 de 2012). <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
+            <label class="check"><input type="checkbox" name="novedades"><span>Opcional: quiero saber de los próximos eventos de Dugoent.</span></label>
           </fieldset>
 
           <fieldset class="paso" data-paso="2" hidden>
-            <legend class="sr">Paso 2 de 3: seguir a Dugoent</legend>
+            <legend class="sr">Paso 2 de 2: seguir a Dugoent</legend>
             <p class="paso-tit">Siga a Dugoent Producciones en Instagram</p>
             <p class="paso-txt">Es la productora de La Rasca Salinera.</p>
             <a class="btn btn-oro btn-ig" id="igDugoent" target="_blank" rel="noopener" href="#">Abrir <span data-cfg="participe.igDugoent"></span></a>
             <label class="check"><input type="checkbox" name="sigue_dugoent" required><span>Ya sigo a <span data-cfg="participe.igDugoent"></span>.</span></label>
-          </fieldset>
-
-          <fieldset class="paso" data-paso="3" hidden>
-            <legend class="sr">Paso 3 de 3: seguir a GROWTH*Stars</legend>
-            <p class="paso-tit">Siga a GROWTH*Stars en Instagram</p>
-            <p class="paso-txt">Es la agencia que acompaña el evento.</p>
-            <a class="btn btn-oro btn-ig" id="igGs" target="_blank" rel="noopener" href="#">Abrir <span data-cfg="participe.igGs"></span></a>
-            <label class="check"><input type="checkbox" name="sigue_gs" required><span>Ya sigo a <span data-cfg="participe.igGs"></span>.</span></label>
           </fieldset>
 
           <p class="msg" id="regMsg" role="status" aria-live="polite"></p>
@@ -117,68 +124,9 @@
         </div>
         <p class="reg-pie"><a href="#bases" data-bases>Condiciones del registro</a></p>
       </div>
-
-      <div class="panel">
-        <p class="hero-fecha">Sábado 5 de diciembre</p>
-        <p class="hero-lugar"><span data-cfg="lugar.nombre"></span> · <span data-cfg="lugar.ciudadCorta"></span></p>
-        <div class="ctas" id="ctas">
-          <button class="btn btn-oro" type="button" id="btnComprar" data-abrir="dlgCompra">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.500L3 21l2-5.600A8.500 8.500 0 1 1 21 11.500Z"/><path d="M8.500 9.500c.5 2.500 2.500 4.500 5 5.500l1.500-1.300-1.800-1-.9.700a4 4 0 0 1-1.700-1.700l.7-.9-1-1.800Z" fill="currentColor" stroke="none"/></svg>
-            Compre sus boletas
-          </button>
-          <a class="btn btn-linea" id="btnWA" data-wa target="_blank" rel="noopener" href="#">Escríbanos por WhatsApp</a>
-        </div>
-        <div class="hero-datos">
-          <div><span>Puertas</span><b class="num">5:00 p. m.</b></div>
-          <div><span>Dirección</span><b data-cfg="lugar.direccion"></b></div>
-          <div><span>Edad mínima</span><b>18 años</b></div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="bases-sec" id="bases-sec">
-    <div class="wrap">
-      <details class="bases" id="bases">
-        <summary>Condiciones del registro «Lista de invitados»</summary>
-        <div class="bases-cuerpo">
-          <dl>
-            <dt>Quién organiza</dt>
-            <dd><span data-cfg="productor"></span>, productora de La Rasca Salinera (PULEP <span data-cfg="pulep"></span>).</dd>
-            <dt>Cómo se registra</dt>
-            <dd>Paso 1: completar el formulario con nombre, celular, correo y municipio. Paso 2: seguir a <span data-cfg="participe.igDugoent"></span> en Instagram. Paso 3: seguir a <span data-cfg="participe.igGs"></span> en Instagram. Para quedar en la lista, complete los tres pasos. Los pasos 2 y 3 son una declaración suya y Dugoent puede comprobarla en sus cuentas. Un registro por persona.</dd>
-            <dt>Costo</dt>
-            <dd>Registrarse no tiene costo y no exige comprar boletas.</dd>
-            <dt>Quién puede registrarse</dt>
-            <dd>Mayores de 18 años.</dd>
-            <dt>Cierre y aviso</dt>
-            <dd>El registro cierra <span data-cfg="participe.cierreTexto"></span> <span data-cfg="participe.avisoTexto"></span> avisamos por WhatsApp a quienes reciben una cortesía.</dd>
-            <dt>Qué se entrega</dt>
-            <dd data-cfg="participe.cortesias"></dd>
-            <dt>Alcance del registro</dt>
-            <dd>Registrarse no garantiza una cortesía ni define una cantidad. Las cortesías se entregan el día del evento a personas de la lista con el registro completo, según el público y el aforo.</dd>
-            <dt>Cómo lo contactamos</dt>
-            <dd>Por el WhatsApp o el correo que dejó en el registro.</dd>
-            <dt>Sus datos</dt>
-            <dd>Se usan para el registro a la lista de invitados y para contactarlo sobre su cortesía y este evento, según el <a id="linkPolitica3" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</dd>
-          </dl>
-        </div>
-      </details>
-    </div>
-  </section>
-  <section class="bloque" id="cuenta-bloque">
-    <div class="wrap centro rv">
-      <p class="eb" id="cuentaEb">Sábado 5 de diciembre</p>
-      <h2 id="cuentaTitulo">Cuenta regresiva</h2>
-      <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
-        <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
-        <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
-        <div class="cuenta-caja"><b id="cM">--</b><span>Min</span></div>
-        <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
-      </div>
-      <p class="cuenta-pie" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
-    </div>
-  </section>
 
   <section class="bloque" id="boletas">
     <div class="wrap">
@@ -247,40 +195,17 @@
                 <a class="btn btn-linea btn-mini" id="linkWaze" target="_blank" rel="noopener" href="#">Waze</a>
               </div>
             </div>
+            <div class="mapa-wa">
+              <a class="btn btn-oro" id="btnWA" data-wa target="_blank" rel="noopener" href="#">Escríbanos por WhatsApp</a>
+              <p class="mapa-datos num"><span>Puertas 5:00 p. m. · Solo mayores de 18 (+18)</span><span>Sábado 5 de diciembre · PULEP <span data-cfg="pulep"></span></span></p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bloque" id="info">
-    <div class="wrap">
-      <div class="cabeza rv">
-        <p class="eb">Cuándo y dónde</p>
-        <h2><span data-cfg="fechaTexto"></span></h2>
-        <p class="sub"><span data-cfg="lugar.nombre"></span>, <span data-cfg="lugar.direccion"></span>, Cundinamarca. Solo mayores de 18 años.</p>
-      </div>
-      <ul class="notas rv" id="notas"></ul>
-      <div class="venta-fisica rv" id="ventaFisica">
-        <p class="eb">Puntos de venta física</p>
-        <div id="vfLista"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="bloque" id="whatsapp">
-    <div class="wrap">
-      <div class="wa-bloque rv">
-        <p class="eb">WhatsApp</p>
-        <h2>Escríbanos y le ayudamos con su boleta</h2>
-        <p class="wa-num num" data-cfg="whatsapp.visible">322 204 5398</p>
-        <a class="btn btn-oro" data-wa target="_blank" rel="noopener" href="#">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.500L3 21l2-5.600A8.500 8.500 0 1 1 21 11.500Z"/><path d="M8.500 9.500c.5 2.500 2.500 4.500 5 5.500l1.500-1.300-1.800-1-.9.700a4 4 0 0 1-1.700-1.700l.7-.9-1-1.800Z" fill="currentColor" stroke="none"/></svg>
-          Escribir por WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -297,6 +222,35 @@
   <a class="btn btn-linea" href="#registro">Regístrese</a>
 </div>
 
+
+<dialog id="dlgBases" aria-labelledby="tBases">
+  <div class="dlg bases">
+    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="tBases">Condiciones del registro «Lista de invitados»</h2>
+    <div class="bases-cuerpo">
+      <dl>
+            <dt>Quién organiza</dt>
+            <dd><span data-cfg="productor"></span>, productora de La Rasca Salinera (PULEP <span data-cfg="pulep"></span>).</dd>
+            <dt>Cómo se registra</dt>
+            <dd>Paso 1: completar el formulario con nombre, celular, correo y municipio. Paso 2: seguir a <span data-cfg="participe.igDugoent"></span> en Instagram. Para quedar en la lista, complete los dos pasos. El paso 2 es una declaración suya y Dugoent puede comprobarla en su cuenta. Un registro por persona.</dd>
+            <dt>Costo</dt>
+            <dd>Registrarse no tiene costo y no exige comprar boletas.</dd>
+            <dt>Quién puede registrarse</dt>
+            <dd>Mayores de 18 años.</dd>
+            <dt>Cierre y aviso</dt>
+            <dd>El registro cierra <span data-cfg="participe.cierreTexto"></span> <span data-cfg="participe.avisoTexto"></span> avisamos por WhatsApp a quienes reciben una cortesía.</dd>
+            <dt>Qué se entrega</dt>
+            <dd data-cfg="participe.cortesias"></dd>
+            <dt>Alcance del registro</dt>
+            <dd>Registrarse no garantiza una cortesía ni define una cantidad. Las cortesías se entregan el día del evento a personas de la lista con el registro completo, según el público y el aforo.</dd>
+            <dt>Cómo lo contactamos</dt>
+            <dd>Por el WhatsApp o el correo que dejó en el registro.</dd>
+            <dt>Sus datos</dt>
+            <dd>Su nombre, celular, correo y municipio se usan solo para el registro a la lista de invitados y para contactarlo por WhatsApp o correo sobre su cortesía y este evento. Se guardan en Google. Puede conocer, actualizar o suprimir sus datos y revocar la autorización según el <a id="linkPolitica3" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</dd>
+          </dl>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="dlgCompra" aria-labelledby="tCompra">
   <div class="dlg">
@@ -316,9 +270,9 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261202a"></script>
-<script src="js/app.js?v=20261202a" defer></script>
-<script src="js/sabana-geo.js?v=20261202a" defer></script>
-<script src="js/mapa-sabana.js?v=20261202a" defer></script>
+<script src="evento.config.js?v=20261202i"></script>
+<script src="js/app.js?v=20261202i" defer></script>
+<script src="js/sabana-geo.js?v=20261202i" defer></script>
+<script src="js/mapa-sabana.js?v=20261202i" defer></script>
 </body>
 </html>

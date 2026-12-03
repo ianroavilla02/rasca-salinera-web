@@ -4,7 +4,7 @@
  * guarda una fila y responde SIEMPRE lo mismo, haya o no un registro previo: nadie puede averiguar si un correo o celular ya está en la lista.
  * GET no guarda nada (solo responde que el servicio está activo).
  *
- * Qué guarda: nombre, celular, correo, municipio, las declaraciones (mayor de 18, condiciones, datos, sigue a Dugoent, sigue a GROWTH*Stars,
+ * Qué guarda: nombre, celular, correo, municipio, las declaraciones (mayor de 18, condiciones, datos, sigue a Dugoent,
  * novedades), la versión de la autorización, la política, el origen (utm) y el tiempo que tardó el formulario.
  * Las columnas `cortesia` y `nota` son para que el equipo marque a quién se le entrega cortesía.
  *
@@ -16,7 +16,7 @@
  *  - el tiempo mínimo (`tms`) lo manda el navegador y por eso NO es una barrera real, solo descarta envíos instantáneos.
  *
  * Los datos son personales (Ley 1581 de 2012): la hoja es privada, se comparte solo con quien la necesita y no se publica.
- * Los pasos «sigue a Dugoent» y «sigue a GROWTH*Stars» son una declaración de la persona: Instagram no permite verificarlos desde la página.
+ * El paso «sigue a Dugoent» es una declaración de la persona: Instagram no permite verificarlos desde la página.
  */
 
 var EVENTO = 'rasca-salinera';
@@ -25,7 +25,7 @@ var CIERRE = new Date('2026-12-04T18:00:00-05:00');   // viernes 4 de diciembre,
 var MIN_MS_FORMULARIO = 3000;                          // menos que esto = un programa, no una persona (la cifra la manda el navegador)
 var MAX_POR_MINUTO = 120;                              // registros aceptados por minuto, en total
 var MAX_FILAS = 20000;                                 // tope de la hoja
-var COLUMNAS = ['fecha', 'evento', 'nombre', 'celular', 'correo', 'municipio', 'sigue_dugoent', 'sigue_gs', 'novedades', 'mayor_18',
+var COLUMNAS = ['fecha', 'evento', 'nombre', 'celular', 'correo', 'municipio', 'sigue_dugoent', 'novedades', 'mayor_18',
   'acepta_bases', 'autoriza_datos', 'autorizacion_version', 'politica', 'utm_content', 'utm_source', 'utm_medium', 'utm_campaign', 'tms',
   'cortesia', 'nota'];
 
@@ -69,7 +69,7 @@ function registrar(p) {
     municipio: texto(p.municipio, 40)
   };
   if (v.evento !== EVENTO) return 'invalido';
-  if (p.mayor_18 !== 'si' || p.acepta_bases !== 'si' || p.autoriza_datos !== 'si' || p.sigue_dugoent !== 'si' || p.sigue_gs !== 'si') return 'invalido';
+  if (p.mayor_18 !== 'si' || p.acepta_bases !== 'si' || p.autoriza_datos !== 'si' || p.sigue_dugoent !== 'si') return 'invalido';
   if (v.nombre.length < 5) return 'invalido';
   if (!/^3\d{9}$/.test(v.celular)) return 'invalido';
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.correo)) return 'invalido';
@@ -90,7 +90,7 @@ function registrar(p) {
   }
 
   var extra = {
-    sigue_dugoent: 'si', sigue_gs: 'si', novedades: p.novedades === 'si' ? 'si' : 'no', mayor_18: 'si', acepta_bases: 'si', autoriza_datos: 'si',
+    sigue_dugoent: 'si', novedades: p.novedades === 'si' ? 'si' : 'no', mayor_18: 'si', acepta_bases: 'si', autoriza_datos: 'si',
     autorizacion_version: texto(p.autorizacion_version, 40), politica: texto(p.politica, 300),
     utm_content: codigo(p.utm_content) || 'directo', utm_source: codigo(p.utm_source), utm_medium: codigo(p.utm_medium), utm_campaign: codigo(p.utm_campaign),
     tms: String(ms), cortesia: '', nota: ''
@@ -137,7 +137,7 @@ function preparar() {
 function pruebaRegistro() {
   var r = registrar({
     evento: EVENTO, nombre: 'Prueba del Script', celular: '3000000000', correo: 'prueba-script@example.com', municipio: 'chia',
-    utm_content: 'prueba-script', mayor_18: 'si', acepta_bases: 'si', autoriza_datos: 'si', sigue_dugoent: 'si', sigue_gs: 'si', novedades: 'no',
+    utm_content: 'prueba-script', mayor_18: 'si', acepta_bases: 'si', autoriza_datos: 'si', sigue_dugoent: 'si', novedades: 'no',
     autorizacion_version: 'prueba', tms: '60000'
   });
   console.log('Resultado: ' + r + ' (esperado: ok la primera vez, ya-registrado la segunda; a la página siempre se le responde ok)');

@@ -82,7 +82,7 @@
   $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
   $("#linkWaze").href = "https://waze.com/ul?ll=" + L.lat + "," + L.lng + "&navigate=yes";
 
-  $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
+  if ($("#notas")) $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
 
   
   function marca() { var c = utm.utm_content || ""; if (/^prueba/i.test(c) && !REV) c = ""; return "[web" + (c ? " · " + c : "") + "] "; }
@@ -218,6 +218,7 @@
   
   (function () {
     var pv = puntosVisibles(), cont = $("#vfLista");
+    if (!cont) return;
     if (!pv.length) { $("#ventaFisica").innerHTML = ""; return; }
     cont.innerHTML = pv.map(function (p) { return "<div class='vf'><b>" + esc(p.nombre) + (p.pendiente ? "<span class='pendiente'>PENDIENTE · EJEMPLO</span>" : "") + "</b><small>" + esc(p.direccion) + "</small>" + (p.horario ? "<small>" + esc(p.horario) + "</small>" : "") + "</div>"; }).join("");
   })();
@@ -243,8 +244,8 @@
   });
 
   
-  // «Lista de invitados» (registro para cortesías): 3 pasos obligatorios (1 datos · 2 seguir a Dugoent · 3 seguir a GROWTH*Stars).
-  // Los pasos 2 y 3 son una DECLARACIÓN de la persona: Instagram no permite verificarlos desde la página (botón que abre el perfil + casilla «ya lo sigo»).
+  // «Lista de invitados» (registro para cortesías): 2 pasos obligatorios (1 datos · 2 seguir a Dugoent).
+  // El paso 2 es una DECLARACIÓN de la persona: Instagram no permite verificarlos desde la página (botón que abre el perfil + casilla «ya lo sigo»).
   var form = $("#formReg"), msg = $("#regMsg");
   var LOCAL = /^(localhost|127\.|\[::1\])/.test(location.hostname);                  // solo el servidor de pruebas; NUNCA ?revision
   var RX_RECEPTOR = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
@@ -266,16 +267,13 @@
       return m || [];
     }
     var avisoMarcado = false;                                               // el aviso de privacidad tiene [marcadores] o no se pudo leer
-    function disponible() { return LOCAL || (receptorOk && !!PART.igGsUrl && !!PART.igDugoentUrl && !avisoMarcado && !marcadores().length); }
+    function disponible() { return LOCAL || (receptorOk && !!PART.igDugoentUrl && !avisoMarcado && !marcadores().length); }
 
     var sel = $("#regMun");
     CFG.municipios.forEach(function (m) { sel.add(new Option(m.nombre, m.id)); });
     sel.add(new Option("Otro municipio", "otro"));
 
     $("#igDugoent").href = PART.igDugoentUrl || "#";
-    var igGs = $("#igGs");
-    if (PART.igGsUrl) igGs.href = PART.igGsUrl;
-    else { igGs.href = "#"; igGs.removeAttribute("target"); igGs.setAttribute("aria-disabled", "true"); igGs.addEventListener("click", function (e) { e.preventDefault(); }); }
 
     var error = function (t) { msg.textContent = t; msg.className = "msg error"; };
     var limpiar = function () { msg.textContent = ""; msg.className = "msg"; };
@@ -283,7 +281,7 @@
     form.addEventListener("change", function () { if (msg.className.indexOf("error") > -1) limpiar(); });
 
     function cerrado() { return !!(PART.cierre && ahora() >= new Date(PART.cierre).getTime()); }
-    function ocultarForm() { form.hidden = true; $("#pasos").hidden = true; $(".reg-sub").hidden = true; $("#regTit").hidden = true; }
+    function ocultarForm() { form.hidden = true; $("#pasos").hidden = true; $(".reg-sub").hidden = true; $("#regTit").hidden = true; if ($("#info")) $("#info").hidden = true; }
     function revisar() {
       if (cerrado()) { ocultarForm(); $("#regCerrado").hidden = false; return; }
       if (!disponible()) {                                   // todavía no se puede recibir: no se le pide nada a nadie
@@ -301,7 +299,7 @@
         li.classList.toggle("on", p === n); li.classList.toggle("hecho", p < n);
         if (p === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
       });
-      atras.hidden = n === 1; sigue.hidden = n === 3; enviar.hidden = n !== 3;
+      atras.hidden = n === 1; sigue.hidden = n === 2; enviar.hidden = n !== 2;
       limpiar();
       if (mover) {
         var r = $("#registro").getBoundingClientRect();
@@ -328,7 +326,6 @@
         if (!f.autoriza) return "Para registrarse necesitamos su autorización de datos.";
       }
       if (n === 2 && !f.sigue_dugoent) return "Siga a " + PART.igDugoent + " en Instagram y marque la casilla.";
-      if (n === 3 && !f.sigue_gs) return "Siga a " + PART.igGs + " en Instagram y marque la casilla.";
       return "";
     }
 
@@ -353,12 +350,12 @@
       var f = datos();
       if (f.sitio) return;                                           // trampa de bots
       if (cerrado()) { revisar(); return; }
-      for (var n = 1; n <= 3; n++) { var er = validar(n); if (er) { irPaso(n, true); return error(er); } }
+      for (var n = 1; n <= 2; n++) { var er = validar(n); if (er) { irPaso(n, true); return error(er); } }
       if (!disponible()) { revisar(); return; }
       var cuerpo = {
         evento: CFG.slug, nombre: f.nombre.trim(), celular: celularValido(f.celular), correo: f.correo.trim().toLowerCase(), municipio: f.municipio,
-        mayor_18: "si", acepta_bases: "si", autoriza_datos: "si", novedades: f.novedades ? "si" : "no", sigue_dugoent: "si", sigue_gs: "si",
-        autorizacion_version: "2026-12-02", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
+        mayor_18: "si", acepta_bases: "si", autoriza_datos: "si", novedades: f.novedades ? "si" : "no", sigue_dugoent: "si",
+        autorizacion_version: "2026-12-02b", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
         utm_content: utm.utm_content || "", utm_source: utm.utm_source || "", utm_medium: utm.utm_medium || "", utm_campaign: utm.utm_campaign || ""
       };
       if (!urlForm) {                                                    // solo servidor de pruebas sin receptor: se simula
@@ -372,10 +369,11 @@
         .catch(function () { libre(); error("No pudimos enviar su registro. Revise su conexión e intente de nuevo."); });
     });
 
+    function abrirBases() { var dlg = $("#dlgBases"); if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", ""); }
     $$("[data-bases]").forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); var b = $("#bases"); b.open = true; b.scrollIntoView({ block: "start", behavior: "auto" }); });
+      a.addEventListener("click", function (e) { e.preventDefault(); abrirBases(); });
     });
-    if (location.hash === "#bases") $("#bases").open = true;
+    if (location.hash === "#bases") abrirBases();
 
     if (CFG.politicaUrl && !/^[a-z]+:/i.test(CFG.politicaUrl)) {            // aviso propio de la web: se lee y se buscan marcadores
       fetch(CFG.politicaUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
@@ -387,6 +385,39 @@
     window.__regRevisar = revisar;
     setTimeout(revisar, 0);                                  // después de pintar los textos de la configuración
     return { revisar: revisar };
+  })();
+
+  // Cuña en el recuadro del formulario, con su sonido de fondo SIEMPRE.
+  // Los navegadores no dejan sonar un video antes de que la persona toque la página: arranca en silencio y el sonido
+  // (desde el principio de la cuña) entra con el primer toque, clic o tecla en cualquier parte. Los oyentes se quitan
+  // solo cuando el sonido de verdad arrancó. Con «reducir movimiento» no arranca solo: lo prende el botón.
+  (function () {
+    var v = $("#cunaVideo"), b = $("#cunaSonido");
+    if (!v || !b) return;
+    var quieto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var callado = false, yaSono = false;
+    function pintar() { var on = !v.muted && !v.paused; b.classList.toggle("on", on); b.textContent = on ? "Silenciar" : "Activar sonido"; }
+    function quitar() { eventos.forEach(function (t) { document.removeEventListener(t, toque, true); }); }
+    function intentar(origen) {
+      if (callado || (quieto && origen !== "boton")) return;
+      v.muted = false;
+      if (!yaSono) { try { v.currentTime = 0; } catch (e) {} }
+      var p = v.play();
+      var ok = function () { if (!v.muted && !v.paused) { yaSono = true; quitar(); } pintar(); };
+      if (p && p.then) p.then(ok, function () { v.muted = true; if (!quieto) v.play().catch(function () {}); pintar(); });
+      else ok();
+    }
+    var eventos = ["pointerdown", "touchend", "click", "keydown"];
+    function toque(e) { if (e.target === b || b.contains(e.target)) return; intentar("toque"); }
+    eventos.forEach(function (t) { document.addEventListener(t, toque, true); });
+    b.addEventListener("click", function () {
+      if (v.muted || v.paused) { callado = false; intentar("boton"); }
+      else { callado = true; v.muted = true; if (quieto) v.pause(); pintar(); }
+    });
+    v.muted = true;
+    if (!quieto) v.play().catch(function () {});
+    intentar("inicio");
+    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else if (!quieto || !v.muted) v.play().catch(function () {}); });
   })();
 
     var intro = $("#intro"), introHecha = false;
@@ -430,7 +461,7 @@
   function comenzar() { d.classList.add("go");  }
   
   new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#hero"));
-  addEventListener("scroll", function () { $("#cab").classList.toggle("fondo", scrollY > 30); }, { passive: true });
+  if ($("#cab")) addEventListener("scroll", function () { $("#cab").classList.toggle("fondo", scrollY > 30); }, { passive: true });
 
   emitir("visit", { pagina: location.pathname });
   emitir("source", { referrer: document.referrer ? new URL(document.referrer).hostname : "" });
