@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#390007">
 <title>La Rasca Salinera · 5 de diciembre · Zipaquirá</title>
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Regístrese gratis · La Rasca Salinera">
 <meta property="og:description" content="Jhonny Rivera y Jhon Alex Castaño. Sábado 5 de diciembre, Zipaquirá. Registro gratis hasta el viernes 4 a las 11:59 p. m. PULEP HYW650 · +18">
-<meta property="og:image" content="https://rascasalinera.shop/assets/og/registro-1200x630.jpg?v=20261204m">
+<meta property="og:image" content="https://rascasalinera.shop/assets/og/registro-1200x630.jpg?v=20261204n">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,11 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Regístrese gratis · La Rasca Salinera">
 <meta name="twitter:description" content="Jhonny Rivera y Jhon Alex Castaño. Sábado 5 de diciembre, Zipaquirá. Registro gratis hasta el viernes 4 a las 11:59 p. m. PULEP HYW650 · +18">
-<meta name="twitter:image" content="https://rascasalinera.shop/assets/og/registro-1200x630.jpg?v=20261204m">
+<meta name="twitter:image" content="https://rascasalinera.shop/assets/og/registro-1200x630.jpg?v=20261204n">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E060E'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F8C000' font-family='Georgia,serif'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/TAN-Harmoni-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/logo-oro.webp" as="image">
 <script>
 
@@ -37,8 +36,8 @@
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261204m">
-<link rel="stylesheet" href="css/pop.css?v=20261204m">
+<link rel="stylesheet" href="css/estilo.css?v=20261204n">
+<link rel="stylesheet" href="css/pop.css?v=20261204n">
 </head>
 <body class="pop">
 
@@ -62,20 +61,21 @@
       <h1 class="sr">La Rasca Salinera · sábado 5 de diciembre de 2026 · Zipaquirá</h1>
       <div class="duo">
         <figure class="lado lado-jhonny">
-          <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732">
+          <img class="art art-jhonny" src="assets/img/jhonny.webp" alt="Jhonny Rivera" width="696" height="732" loading="lazy" decoding="async">
           <span class="nombre n-jhonny tag" aria-hidden="true">Jhonny Rivera</span>
         </figure>
         <figure class="lado lado-jhon">
-          <img class="art art-jhon" src="assets/img/jhon.webp" alt="Jhon Alex Castaño" width="696" height="732">
+          <img class="art art-jhon" src="assets/img/jhon.webp" alt="Jhon Alex Castaño" width="696" height="732" loading="lazy" decoding="async">
           <span class="nombre n-jhon tag" aria-hidden="true">Jhon Alex Castaño</span>
         </figure>
       </div>
 
       <div class="reg" id="registro">
         <audio id="cunaAudio" loop preload="none" src="assets/audio/cuna.m4a"></audio>
+        <div class="reg-scroll" id="regScroll">
         <div class="reg-fila"><p class="eb reg-eb">Lista de invitados</p><button class="reg-sonido" type="button" id="cunaSonido">Activar sonido</button></div>
-        <h2 class="reg-tit" id="regTit">Nos llevamos a 50. ¿Va a ser uno de ellos? Regístrese</h2>
-        <p class="reg-sub">Gratis. Cierra <span data-cfg="participe.cierreTexto"></span></p>
+        <h2 class="reg-tit" id="regTit">Regístrese gratis</h2>
+        <p class="reg-sub">Los primeros 50 reciben cortesía para el concierto. 3 registrados conocerán a los artistas.<span class="reg-cierre">Cierra <span data-cfg="participe.cierreTexto"></span></span></p>
         <ol class="pasos" id="pasos" aria-label="Pasos del registro">
           <li class="on" data-p="1"><b class="num">1</b><span>Sus datos</span></li>
           <li data-p="2"><b class="num">2</b><span>Instagram</span></li>
@@ -123,6 +123,7 @@
         <div class="reg-cerrado" id="regCerrado" hidden>
           <p class="listo-sello">Registro cerrado</p>
           <p class="listo-txt">El registro ya cerró. Las boletas siguen a la venta.</p>
+        </div>
         </div>
       </div>
 
@@ -193,7 +194,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261204m"></script>
-<script src="js/app.js?v=20261204m" defer></script>
+<script src="evento.config.js?v=20261204n"></script>
+<script src="js/app.js?v=20261204n" defer></script>
 </body>
 </html>

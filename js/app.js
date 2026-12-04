@@ -77,6 +77,7 @@
 
   
   $$("[data-cfg]").forEach(function (el) { var v = get(CFG, el.getAttribute("data-cfg")); if (v != null) el.textContent = v; });
+  $$('[data-cfg="participe.cierreTexto"]').forEach(function (el) { el.textContent = el.textContent.replace(/(\d{1,2}:\d{2}) p\. m\./, "$1 p. m."); });   // la hora no se parte en dos renglones
   $$("#linkPolitica, #linkPolitica2, #linkPolitica3").forEach(function (a) { if (CFG.politicaUrl) a.href = CFG.politicaUrl; else { a.removeAttribute("href"); a.removeAttribute("target"); a.textContent = "[POLÍTICA DE DATOS — DUGOENT]"; } });
   var L = CFG.lugar;
   if ($("#linkRuta")) $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
@@ -265,7 +266,21 @@
 
     $("#igDugoent").href = PART.igDugoentUrl || "#";
 
-    var error = function (t) { msg.textContent = t; msg.className = "msg error"; };
+    // La tarjeta se desplaza por dentro en pantallas bajas: esto deja a la vista el campo o el mensaje (nunca mueve la página).
+    var scroller = $("#regScroll");
+    function verEnTarjeta(el, margen) {
+      if (!scroller || !el || scroller.scrollHeight <= scroller.clientHeight + 1) return;
+      var r = el.getBoundingClientRect(), c = scroller.getBoundingClientRect(), m = margen || 10;
+      if (r.bottom > c.bottom - m) scroller.scrollTop += r.bottom - c.bottom + m;
+      else if (r.top < c.top + m) scroller.scrollTop -= c.top + m - r.top;
+    }
+    var error = function (t) { msg.textContent = t; msg.className = "msg error"; verEnTarjeta(msg, 8); };
+    form.addEventListener("focusin", function (e) {
+      var t = e.target; if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+      var obj = t.type === "checkbox" ? (t.closest("label") || t) : t;
+      setTimeout(function () { verEnTarjeta(obj, 56); }, 60);       // otra vez cuando el teclado ya terminó de subir
+      setTimeout(function () { verEnTarjeta(obj, 56); }, 350);
+    });
     var limpiar = function () { msg.textContent = ""; msg.className = "msg"; };
     form.addEventListener("input", function () { if (msg.className.indexOf("error") > -1) limpiar(); });
     form.addEventListener("change", function () { if (msg.className.indexOf("error") > -1) limpiar(); });
@@ -292,7 +307,10 @@
       atras.hidden = n === 1; sigue.hidden = n === 2; enviar.hidden = n !== 2;
       limpiar();
       if (mover) {
-        var f = $(".paso:not([hidden]) a, .paso:not([hidden]) input", form); if (f) f.focus({ preventScroll: true });
+        var f = $(".paso:not([hidden]) a, .paso:not([hidden]) input", form);
+        var tactil = window.matchMedia && matchMedia("(pointer:coarse)").matches;
+        if (f && !(tactil && /^(text|tel|email)$/.test(f.type))) f.focus({ preventScroll: true });     // en celular no se abre el teclado solo
+        else if (scroller) scroller.scrollTop = 0;
       }
     }
 
@@ -452,7 +470,46 @@
     pintar();
   })();
 
-    var intro = $("#intro"), introHecha = false;
+  // Pantalla fija: los artistas solo se muestran cuando sobra lugar de verdad (150 px o más); si no, ese lugar lo usa la tarjeta del formulario.
+  // Teclado: si el navegador solo mueve la vista visual (iOS), el cuerpo se ajusta a lo que queda visible y se oculta lo que no es el formulario.
+  (function () {
+    var hero = $("#hero"), grid = $("#hero .hero-grid"), reg = $("#hero .reg"), franja = $("#hero .franja"), mq = window.matchMedia("(max-width:899px)"), pendiente = 0;
+    if (!hero || !grid || !reg) return;
+    function medir() {
+      pendiente = 0;
+      if (!mq.matches) { hero.classList.remove("con-duo", "medir"); return; }
+      var st = cuerpo ? cuerpo.scrollTop : 0;                                  // medir no debe mover lo que la persona ya desplazó
+      hero.classList.remove("con-duo"); hero.classList.add("medir");               // sin artistas y con la tarjeta a su alto natural
+      var cs = getComputedStyle(grid), libre = grid.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - reg.offsetHeight;
+      if (franja && franja.offsetHeight) libre -= franja.offsetHeight + 8;
+      hero.classList.remove("medir");
+      if (libre >= 150) hero.classList.add("con-duo");
+      if (cuerpo) cuerpo.scrollTop = st;
+      mas();
+    }
+    var cuerpo = $("#regScroll");
+    function mas() { if (cuerpo) cuerpo.classList.toggle("con-mas", cuerpo.scrollHeight - cuerpo.clientHeight > 4 && cuerpo.scrollTop + cuerpo.clientHeight < cuerpo.scrollHeight - 4); }
+    if (cuerpo) cuerpo.addEventListener("scroll", mas, { passive: true });
+    function pedir() { if (!pendiente) pendiente = requestAnimationFrame(medir); }
+    window.addEventListener("resize", pedir); window.addEventListener("orientationchange", pedir);
+    if (mq.addEventListener) mq.addEventListener("change", pedir);
+    if (window.MutationObserver) new MutationObserver(pedir).observe(reg, { childList: true, subtree: true, attributes: true, characterData: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pedir);
+    window.addEventListener("load", pedir);
+    medir();
+    var vv = window.visualViewport;
+    if (vv) {
+      var ajustar = function () {
+        var h = vv.height, tecl = window.innerHeight - h > 120 && h > 150;
+        if (tecl) { d.style.setProperty("--vvh", Math.round(h) + "px"); d.style.setProperty("--vvt", Math.round(vv.offsetTop) + "px"); }
+        else { d.style.removeProperty("--vvh"); d.style.removeProperty("--vvt"); }
+        d.classList.toggle("teclado", tecl); pedir();
+      };
+      vv.addEventListener("resize", ajustar); vv.addEventListener("scroll", ajustar);
+    }
+  })();
+
+  var intro = $("#intro"), introHecha = false;
   function cerrarIntro(rapido) {
     if (introHecha) return; introHecha = true;
     try { sessionStorage.setItem("intro", "1"); } catch (e) {}
