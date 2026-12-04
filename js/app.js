@@ -323,8 +323,22 @@
     });
     atras.addEventListener("click", function () { irPaso(paso - 1, true); });
 
+    // Compartir por WhatsApp (solo wa.me, con la etiqueta fija; no se usa navigator.share). Después del cierre el botón no aparece.
+    var comp = $("#regComp"), compA = $("#regCompartir");
+    var TEXTO_COMP = "Me registré gratis para La Rasca Salinera con Jhonny Rivera y Jhon Alex Castaño, este sábado 5 de diciembre en Zipaquirá. El registro cierra hoy a las 11:59 p. m.: https://rascasalinera.shop/?utm_source=whatsapp&utm_medium=referido&utm_content=ref-wa PULEP HYW650 · +18";
+    function pintarComp() { if (comp) comp.hidden = cerrado(); }
+    if (compA) {
+      compA.href = "https://wa.me/?text=" + encodeURIComponent(TEXTO_COMP);
+      compA.addEventListener("click", function (e) {
+        if (cerrado()) { e.preventDefault(); pintarComp(); return; }
+        emitir("lead", { tipo: "compartir", canal: "whatsapp" });
+      });
+      setInterval(pintarComp, 15000);
+    }
+
     function terminar() {
       ocultarForm();
+      pintarComp();
       $("#regListo").hidden = false;
       emitir("lead", { tipo: "registro", origen: "formulario" });
       try { $("#regListo").focus({ preventScroll: true }); } catch (e) {}
