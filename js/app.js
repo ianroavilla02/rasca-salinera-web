@@ -241,6 +241,15 @@
     if (LOCAL) { var qf = new URLSearchParams(location.search).get("form"); if (qf && /^\/_mock\/[\w\-\/]*$/.test(qf)) urlForm = qf; }
     var receptorOk = RX_RECEPTOR.test(urlForm) || (LOCAL && /^\/_mock\//.test(urlForm));
 
+    // Leer la respuesta del receptor (para reintentar «ocupado» y «limite»). SIN VERIFICAR contra el /exec real: un GET sí devuelve
+    // «Access-Control-Allow-Origin: *», pero el POST no se probó sin guardar un registro de verdad. Por eso arranca en false (envío a ciegas,
+    // como hasta ahora). Cuando se compruebe (ver el paso en el informe), se cambia a true y se sube el ?v= de app.js.
+    var LEER_RESPUESTA = false;
+    var qs = LOCAL ? new URLSearchParams(location.search) : null;
+    var LEER = LEER_RESPUESTA || !!(qs && qs.get("cors") === "1");        // ?cors=1 solo en el servidor de pruebas
+    var UNIDAD = (qs && +qs.get("espera")) || 1000;                       // ms por «segundo» de espera (?espera=20 acelera la prueba local)
+    var ESPERAS = [2 * UNIDAD, 4 * UNIDAD, 8 * UNIDAD];
+
     // ¿Hay algún texto entre [CORCHETES] visible (marcador sin resolver)? En producción bloquea el registro.
     function marcadores() {
       var t = (document.body.textContent || "").replace(/\s+/g, " ");
@@ -344,10 +353,41 @@
       }
       enviando = true; enviar.disabled = true; msg.className = "msg"; msg.textContent = "Enviando…";
       var libre = function () { enviando = false; enviar.disabled = false; };
-      fetch(urlForm, { method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", body: new URLSearchParams(cuerpo) })
-        .then(function () { libre(); terminar(); })
-        .catch(function () { libre(); error("No pudimos enviar su registro. Revise su conexión e intente de nuevo."); });
+      var finalizar = function (s) {
+        libre();
+        if (s === "ok") terminar();
+        else if (s === "cerrado") { ocultarForm(); $("#regCerrado").hidden = false; }
+        else if (s === "fallo") error("Hay mucha demanda y no pudimos guardar su registro. Intente de nuevo en un minuto.");
+        else error("No pudimos enviar su registro. Revise su conexión e intente de nuevo.");
+      };
+      if (!LEER) {                                                      // modo seguro: se envía y se da por enviado (la respuesta no se lee)
+        envioCiego(cuerpo).then(function () { finalizar("ok"); }, function () { finalizar("red"); });
+        return;
+      }
+      intentar(cuerpo, 0).then(finalizar);
     });
+
+    // Envío sin leer la respuesta (no-cors): el navegador no entrega lo que contesta Google, solo si la red falló.
+    function envioCiego(cuerpo) {
+      return fetch(urlForm, { method: "POST", mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", body: new URLSearchParams(cuerpo) });
+    }
+    // Envío leyendo la respuesta (cors). «ocupado», «limite» y «error» se reintentan hasta 3 veces (2, 4 y 8 s) antes de avisarle a la persona.
+    // Si la respuesta no se puede leer (CORS) se reenvía una vez a ciegas: el receptor descarta repetidos, así que no duplica.
+    function intentar(cuerpo, k) {
+      return fetch(urlForm, { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", body: new URLSearchParams(cuerpo) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var s = j && j.estado;
+          if (s === "ok" || s === "cerrado") return s;
+          if (k < ESPERAS.length) {
+            msg.className = "msg"; msg.textContent = "Hay mucha demanda. Seguimos intentando…";
+            return new Promise(function (res) { setTimeout(res, ESPERAS[k]); }).then(function () { return intentar(cuerpo, k + 1); });
+          }
+          return "fallo";
+        }, function () {
+          return envioCiego(cuerpo).then(function () { return "ok"; }, function () { return "red"; });
+        });
+    }
 
     function abrirBases() { var dlg = $("#dlgBases"); if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", ""); }
     $$("[data-bases]").forEach(function (a) {

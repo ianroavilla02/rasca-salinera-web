@@ -820,3 +820,41 @@ footer b{font-weight:700}
   .reg-sub{font-size:clamp(14px,1.75dvh,17px)}
   .reg-fila{margin-bottom:0}
 }
+
+/* ===== 2026-12-04 l · «Registrarme» y, justo debajo, «Asegurar mi entrada» (un solo botón de entradas, dentro de la tarjeta) ===== */
+.reg-entrada{display:flex;width:100%;min-height:var(--campo);margin-top:7px;padding-block:6px;font-size:14px;letter-spacing:.05em;border-color:var(--oro-vivo);color:var(--oro-vivo);background:transparent}
+.reg-entrada:hover{background:var(--oro-vivo);color:var(--noir)}
+#hero .franja-in{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+  .reg-entrada{margin-top:clamp(5px,1dvh,9px)}
+}
+@media (min-width:900px){
+  #hero .hero-grid{--campo:clamp(32px,5dvh,50px)}
+}
+@media (max-width:599px){
+  .reg-entrada{min-height:40px;margin-top:6px;font-size:13px}
+  #hero .franja-in{padding:4px var(--g) 5px;gap:0}
+  .franja-linea{font-size:clamp(15px,4.2vw,18px)}
+  .franja .cuenta{margin-top:8px;gap:6px}
+  .franja .cuenta-caja{padding:10px 1px 0}
+  .franja .cuenta-caja b{font-size:clamp(18px,5vw,22px)}
+  footer,.pulep,.pie-txt{font-size:11px;line-height:1.25}
+  footer .wrap{gap:0 8px}
+}
+@media (max-width:599px) and (max-height:800px){
+  .reg-entrada{min-height:38px;margin-top:5px}
+}
+@media (max-width:599px){
+  #hero .hero-grid{--campo:clamp(36px,4.7dvh,46px)}
+}
+@media (max-width:599px) and (max-height:800px){
+  #hero .hero-grid{--campo:35px}
+  .reg textarea{min-height:38px}
+  #formReg,.paso{gap:4px}
+  .reg-tit{font-size:24px}
+  footer{padding:3px 0 4px}
+}
+@media (max-width:599px) and (max-height:800px){
+  .franja .cuenta{margin-top:6px}
+  #hero .franja{margin-top:5px}
+}
