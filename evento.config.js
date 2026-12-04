@@ -94,7 +94,7 @@ window.EVENTO = {
   politicaUrl: "privacidad.html",
 
   
-  pixelId: "",
+  pixelId: "2275483333229410",
 
   
   mensajes: {
