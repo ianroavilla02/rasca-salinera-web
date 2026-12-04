@@ -649,3 +649,10 @@ footer{font-size:14px}
 @media (min-width:900px){
   .paso[data-paso="1"] .c-motivo{grid-column:1 / -1}
 }
+
+/* ===== 2026-12-03 i · página «Asegurar mi entrada» (entradas.html): precios, mapa y un solo botón de WhatsApp flotante ===== */
+.entradas #boletas{padding-top:calc(58px + clamp(26px,6vw,60px))}
+.entradas h1.tit-pag{text-wrap:balance;font:400 clamp(46px,13.4vw,92px)/.94 var(--impacto);letter-spacing:.01em;text-transform:uppercase;color:var(--crema);text-shadow:.045em .05em 0 var(--cobre);max-width:9em}
+.entradas .cabeza .sub{max-width:30em}
+.entradas footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wa-flota{position:fixed;z-index:40;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);bottom:calc(14px + env(safe-area-inset-bottom));min-height:56px;padding:12px 28px;font-size:17px;letter-spacing:.05em;border-radius:999px;box-shadow:0 14px 30px -8px rgba(0,0,0,.9),0 0 0 3px rgba(14,14,14,.92)}

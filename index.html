@@ -23,8 +23,8 @@
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261203h">
-<link rel="stylesheet" href="css/pop.css?v=20261203h">
+<link rel="stylesheet" href="css/estilo.css?v=20261203i">
+<link rel="stylesheet" href="css/pop.css?v=20261203i">
 </head>
 <body class="pop">
 
@@ -122,67 +122,12 @@
           <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
         </div>
         <div class="franja-acc">
-          <button class="btn btn-oro btn-grande" type="button" data-abrir="dlgCompra">Comprar boleta</button>
+          <a class="btn btn-oro btn-grande" href="entradas.html">Asegurar mi entrada</a>
           <a class="btn btn-linea btn-grande" href="#registro">Registrarme gratis</a>
         </div>
         <p class="sr" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
       </div>
     </section>
-    </div>
-  </section>
-
-
-  <section class="bloque" id="boletas">
-    <div class="wrap">
-      <div class="cabeza rv">
-        <p class="eb">Boletas</p>
-        <h2>Precios</h2>
-        <p class="sub">Por persona, con servicio incluido.</p>
-      </div>
-      <div class="pm">
-        <div class="pm-precios">
-          <div class="loc-lista" id="locLista" aria-live="polite"></div>
-          <p class="loc-pie"><span id="locActualizado">Cargando precios…</span></p>
-
-          <div class="bono rv" id="bono">
-            <div class="bono-txt">
-              <p class="bono-tit">Bono de parqueadero</p>
-              <p class="bono-precio num">Toda la noche · <b>$40.000</b></p>
-            </div>
-            <a class="btn btn-oro" id="bonoBtn" target="_blank" rel="noopener" href="#">Pedirlo por WhatsApp</a>
-          </div>
-        </div>
-        <div class="mapa-col">
-          <div class="mapa-caja" id="mapaCaja">
-            <div class="sab">
-              <div class="sab-cab">
-                <p class="eb">Puntos de venta</p>
-                <h2 class="sab-tit">Dónde comprar</h2>
-              </div>
-            </div>
-            <ul class="pv-lista" id="pvLista">
-              <li class="pv-wa"><b>WhatsApp</b><span class="num" data-cfg="whatsapp.visible"></span></li>
-            </ul>
-            <div class="mapa-embed">
-              <iframe title="Mapa: ubicación del evento, Gran Pabellón La Fraguita, Zipaquirá" src="https://www.google.com/maps?q=5.009707,-74.000205&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            </div>
-            <div class="mapa-info">
-              <div>
-                <strong data-cfg="lugar.nombre"></strong>
-                <p><span data-cfg="lugar.direccion"></span> · <span data-cfg="lugar.detalle"></span></p>
-              </div>
-              <div class="mapa-links">
-                <a class="btn btn-linea btn-mini" id="linkRuta" target="_blank" rel="noopener" href="#">Cómo llegar</a>
-                <a class="btn btn-linea btn-mini" id="linkWaze" target="_blank" rel="noopener" href="#">Waze</a>
-              </div>
-            </div>
-            <div class="mapa-wa">
-              <a class="btn btn-oro" id="btnWA" data-wa target="_blank" rel="noopener" href="#">Escríbanos por WhatsApp</a>
-              <p class="mapa-datos num"><span>Puertas 5:00 p. m. · Solo mayores de 18 (+18)</span><span>PULEP <span data-cfg="pulep"></span></span></p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -198,7 +143,7 @@
 </footer>
 
 <div class="fija" id="fija">
-  <button class="btn btn-oro" type="button" data-abrir="dlgCompra">Comprar boleta</button>
+  <a class="btn btn-oro" href="entradas.html">Asegurar mi entrada</a>
   <a class="btn btn-linea" href="#registro">Registrarme gratis</a>
 </div>
 
@@ -234,17 +179,6 @@
   </div>
 </dialog>
 
-<dialog id="dlgCompra" aria-labelledby="tCompra">
-  <div class="dlg">
-    <button class="x" type="button" data-cerrar aria-label="Cerrar">×</button>
-    <h2 id="tCompra">¿Qué boleta quiere?</h2>
-    <p class="sub" style="margin:0">Toque una y le abrimos WhatsApp.</p>
-    <div id="opcLista"></div>
-    <a class="btn btn-linea" id="opcLibre" target="_blank" rel="noopener" href="#">Tengo una pregunta</a>
-  </div>
-</dialog>
-
-
 <div class="cookies" id="cookies" hidden>
   <p>Usamos cookies de medición y publicidad (Meta) solo si usted las acepta.</p>
   <div class="fila-b"><button class="btn btn-linea" type="button" id="ckNo">Rechazar</button><button class="btn btn-oro" type="button" id="ckSi">Aceptar</button></div>
@@ -252,7 +186,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261203h"></script>
-<script src="js/app.js?v=20261203h" defer></script>
+<script src="evento.config.js?v=20261203i"></script>
+<script src="js/app.js?v=20261203i" defer></script>
 </body>
 </html>

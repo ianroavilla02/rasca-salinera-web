@@ -79,15 +79,14 @@
   $$("[data-cfg]").forEach(function (el) { var v = get(CFG, el.getAttribute("data-cfg")); if (v != null) el.textContent = v; });
   $$("#linkPolitica, #linkPolitica2, #linkPolitica3").forEach(function (a) { if (CFG.politicaUrl) a.href = CFG.politicaUrl; else { a.removeAttribute("href"); a.removeAttribute("target"); a.textContent = "[POLÍTICA DE DATOS — DUGOENT]"; } });
   var L = CFG.lugar;
-  $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
-  $("#linkWaze").href = "https://waze.com/ul?ll=" + L.lat + "," + L.lng + "&navigate=yes";
+  if ($("#linkRuta")) $("#linkRuta").href = "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
+  if ($("#linkWaze")) $("#linkWaze").href = "https://waze.com/ul?ll=" + L.lat + "," + L.lng + "&navigate=yes";
 
   if ($("#notas")) $("#notas").innerHTML = CFG.notas.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("");
 
   
   function marca() { var c = utm.utm_content || ""; if (/^prueba/i.test(c) && !REV) c = ""; return "[web" + (c ? " · " + c : "") + "] "; }
   function wa(texto) { return "https://wa.me/" + CFG.whatsapp.numero + "?text=" + encodeURIComponent(marca() + texto); }
-  function msgLoc(loc, bf) { return bf ? CFG.mensajes.bf.replace("{que}", loc.msg).replace("{precio}", cop(bf)) : CFG.mensajes[loc.grupo].replace("{que}", loc.msg); }
   function clicWA(producto) { return function () { emitir("lead", { tipo: "whatsapp", producto: producto }); }; }
 
   
@@ -107,6 +106,7 @@
   }
   function pintarLocalidades() {
     var cont = $("#locLista"), dat = {};
+    if (!cont) return;                                       // solo la página «Asegurar mi entrada» tiene el listado
     if (DATOS) DATOS.localidades.forEach(function (l) { dat[l.id] = vigente(l); });
     cont.innerHTML = CFG.localidades.map(function (loc, i) {
       var x = dat[loc.id], bf = precioBF(loc), val = bf || (x && x.precio_persona);
@@ -123,26 +123,11 @@
       return "<article class='loc rv" + (bf ? " bf" : "") + "' style='--c:" + loc.color + "'>" +
         (bf ? "<img class='bf-sello' src='assets/img/sticker-bf.webp' alt='Black Friday' width='120' height='57' loading='lazy'>" : "") +
         "<div class='loc-cab'><div class='loc-id'><h3>" + esc(loc.nombre) + "</h3>" + sub + "</div><div class='precio'>" + precio + "</div></div>" +
-        barra + "<a class='btn btn-oro btn-mini' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'>Comprar por WhatsApp</a></article>";
+        barra + "</article>";
     }).join("");
-    $$("a[data-loc]", cont).forEach(function (a) { a.addEventListener("click", clicWA(a.getAttribute("data-loc"))); });
     $$(".rv", cont).forEach(function (e) { revelar.observe(e); });
     $("#locActualizado").textContent = DATOS ? "Precios actualizados el " + etiquetaFecha(DATOS.generado) : "No pudimos leer los precios. Escríbanos por WhatsApp.";
   }
-  function pintarOpciones() {
-    var dat = {}; if (DATOS) DATOS.localidades.forEach(function (l) { dat[l.id] = vigente(l); });
-    var grupos = { palco: "Palcos de 10 personas", vip: "VIP", general: "General" }, html = "", ult = "";
-    CFG.localidades.forEach(function (loc) {
-      if (loc.grupo !== ult) { html += "<p class='opc-grupo'>" + grupos[loc.grupo] + "</p>"; ult = loc.grupo; }
-      var x = dat[loc.id], bf = precioBF(loc), val = bf || (x ? x.precio_persona : 0);
-      html += "<a class='opc' data-loc='" + loc.id + "' target='_blank' rel='noopener' href='" + wa(msgLoc(loc, bf)) + "'><span><b>" + esc(loc.nombre) + "</b><small>" + (!bf && x && x.tipo === "palco" && x.precio_unidad ? "Palco completo " + cop(x.precio_unidad) : esc(loc.sub)) + (bf ? " · Black\u00a0Friday" : "") + "</small></span><span class='der'><span class='col'><em class='num'>" + (val ? cop(val) : "") + "</em>" + (val ? "<small class='pp'>por persona</small>" : "") + "</span><span class='ir'>→</span></span></a>";
-    });
-    $("#opcLista").innerHTML = html;
-    $$("#opcLista a").forEach(function (a) { a.addEventListener("click", clicWA(a.getAttribute("data-loc"))); });
-  }
-  $("#opcLibre").href = wa(CFG.mensajes.libre);
-  $("#opcLibre").addEventListener("click", clicWA("consulta"));
-
   function cargarDatos() {
     return fetch("data/disponibilidad.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
       .then(function (r) {
@@ -153,7 +138,7 @@
       })
       .then(function (j) { DATOS = j; })
       .catch(function (e) { if (REV) console.warn("[datos] sin disponibilidad:", e); })
-      .then(function () { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); if (window.__regRevisar) window.__regRevisar(); });
+      .then(function () { pintarBF(); pintarLocalidades(); iniciarCuenta(); if (window.__regRevisar) window.__regRevisar(); });
   }
 
   
@@ -164,23 +149,25 @@
     var t0 = ahora(), tCambio = new Date(cambio).getTime(), tEvento = new Date(CFG.fecha).getTime();
     var alCambio = tCambio > t0, bfOn = bfVigente();
     objetivo = bfOn ? new Date(BF.hasta).getTime() : tEvento;
+    var fijar = function (sel, t) { var e = $(sel); if (e) e.textContent = t; };   // la cuenta regresiva solo está en la primera página
     var fechaCambio = new Date(tCambio).toLocaleDateString("es-CO", { timeZone: BOGOTA, weekday: "long", day: "numeric", month: "long" });
     if (bfOn) {
       var finBF = new Date(BF.hasta).toLocaleDateString("es-CO", { timeZone: BOGOTA, weekday: "long", day: "numeric", month: "long" }).replace(",", "");
-      $("#cuentaEb").textContent = "Black\u00a0Friday";
-      $("#cuentaTitulo").textContent = "Black\u00a0Friday termina el " + finBF;
+      fijar("#cuentaEb", "Black\u00a0Friday");
+      fijar("#cuentaTitulo", "Black\u00a0Friday termina el " + finBF);
       if ($("#cuentaSub")) $("#cuentaSub").textContent = "VIP y Platino con precio de Black\u00a0Friday hasta las 11:59 p.\u00a0m." + (alCambio ? " Los palcos suben el " + fechaCambio.replace(",", "") + "." : "");
-      $("#cuentaPie").textContent = "Cuenta regresiva hasta el fin de Black\u00a0Friday.";
+      fijar("#cuentaPie", "Cuenta regresiva hasta el fin de Black\u00a0Friday.");
     } else {
-      $("#cuentaEb").textContent = "Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.";
-      $("#cuentaTitulo").textContent = "Cuenta regresiva";
-      $("#cuentaPie").textContent = "Cuenta regresiva para la Rasca Salinera.";
+      fijar("#cuentaEb", "Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.");
+      fijar("#cuentaTitulo", "Cuenta regresiva");
+      fijar("#cuentaPie", "Cuenta regresiva para la Rasca Salinera.");
     }
     clearInterval(cuentaTimer); tic(); cuentaTimer = setInterval(tic, 1000);
   }
   function tic() {
-    if (claveVista !== claveEstado()) { pintarBF(); pintarLocalidades(); pintarOpciones(); iniciarCuenta(); return; }   
+    if (claveVista !== claveEstado()) { pintarBF(); pintarLocalidades(); iniciarCuenta(); return; }   
     if (document.hidden && cuentaTimer) return;
+    if (!$("#cD")) return;                                   // página sin cuenta regresiva
     var r = Math.max(0, objetivo - ahora()), s = Math.floor(r / 1000);
     var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
     $("#cD").textContent = z(dd); $("#cH").textContent = z(hh); $("#cM").textContent = z(mm); $("#cS").textContent = z(ss);
@@ -208,8 +195,8 @@
   window.GS = { CFG: CFG, REV: REV, $: $, $$: $$, esc: esc, wa: wa, emitir: emitir, puntosVisibles: puntosVisibles, cargarLeaflet: cargarLeaflet, utm: utm };
 
   
-  $("#linkRuta").addEventListener("click", function () { emitir("lead", { tipo: "como_llegar", destino: "evento", origen: "mapa" }); });
-  $("#linkWaze").addEventListener("click", function () { emitir("lead", { tipo: "waze", destino: "evento", origen: "mapa" }); });
+  if ($("#linkRuta")) $("#linkRuta").addEventListener("click", function () { emitir("lead", { tipo: "como_llegar", destino: "evento", origen: "mapa" }); });
+  if ($("#linkWaze")) $("#linkWaze").addEventListener("click", function () { emitir("lead", { tipo: "waze", destino: "evento", origen: "mapa" }); });
 
   
   (function () {
@@ -217,12 +204,11 @@
     var h = puntosVisibles().map(function (p) { return "<li><b>" + esc(p.nombre) + " · " + esc(p.direccion) + "</b>" + (p.horario ? "<span>" + esc(p.horario) + "</span>" : "") + "</li>"; });
     CFG.municipios.forEach(function (m) {
       if (m.puntoSinDireccion && !CFG.puntosVenta.some(function (p) { return p.municipio === m.id; })) {
-        var lugar = m.puntoSinDireccion.replace(/^el /i, ""), msgPV = CFG.mensajes.puntoSinDireccion.replace("{lugar}", m.puntoSinDireccion).replace("{municipio}", m.nombre);
-        h.push("<li class='pv-sin'><b>" + esc(m.nombre) + " · " + esc(lugar.charAt(0).toUpperCase() + lugar.slice(1)) + "</b><span>Escríbanos y le damos la dirección.</span><a class='btn btn-oro btn-mini' data-pv-wa target='_blank' rel='noopener' href='" + wa(msgPV) + "'>Escribir por WhatsApp</a></li>");
+        var lugar = m.puntoSinDireccion.replace(/^el /i, "");   // sin botón: la página tiene un solo WhatsApp, el flotante
+        h.push("<li class='pv-sin'><b>" + esc(m.nombre) + " · " + esc(lugar.charAt(0).toUpperCase() + lugar.slice(1)) + "</b><span>Escríbanos por WhatsApp y le damos la dirección.</span></li>");
       }
     });
     cont.insertAdjacentHTML("beforeend", h.join(""));
-    $$("a[data-pv-wa]", cont).forEach(function (x) { x.addEventListener("click", clicWA("punto_venta")); });
   })();
 
   (function () {
@@ -234,19 +220,6 @@
 
   
   $$("[data-wa]").forEach(function (a) { a.href = wa(CFG.mensajes.libre); a.addEventListener("click", clicWA("consulta")); });
-  (function () {
-    var b = $("#bonoBtn"); if (!b) return;
-    b.href = wa(CFG.mensajes.parqueadero);
-    b.addEventListener("click", clicWA("parqueadero"));
-  })();
-
-  
-  $$("[data-abrir]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var dlg = document.getElementById(b.getAttribute("data-abrir"));
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    });
-  });
   $$("dialog").forEach(function (dlg) {
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     $$("[data-cerrar]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
@@ -468,7 +441,7 @@
 
   function comenzar() { d.classList.add("go");  }
   
-  new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#hero"));
+  if ($("#fija") && $("#hero")) new IntersectionObserver(function (es) { $("#fija").classList.toggle("ver", !es[0].isIntersecting); }, { threshold: 0 }).observe($("#hero"));
   if ($("#cab")) addEventListener("scroll", function () { $("#cab").classList.toggle("fondo", scrollY > 30); }, { passive: true });
 
   emitir("visit", { pagina: location.pathname });

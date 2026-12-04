@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#390007">
+<title>Asegurar mi entrada · La Rasca Salinera · 5 de diciembre · Zipaquirá</title>
+<meta name="description" content="Precios de las boletas y mapa de La Rasca Salinera. Sábado 5 de diciembre en el Gran Pabellón La Fraguita, Zipaquirá.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E060E'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F8C000' font-family='Georgia,serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add("ligero");
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) d.classList.add("fx");
+  window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
+})();
+</script>
+<link rel="stylesheet" href="css/estilo.css?v=20261203i">
+<link rel="stylesheet" href="css/pop.css?v=20261203i">
+</head>
+<body class="pop entradas">
+
+<header class="cab fondo" id="cab">
+  <div class="wrap">
+    <a class="marca" href="./">La Rasca Salinera</a>
+    <span class="fecha-cab">Sáb. 5 dic. · Zipaquirá</span>
+  </div>
+</header>
+
+<main>
+  <section class="bloque" id="boletas">
+    <div class="wrap">
+      <div class="cabeza rv">
+        <p class="eb">Boletas</p>
+        <h1 class="tit-pag">Asegurar mi entrada</h1>
+        <p class="sub">Por persona, con servicio incluido. Para asegurarla, escríbanos por WhatsApp con el botón de abajo.</p>
+      </div>
+      <div class="pm">
+        <div class="pm-precios">
+          <div class="loc-lista" id="locLista" aria-live="polite"></div>
+          <p class="loc-pie"><span id="locActualizado">Cargando precios…</span></p>
+
+          <div class="bono rv" id="bono">
+            <div class="bono-txt">
+              <p class="bono-tit">Bono de parqueadero</p>
+              <p class="bono-precio num">Toda la noche · <b>$40.000</b></p>
+              <p class="bono-sub">Para pedirlo, escríbanos por WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mapa-col">
+          <div class="mapa-caja" id="mapaCaja">
+            <div class="sab">
+              <div class="sab-cab">
+                <p class="eb">Puntos de venta</p>
+                <h2 class="sab-tit">Dónde comprar</h2>
+              </div>
+            </div>
+            <ul class="pv-lista" id="pvLista">
+              <li class="pv-wa"><b>WhatsApp</b><span class="num" data-cfg="whatsapp.visible"></span></li>
+            </ul>
+            <div class="mapa-embed">
+              <iframe title="Mapa: ubicación del evento, Gran Pabellón La Fraguita, Zipaquirá" src="https://www.google.com/maps?q=5.009707,-74.000205&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <div class="mapa-info">
+              <div>
+                <strong data-cfg="lugar.nombre"></strong>
+                <p><span data-cfg="lugar.direccion"></span> · <span data-cfg="lugar.detalle"></span></p>
+              </div>
+              <div class="mapa-links">
+                <a class="btn btn-linea btn-mini" id="linkRuta" target="_blank" rel="noopener" href="#">Cómo llegar</a>
+                <a class="btn btn-linea btn-mini" id="linkWaze" target="_blank" rel="noopener" href="#">Waze</a>
+              </div>
+            </div>
+            <div class="mapa-wa">
+              <p class="mapa-datos num"><span>Puertas 5:00 p. m. · Solo mayores de 18 (+18)</span><span>PULEP <span data-cfg="pulep"></span></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="pulep">PULEP <span data-cfg="pulep"></span> · SOLO MAYORES DE 18 AÑOS</p>
+    <p><b data-cfg="productor"></b> presenta La Rasca Salinera. El exceso de alcohol es perjudicial para la salud.</p>
+    <p><a id="linkPolitica" href="#" target="_blank" rel="noopener">Aviso de privacidad</a><span> · </span><a href="./">Volver a La Rasca Salinera</a></p>
+  </div>
+</footer>
+
+<a class="btn btn-oro wa-flota" id="waFlota" data-wa target="_blank" rel="noopener" href="#">Escribir por WhatsApp</a>
+
+<div class="cookies" id="cookies" hidden>
+  <p>Usamos cookies de medición y publicidad (Meta) solo si usted las acepta.</p>
+  <div class="fila-b"><button class="btn btn-linea" type="button" id="ckNo">Rechazar</button><button class="btn btn-oro" type="button" id="ckSi">Aceptar</button></div>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
+
+<script src="evento.config.js?v=20261203i"></script>
+<script src="js/app.js?v=20261203i" defer></script>
+</body>
+</html>
