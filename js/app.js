@@ -120,12 +120,11 @@
         barra = x.palcos_libres > 0 ? "<p class='quedan'>" + (x.palcos_libres === 1 ? "Queda <b class='num'>1</b> palco" : "Quedan <b class='num'>" + x.palcos_libres + "</b> palcos") + "</p>" : "<p class='quedan no'><b>Palcos agotados</b></p>";
       } else if (x && !x.disponible) { barra = "<p class='quedan no'><b>Agotado</b></p>"; }
       var sub = loc.grupo === "palco" || !loc.sub ? "" : "<p class='sub2'>" + esc(loc.sub) + "</p>";
-      return "<article class='loc rv" + (bf ? " bf" : "") + "' style='--c:" + loc.color + "'>" +
+      return "<article class='loc" + (bf ? " bf" : "") + "' style='--c:" + loc.color + "'>" +
         (bf ? "<img class='bf-sello' src='assets/img/sticker-bf.webp' alt='Black Friday' width='120' height='57' loading='lazy'>" : "") +
         "<div class='loc-cab'><div class='loc-id'><h3>" + esc(loc.nombre) + "</h3>" + sub + "</div><div class='precio'>" + precio + "</div></div>" +
         barra + "</article>";
     }).join("");
-    $$(".rv", cont).forEach(function (e) { revelar.observe(e); });
     $("#locActualizado").textContent = DATOS ? "Precios actualizados el " + etiquetaFecha(DATOS.generado) : "No pudimos leer los precios. Escríbanos por WhatsApp.";
   }
   function cargarDatos() {
@@ -158,7 +157,7 @@
       if ($("#cuentaSub")) $("#cuentaSub").textContent = "VIP y Platino con precio de Black\u00a0Friday hasta las 11:59 p.\u00a0m." + (alCambio ? " Los palcos suben el " + fechaCambio.replace(",", "") + "." : "");
       fijar("#cuentaPie", "Cuenta regresiva hasta el fin de Black\u00a0Friday.");
     } else {
-      fijar("#cuentaEb", "Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.");
+      fijar("#cuentaEb", "Sábado 5 de diciembre · Zipaquirá");
       fijar("#cuentaTitulo", "Cuenta regresiva");
       fijar("#cuentaPie", "Cuenta regresiva para la Rasca Salinera.");
     }
@@ -284,8 +283,6 @@
       atras.hidden = n === 1; sigue.hidden = n === 2; enviar.hidden = n !== 2;
       limpiar();
       if (mover) {
-        var r = $("#registro").getBoundingClientRect();
-        if (r.top < 0 || r.top > innerHeight * .5) $("#registro").scrollIntoView({ block: "start", behavior: d.classList.contains("fx") ? "smooth" : "auto" });
         var f = $(".paso:not([hidden]) a, .paso:not([hidden]) input", form); if (f) f.focus({ preventScroll: true });
       }
     }
@@ -338,7 +335,7 @@
         evento: CFG.slug, nombre: f.nombre.trim(), celular: celularValido(f.celular), correo: f.correo.trim().toLowerCase(), municipio: f.municipio,
         motivo: (f.motivo || "").trim().slice(0, 500),
         mayor_18: "si", acepta_bases: "si", autoriza_datos: "si", novedades: f.novedades ? "si" : "no", sigue_dugoent: "si",
-        autorizacion_version: "2026-12-03", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
+        autorizacion_version: "2026-12-04", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
         utm_content: utm.utm_content || "", utm_source: utm.utm_source || "", utm_medium: utm.utm_medium || "", utm_campaign: utm.utm_campaign || ""
       };
       if (!urlForm) {                                                    // solo servidor de pruebas sin receptor: se simula
@@ -378,7 +375,7 @@
     if (!a || !b) return;
     var callado = false, yaSono = false, ultimo = 0;
     var eventos = ["pointerdown", "touchend", "click", "keydown", "wheel", "scroll"];
-    function pintar() { var on = !a.paused; b.classList.toggle("on", on); b.textContent = on ? "Silenciar" : "Activar sonido"; }
+    function pintar() { var on = !a.paused; b.classList.toggle("on", on); b.textContent = on ? "Silenciar" : "Activar sonido"; b.setAttribute("aria-label", on ? "Silenciar el sonido de fondo" : "Activar el sonido de fondo"); }
     function quitar() { eventos.forEach(function (t) { window.removeEventListener(t, toque, true); }); }
     function intentar() {
       if (callado || !a.paused) return;
@@ -408,7 +405,7 @@
     cancelAnimationFrame(rafPolvo);
     if (rapido) intro.style.transition = "transform .5s, opacity .3s .1s";
     intro.classList.add("fuera");
-    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1700);
+    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1000);
     comenzar();
   }
   var rafPolvo = 0;
@@ -453,7 +450,7 @@
     polvo();
     $("#saltar").addEventListener("click", function () { cerrarIntro(true); });
     intro.addEventListener("click", function () { cerrarIntro(true); });
-    setTimeout(function () { cerrarIntro(false); }, 3600);
+    setTimeout(function () { cerrarIntro(false); }, 1600);
   } else { if (intro) intro.parentNode.removeChild(intro); comenzar(); }
-  setTimeout(function () { if (!introHecha && intro && intro.parentNode) cerrarIntro(true); }, 5500);  
+  setTimeout(function () { if (!introHecha && intro && intro.parentNode) cerrarIntro(true); }, 3000);  
 })();

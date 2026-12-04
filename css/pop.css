@@ -656,3 +656,167 @@ footer{font-size:14px}
 .entradas .cabeza .sub{max-width:30em}
 .entradas footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .wa-flota{position:fixed;z-index:40;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);bottom:calc(14px + env(safe-area-inset-bottom));min-height:56px;padding:12px 28px;font-size:17px;letter-spacing:.05em;border-radius:999px;box-shadow:0 14px 30px -8px rgba(0,0,0,.9),0 0 0 3px rgba(14,14,14,.92)}
+
+/* ===== 2026-12-04 j · pantalla fija: la primera página entra en una sola pantalla (sin barra fija, sin animaciones, sin espacios muertos) ===== */
+html{scroll-behavior:auto;scroll-padding-top:0}
+.rayos,.brasas{animation:none!important}
+body.pop:not(.entradas){min-height:100dvh;display:flex;flex-direction:column}
+body.pop:not(.entradas)>main{flex:1 0 auto;display:flex;flex-direction:column}
+#hero{flex:1 0 auto;display:flex;flex-direction:column;padding:0}
+#hero .hero-grid{flex:1 0 auto;display:flex;flex-direction:column;gap:0;max-width:none;width:100%;margin:0;padding:8px var(--g) 0;--campo:clamp(38px,5.1dvh,46px)}
+#hero .reg{order:1;margin:0;padding:10px 14px 12px;width:100%;max-width:none}
+#hero .franja{order:2}
+#hero .duo{order:3}
+
+/* formulario compacto */
+.reg-fila{gap:6px}
+.reg-eb{font-size:14px;padding:.3em .7em .22em}
+.reg-sonido{min-height:32px;padding:0 12px;font-size:12px}
+.reg-tit{margin:6px 0 0;font-size:clamp(25px,7.3vw,31px);line-height:.98}
+.reg-sub{margin-top:3px;font-size:14px;line-height:1.3}
+.pasos{margin:6px 0 7px;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pasos li{padding:4px 8px;font-size:12px;border-width:1.5px;white-space:nowrap}
+.pasos b{width:20px;height:20px;font-size:15px}
+#formReg{gap:7px}
+.paso{gap:7px}
+.paso[data-paso="1"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.paso[data-paso="1"] .c-ancho,.paso[data-paso="1"] .c-motivo,.paso[data-paso="1"] .check,.paso[data-paso="1"] .trampa{grid-column:1 / -1}
+label.c{gap:2px;font-size:14px;line-height:1.15}
+.reg input[type=text],.reg input[type=tel],.reg input[type=email],.reg select{min-height:var(--campo);padding-top:0;padding-bottom:0}
+.reg select{background-position:calc(100% - 22px) calc(50% - 1px),calc(100% - 16px) calc(50% - 1px)}
+.reg textarea{min-height:calc(var(--campo) * 1.3);padding:8px 12px;font-size:16px;line-height:1.3}
+label.c-motivo{line-height:1.2}
+.reg .c-motivo .ayuda{font-size:12.5px;line-height:1.3}
+.reg .check{grid-template-columns:22px 1fr;gap:9px;align-items:center;font-size:13px;line-height:1.3}
+.check input{width:22px;height:22px;margin-top:0}
+.aviso-ig{padding:7px 10px;font-size:14px;line-height:1.3}
+.paso-tit{font-size:clamp(24px,6.4vw,28px)}
+.btn-ig{min-height:var(--campo);padding:10px 14px}
+.reg-botones{position:relative}
+.reg-botones .btn{min-height:var(--campo);padding-block:6px}
+.reg .msg{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;margin:0;padding:6px 10px;border:1px solid #ff9d8a;border-radius:6px;background:#2a0a12;font-size:13px;line-height:1.3}
+.reg-listo,.reg-cerrado{margin-top:10px;padding:12px}
+.listo-txt{margin-top:8px;font-size:14px}
+
+/* franja: fecha, cuenta regresiva y un solo botón */
+#hero .franja{margin:8px calc(var(--g) * -1) 0;border-top:3px solid var(--oro-vivo);border-bottom:0}
+#hero .franja-in{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:2px 10px;padding:5px var(--g) 7px}
+.franja-txt{grid-column:1 / -1;justify-content:center}
+.franja-linea{font-size:clamp(16px,4.4vw,19px);text-align:center;margin:0;line-height:1.05}
+.franja .cuenta{gap:5px;margin:9px 0 0}
+.franja .cuenta-caja{min-width:0;flex:1 1 0;padding:11px 1px 1px}
+.franja .cuenta-caja b{font-size:clamp(19px,5.4vw,24px)}
+.franja .cuenta-caja span{top:-9px;font-size:10.5px;padding:.24em .4em .16em;letter-spacing:.06em}
+.franja-acc{display:block;width:auto}
+.franja-acc .btn-grande{width:100%;min-height:44px;padding:4px 8px;font-size:13px;line-height:1.1;letter-spacing:.03em;margin-top:9px}
+
+/* artistas: ocupan lo que sobra de la pantalla, recortados sin deformar */
+#hero .duo{display:flex;flex:1 1 0;min-height:0;margin:0 calc(var(--g) * -1);pointer-events:none}
+#hero .duo::before{inset:0;background:url(../assets/img/trama.webp) center/cover no-repeat}
+#hero .lado{position:relative;flex:1 1 50%;width:auto;min-width:0;margin:8px 0 0;overflow:hidden}
+#hero .lado .art{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 8%}
+#hero .nombre{left:50%;right:auto;bottom:5px;translate:-50% 0;font-size:12px;padding:.3em .6em .22em}
+
+/* pie legal compacto */
+footer{padding:6px 0 8px;font-size:12px;line-height:1.3;border-top:0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 12px;text-align:center}
+footer p{margin:0}
+.pulep{font-size:12px;letter-spacing:.1em}
+.pie-txt{font-size:12px}
+footer b{font-weight:700}
+
+@media (max-width:599px){
+  #hero .reg{padding:8px 12px 10px}
+  .reg-eb{display:none}
+  .reg-fila{position:absolute;top:8px;right:10px;z-index:7}
+  .reg-sonido{width:34px;height:34px;min-height:34px;padding:0;justify-content:center;font-size:0}
+  .reg-tit{margin-top:0;padding-right:46px}
+  footer,.pulep,.pie-txt{font-size:11.5px}
+}
+@media (min-width:600px) and (max-width:899px){
+  #hero .reg{max-width:560px;margin-inline:auto}
+}
+
+@media (min-width:900px){
+  #hero .hero-grid{--regw:clamp(480px,38vw,580px);--campo:clamp(34px,5.2dvh,46px);display:grid;grid-template-columns:minmax(0,1fr) var(--regw) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"izq reg der" "franja franja franja";align-items:stretch;padding:0}
+  #hero .duo{display:contents}
+  #hero .duo::before{display:none}
+  #hero .lado{position:relative;top:auto;height:auto;align-self:stretch;margin:0;z-index:2;min-height:0}
+  #hero .lado-jhonny{grid-area:izq}
+  #hero .lado-jhon{grid-area:der}
+  #hero .lado::before{display:none}
+  #hero .lado .art{left:50%;top:auto;bottom:0;translate:-50% 0;width:auto;height:100%;max-height:100%;aspect-ratio:696/732;object-fit:contain}
+  #hero .nombre{bottom:4%;font-size:clamp(16px,1.6vw,24px)}
+  #hero .reg{grid-area:reg;z-index:5;padding:clamp(8px,1.6dvh,20px) 26px;display:flex;flex-direction:column;justify-content:center}
+  #hero .franja{grid-area:franja;margin:0;order:0}
+  #hero .franja-in{max-width:1480px;display:flex;flex-direction:row;justify-content:center;gap:10px 36px;padding:8px var(--g) 8px}
+  .franja-txt{flex:0 1 auto}
+  .franja-linea{font-size:clamp(20px,1.9vw,28px);white-space:nowrap}
+  .franja .cuenta{flex:0 0 auto;margin:0;gap:10px}
+  .franja .cuenta-caja{flex:0 0 auto;min-width:64px;padding:13px 6px 3px}
+  .franja .cuenta-caja b{font-size:30px}
+  .franja .cuenta-caja span{top:-10px;font-size:12px}
+  .franja-acc{flex:0 0 auto}
+  .franja-acc .btn-grande{margin:0;min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
+  .reg-tit{font-size:clamp(28px,5.3dvh,44px);margin-top:clamp(4px,1dvh,10px)}
+  #formReg,.paso{gap:clamp(5px,1dvh,10px)}
+  .paso[data-paso="1"] .c-ancho{grid-column:auto}
+  .reg .c-motivo .ayuda{font-size:12px}
+  .reg .check{font-size:13px}
+  footer{padding:7px 0 8px}
+  footer .wrap{gap:1px 22px}
+}
+@media (min-width:900px) and (max-width:1199px){
+  .paso[data-paso="1"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* entradas.html: sin huecos; el padding de abajo es solo el del botón flotante */
+.entradas #boletas{padding-top:calc(58px + 18px);padding-bottom:14px}
+.entradas .cabeza{margin-bottom:16px;gap:8px}
+.entradas h1.tit-pag{font-size:clamp(40px,10vw,64px)}
+.entradas .bono{margin-top:16px}
+.entradas footer{padding:8px 0 calc(56px + 14px + 14px + env(safe-area-inset-bottom))}
+.entradas .pm{gap:20px}
+.entradas .loc-lista{gap:12px}
+
+/* j · ajustes por tamaño */
+@media (max-width:599px){
+  #hero .duo{display:flex;container-type:size;flex:1 1 0;min-height:0}
+  #hero .reg{flex:0 0 auto}
+}
+@container (max-height:62px){
+  #hero .lado,#hero .duo::before{visibility:hidden}
+}
+@media (max-width:599px) and (max-height:800px){
+  #hero .hero-grid{--campo:36px;padding-top:6px}
+  #hero .reg{padding:6px 12px 8px}
+  .pasos{margin:4px 0 4px}
+  .pasos li{padding:2px 8px}
+  .reg-tit{font-size:25px}
+  .reg-sub{font-size:13px;margin-top:2px}
+  #formReg{margin-top:6px}
+  label.c{font-size:13px;gap:1px}
+  .paso[data-paso="1"]{gap:4px 10px}
+  .reg textarea{min-height:42px;padding:5px 10px}
+  .reg .c-motivo .ayuda{font-size:12px;line-height:1.25}
+  .reg .check{font-size:12.5px;line-height:1.25}
+  .check input{width:20px;height:20px}
+  .reg .check{grid-template-columns:20px 1fr;gap:8px}
+  #formReg,.paso{gap:5px}
+  #hero .franja{margin-top:6px}
+  #hero .franja-in{padding:4px var(--g) 5px}
+  .franja .cuenta{margin-top:8px}
+  .franja-acc .btn-grande{min-height:40px;margin-top:8px}
+  footer{padding:4px 0 5px}
+  footer,.pulep,.pie-txt{font-size:11px;line-height:1.25}
+}
+@media (min-width:900px){
+  #hero .reg{align-self:center;--ft:clamp(14px,1.75dvh,17px)}
+  #hero .hero-grid{--campo:clamp(34px,5.2dvh,50px)}
+  label.c{font-size:var(--ft)}
+  .reg .check{font-size:clamp(13px,1.6dvh,16px)}
+  .reg .c-motivo .ayuda{font-size:clamp(12px,1.5dvh,14px)}
+  .reg-tit{font-size:clamp(28px,5.3dvh,52px)}
+  .reg-sub{font-size:clamp(14px,1.75dvh,17px)}
+  .reg-fila{margin-bottom:0}
+}

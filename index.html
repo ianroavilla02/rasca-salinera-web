@@ -19,12 +19,11 @@
   try { vista = sessionStorage.getItem("intro") === "1"; } catch (e) {}
   var forzar = /[?&]intro\b/.test(location.search), sin = /[?&]sinintro\b/.test(location.search), quieto = q("(prefers-reduced-motion:reduce)");
   d.classList.add(sin || (!forzar && (quieto || vista)) ? "ligero" : "anim");
-  if (!quieto) { d.classList.add("fx"); setTimeout(function () { d.classList.add("go"); }, 7000); }   
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261203i">
-<link rel="stylesheet" href="css/pop.css?v=20261203i">
+<link rel="stylesheet" href="css/estilo.css?v=20261204k">
+<link rel="stylesheet" href="css/pop.css?v=20261204k">
 </head>
 <body class="pop">
 
@@ -61,7 +60,7 @@
         <audio id="cunaAudio" loop preload="none" src="assets/audio/cuna.m4a"></audio>
         <div class="reg-fila"><p class="eb reg-eb">Lista de invitados</p><button class="reg-sonido" type="button" id="cunaSonido">Activar sonido</button></div>
         <h2 class="reg-tit" id="regTit">Nos llevamos a 50. ¿Va a ser uno de ellos? Regístrese</h2>
-        <p class="reg-sub">Gratis y sin comprar boleta. <b>Cupo seguro solo para los primeros 50.</b> Cierra <span data-cfg="participe.cierreTexto"></span></p>
+        <p class="reg-sub">Gratis. Cierra <span data-cfg="participe.cierreTexto"></span></p>
         <ol class="pasos" id="pasos" aria-label="Pasos del registro">
           <li class="on" data-p="1"><b class="num">1</b><span>Sus datos</span></li>
           <li data-p="2"><b class="num">2</b><span>Instagram</span></li>
@@ -70,22 +69,21 @@
         <form id="formReg" novalidate autocomplete="on">
           <fieldset class="paso" data-paso="1">
             <legend class="sr">Paso 1 de 2: sus datos</legend>
-            <p class="aviso-ig" role="note"><b>Falta poco para quedar en la lista.</b> Al final le pedimos seguir a <span data-cfg="participe.igDugoent"></span> en Instagram. Es lo único que necesitamos: sin esto, su registro no cuenta.</p>
-            <label class="c">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
+            <label class="c c-ancho">Nombre completo<input type="text" name="nombre" autocomplete="name" required></label>
             <label class="c">Celular (WhatsApp)<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>
-            <label class="c">Correo<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
             <label class="c">Municipio<select name="municipio" id="regMun" autocomplete="address-level2" required><option value="">Escoja</option></select></label>
-            <label class="c c-motivo"><span>¿Por qué quiere ver a Jhonny Rivera y Jhon Alex Castaño? <span class="op">(opcional)</span></span><textarea name="motivo" id="regMotivo" rows="3" maxlength="500" aria-describedby="motivoAyuda"></textarea><small class="ayuda" id="motivoAyuda">Con esta respuesta escogemos a las 3 personas que conocerán a los artistas.</small></label>
+            <label class="c c-ancho">Correo<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
+            <label class="c c-motivo"><span>¿Por qué quiere ver a Jhonny Rivera y Jhon Alex Castaño? <span class="op">(opcional)</span></span><textarea name="motivo" id="regMotivo" rows="2" maxlength="500" aria-describedby="motivoAyuda"></textarea><small class="ayuda" id="motivoAyuda">Con esta respuesta escogemos a 3 personas para conocer a los artistas.</small></label>
             <div class="trampa" aria-hidden="true"><label>Sitio web<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
             <label class="check"><input type="checkbox" name="mayor" required><span>Soy mayor de 18 y acepto las <a href="#bases" data-bases>condiciones</a>.</span></label>
-            <label class="check"><input type="checkbox" name="autoriza" required><span id="legalTxt">Autorizo a <span data-cfg="productor"></span> a usar mis datos (se guardan en Google) solo para esta lista y para contactarme sobre este evento (Ley 1581 de 2012). <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
+            <label class="check"><input type="checkbox" name="autoriza" required><span id="legalTxt">Autorizo a <span data-cfg="productor"></span> a usar mis datos para esta lista y contactarme (Ley 1581 de 2012). <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
             <label class="check"><input type="checkbox" name="novedades"><span>Quiero novedades de Dugoent (opcional).</span></label>
           </fieldset>
 
           <fieldset class="paso" data-paso="2" hidden>
             <legend class="sr">Paso 2 de 2: seguir a Dugoent</legend>
             <p class="paso-tit">Siga a Dugoent en Instagram</p>
-            <p class="aviso-ig" role="note"><b>Último paso y queda en la lista:</b> siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es lo único que le pedimos: sin esto, su registro no cuenta.</p>
+            <p class="aviso-ig" role="note">Sin este paso, su registro no cuenta.</p>
             <a class="btn btn-oro btn-ig" id="igDugoent" target="_blank" rel="noopener" href="#">Abrir <span data-cfg="participe.igDugoent"></span></a>
             <label class="check"><input type="checkbox" name="sigue_dugoent" required><span>Ya sigo a <span data-cfg="participe.igDugoent"></span>.</span></label>
           </fieldset>
@@ -100,19 +98,18 @@
 
         <div class="reg-listo" id="regListo" hidden tabindex="-1">
           <p class="listo-sello">Ya está en la lista</p>
-          <p class="listo-txt">Los primeros 50 registros completos tienen cupo seguro en La Rasca Salinera. Si usted quedó entre ellos, le escribimos por WhatsApp el viernes 4 de diciembre antes de las 7:00 p. m. <b>Siga a <span data-cfg="participe.igDugoent"></span>: si no lo sigue, pierde su cupo.</b></p>
+          <p class="listo-txt">Si queda entre los primeros 50, le escribimos por WhatsApp el viernes 4 de diciembre antes de las 7:00 p. m. <b>Siga a <span data-cfg="participe.igDugoent"></span>: sin eso, pierde el cupo.</b></p>
         </div>
         <div class="reg-cerrado" id="regCerrado" hidden>
           <p class="listo-sello">Registro cerrado</p>
           <p class="listo-txt">El registro ya cerró. Las boletas siguen a la venta.</p>
         </div>
-        <p class="reg-pie"><a href="#bases" data-bases>Condiciones del registro</a></p>
       </div>
 
     <section class="franja" id="cuenta-bloque" aria-label="Cuenta regresiva">
       <div class="franja-in">
         <div class="franja-txt">
-          <p class="franja-linea" id="cuentaEb">Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.</p>
+          <p class="franja-linea" id="cuentaEb">Sábado 5 de diciembre · Zipaquirá</p>
           <h2 class="sr" id="cuentaTitulo">Cuenta regresiva</h2>
         </div>
         <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
@@ -123,7 +120,6 @@
         </div>
         <div class="franja-acc">
           <a class="btn btn-oro btn-grande" href="entradas.html">Asegurar mi entrada</a>
-          <a class="btn btn-linea btn-grande" href="#registro">Registrarme gratis</a>
         </div>
         <p class="sr" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
       </div>
@@ -136,17 +132,11 @@
 
 <footer>
   <div class="wrap">
-    <p class="pulep">PULEP <span data-cfg="pulep"></span> · SOLO MAYORES DE 18 AÑOS</p>
-    <p><b data-cfg="productor"></b> presenta La Rasca Salinera. El exceso de alcohol es perjudicial para la salud.</p>
-    <p><a id="linkPolitica" href="#" target="_blank" rel="noopener">Aviso de privacidad</a><span> · </span><a href="#bases" data-bases>Condiciones del registro</a></p>
+    <p class="pulep">PULEP <span data-cfg="pulep"></span> · +18</p>
+    <p class="pie-txt">El exceso de alcohol es perjudicial para la salud.</p>
+    <p class="pie-txt">Presenta <b data-cfg="productor"></b> · <a id="linkPolitica" href="#" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="#bases" data-bases>Condiciones</a></p>
   </div>
 </footer>
-
-<div class="fija" id="fija">
-  <a class="btn btn-oro" href="entradas.html">Asegurar mi entrada</a>
-  <a class="btn btn-linea" href="#registro">Registrarme gratis</a>
-</div>
-
 
 <dialog id="dlgBases" aria-labelledby="tBases">
   <div class="dlg bases">
@@ -186,7 +176,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261203i"></script>
-<script src="js/app.js?v=20261203i" defer></script>
+<script src="evento.config.js?v=20261204k"></script>
+<script src="js/app.js?v=20261204k" defer></script>
 </body>
 </html>

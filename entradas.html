@@ -14,12 +14,11 @@
 (function () {
   var d = document.documentElement;
   d.classList.add("ligero");
-  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) d.classList.add("fx");
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261203i">
-<link rel="stylesheet" href="css/pop.css?v=20261203i">
+<link rel="stylesheet" href="css/estilo.css?v=20261204k">
+<link rel="stylesheet" href="css/pop.css?v=20261204k">
 </head>
 <body class="pop entradas">
 
@@ -33,21 +32,21 @@
 <main>
   <section class="bloque" id="boletas">
     <div class="wrap">
-      <div class="cabeza rv">
+      <div class="cabeza">
         <p class="eb">Boletas</p>
         <h1 class="tit-pag">Asegurar mi entrada</h1>
-        <p class="sub">Por persona, con servicio incluido. Para asegurarla, escríbanos por WhatsApp con el botón de abajo.</p>
+        <p class="sub">Por persona, con servicio incluido.</p>
       </div>
       <div class="pm">
         <div class="pm-precios">
           <div class="loc-lista" id="locLista" aria-live="polite"></div>
           <p class="loc-pie"><span id="locActualizado">Cargando precios…</span></p>
 
-          <div class="bono rv" id="bono">
+          <div class="bono" id="bono">
             <div class="bono-txt">
               <p class="bono-tit">Bono de parqueadero</p>
               <p class="bono-precio num">Toda la noche · <b>$40.000</b></p>
-              <p class="bono-sub">Para pedirlo, escríbanos por WhatsApp.</p>
+              <p class="bono-sub">Pídalo por WhatsApp.</p>
             </div>
           </div>
         </div>
@@ -87,9 +86,9 @@
 
 <footer>
   <div class="wrap">
-    <p class="pulep">PULEP <span data-cfg="pulep"></span> · SOLO MAYORES DE 18 AÑOS</p>
-    <p><b data-cfg="productor"></b> presenta La Rasca Salinera. El exceso de alcohol es perjudicial para la salud.</p>
-    <p><a id="linkPolitica" href="#" target="_blank" rel="noopener">Aviso de privacidad</a><span> · </span><a href="./">Volver a La Rasca Salinera</a></p>
+    <p class="pulep">PULEP <span data-cfg="pulep"></span> · +18</p>
+    <p class="pie-txt">El exceso de alcohol es perjudicial para la salud.</p>
+    <p class="pie-txt">Presenta <b data-cfg="productor"></b> · <a id="linkPolitica" href="#" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="./">La Rasca Salinera</a></p>
   </div>
 </footer>
 
@@ -102,7 +101,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261203i"></script>
-<script src="js/app.js?v=20261203i" defer></script>
+<script src="evento.config.js?v=20261204k"></script>
+<script src="js/app.js?v=20261204k" defer></script>
 </body>
 </html>
