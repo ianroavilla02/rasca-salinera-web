@@ -363,8 +363,9 @@
       if (!disponible()) { revisar(); return; }
       var cuerpo = {
         evento: CFG.slug, nombre: f.nombre.trim(), celular: celularValido(f.celular), correo: f.correo.trim().toLowerCase(), municipio: f.municipio,
+        motivo: (f.motivo || "").trim().slice(0, 500),
         mayor_18: "si", acepta_bases: "si", autoriza_datos: "si", novedades: f.novedades ? "si" : "no", sigue_dugoent: "si",
-        autorizacion_version: "2026-12-02b", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
+        autorizacion_version: "2026-12-03", politica: CFG.politicaUrl ? new URL(CFG.politicaUrl, location.href).href : "", origen: fuente, tms: String(Date.now() - tAbierto), sitio: "",
         utm_content: utm.utm_content || "", utm_source: utm.utm_source || "", utm_medium: utm.utm_medium || "", utm_campaign: utm.utm_campaign || ""
       };
       if (!urlForm) {                                                    // solo servidor de pruebas sin receptor: se simula
@@ -396,37 +397,35 @@
     return { revisar: revisar };
   })();
 
-  // Cuña en el recuadro del formulario, con su sonido de fondo SIEMPRE.
-  // Los navegadores no dejan sonar un video antes de que la persona toque la página: arranca en silencio y el sonido
-  // (desde el principio de la cuña) entra con el primer toque, clic o tecla en cualquier parte. Los oyentes se quitan
-  // solo cuando el sonido de verdad arrancó. Con «reducir movimiento» no arranca solo: lo prende el botón.
+  // Sonido de fondo (la cuña, solo audio). Los navegadores no dejan sonar un audio antes de que la persona interactúe:
+  // arranca con el primer toque, clic, tecla o desplazamiento. Los oyentes se quitan solo cuando el sonido de verdad
+  // arrancó, así nunca se reproduce dos veces (un solo elemento <audio>). El botón lo silencia y lo vuelve a activar.
   (function () {
-    var v = $("#cunaVideo"), b = $("#cunaSonido");
-    if (!v || !b) return;
-    var quieto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-    var callado = false, yaSono = false;
-    function pintar() { var on = !v.muted && !v.paused; b.classList.toggle("on", on); b.textContent = on ? "Silenciar" : "Activar sonido"; }
-    function quitar() { eventos.forEach(function (t) { document.removeEventListener(t, toque, true); }); }
-    function intentar(origen) {
-      if (callado || (quieto && origen !== "boton")) return;
-      v.muted = false;
-      if (!yaSono) { try { v.currentTime = 0; } catch (e) {} }
-      var p = v.play();
-      var ok = function () { if (!v.muted && !v.paused) { yaSono = true; quitar(); } pintar(); };
-      if (p && p.then) p.then(ok, function () { v.muted = true; if (!quieto) v.play().catch(function () {}); pintar(); });
-      else ok();
+    var a = $("#cunaAudio"), b = $("#cunaSonido");
+    if (!a || !b) return;
+    var callado = false, yaSono = false, ultimo = 0;
+    var eventos = ["pointerdown", "touchend", "click", "keydown", "wheel", "scroll"];
+    function pintar() { var on = !a.paused; b.classList.toggle("on", on); b.textContent = on ? "Silenciar" : "Activar sonido"; }
+    function quitar() { eventos.forEach(function (t) { window.removeEventListener(t, toque, true); }); }
+    function intentar() {
+      if (callado || !a.paused) return;
+      var p = a.play();
+      if (p && p.then) p.then(function () { yaSono = true; quitar(); pintar(); }, pintar);
+      else { yaSono = !a.paused; if (yaSono) quitar(); pintar(); }
     }
-    var eventos = ["pointerdown", "touchend", "click", "keydown"];
-    function toque(e) { if (e.target === b || b.contains(e.target)) return; intentar("toque"); }
-    eventos.forEach(function (t) { document.addEventListener(t, toque, true); });
+    function toque(e) {
+      if (yaSono || (e.target && e.target.nodeType === 1 && (e.target === b || b.contains(e.target)))) return;
+      var t = Date.now(); if (t - ultimo < 400) return; ultimo = t;                 // el desplazamiento dispara muchos eventos
+      intentar();
+    }
+    eventos.forEach(function (t) { window.addEventListener(t, toque, { capture: true, passive: true }); });
     b.addEventListener("click", function () {
-      if (v.muted || v.paused) { callado = false; intentar("boton"); }
-      else { callado = true; v.muted = true; if (quieto) v.pause(); pintar(); }
+      if (a.paused) { callado = false; intentar(); }
+      else { callado = true; a.pause(); pintar(); }
     });
-    v.muted = true;
-    if (!quieto) v.play().catch(function () {});
-    intentar("inicio");
-    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else if (!quieto || !v.muted) v.play().catch(function () {}); });
+    a.addEventListener("play", pintar); a.addEventListener("pause", pintar);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) a.pause(); else if (yaSono && !callado) a.play().catch(function () {}); });
+    pintar();
   })();
 
     var intro = $("#intro"), introHecha = false;

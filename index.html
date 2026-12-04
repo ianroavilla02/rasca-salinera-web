@@ -23,8 +23,8 @@
   window.REVISION = /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[?&]revision\b/.test(location.search);
 })();
 </script>
-<link rel="stylesheet" href="css/estilo.css?v=20261203f">
-<link rel="stylesheet" href="css/pop.css?v=20261203f">
+<link rel="stylesheet" href="css/estilo.css?v=20261203h">
+<link rel="stylesheet" href="css/pop.css?v=20261203h">
 </head>
 <body class="pop">
 
@@ -39,26 +39,6 @@
 </div>
 
 <main>
-
-  <section class="franja" id="cuenta-bloque" aria-label="Cuenta regresiva">
-    <div class="franja-in">
-      <div class="franja-txt">
-        <p class="franja-linea" id="cuentaEb">Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.</p>
-        <h2 class="sr" id="cuentaTitulo">Cuenta regresiva</h2>
-      </div>
-      <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
-        <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
-        <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
-        <div class="cuenta-caja"><b id="cM">--</b><span>Min</span></div>
-        <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
-      </div>
-      <div class="franja-acc">
-        <button class="btn btn-oro btn-grande" type="button" data-abrir="dlgCompra">Comprar boleta</button>
-        <a class="btn btn-linea btn-grande" href="#registro">Registrarme gratis</a>
-      </div>
-      <p class="sr" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
-    </div>
-  </section>
 
   <section id="hero">
     <div class="trama-fondo" aria-hidden="true"></div>
@@ -78,9 +58,7 @@
       </div>
 
       <div class="reg" id="registro">
-        <div class="reg-video" aria-hidden="true">
-          <video id="cunaVideo" loop playsinline preload="auto" poster="assets/video/cuna-poster.webp"><source src="assets/video/cuna.mp4" type="video/mp4"></video>
-        </div>
+        <audio id="cunaAudio" loop preload="none" src="assets/audio/cuna.m4a"></audio>
         <div class="reg-fila"><p class="eb reg-eb">Lista de invitados</p><button class="reg-sonido" type="button" id="cunaSonido">Activar sonido</button></div>
         <h2 class="reg-tit" id="regTit">Nos llevamos a 50. ¿Va a ser uno de ellos? Regístrese</h2>
         <p class="reg-sub">Gratis y sin comprar boleta. <b>Cupo seguro solo para los primeros 50.</b> Cierra <span data-cfg="participe.cierreTexto"></span></p>
@@ -97,6 +75,7 @@
             <label class="c">Celular (WhatsApp)<input type="tel" name="celular" autocomplete="tel" inputmode="tel" required></label>
             <label class="c">Correo<input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
             <label class="c">Municipio<select name="municipio" id="regMun" autocomplete="address-level2" required><option value="">Escoja</option></select></label>
+            <label class="c c-motivo"><span>¿Por qué quiere ver a Jhonny Rivera y Jhon Alex Castaño? <span class="op">(opcional)</span></span><textarea name="motivo" id="regMotivo" rows="3" maxlength="500" aria-describedby="motivoAyuda"></textarea><small class="ayuda" id="motivoAyuda">Con esta respuesta escogemos a las 3 personas que conocerán a los artistas.</small></label>
             <div class="trampa" aria-hidden="true"><label>Sitio web<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
             <label class="check"><input type="checkbox" name="mayor" required><span>Soy mayor de 18 y acepto las <a href="#bases" data-bases>condiciones</a>.</span></label>
             <label class="check"><input type="checkbox" name="autoriza" required><span id="legalTxt">Autorizo a <span data-cfg="productor"></span> a usar mis datos (se guardan en Google) solo para esta lista y para contactarme sobre este evento (Ley 1581 de 2012). <a id="linkPolitica2" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
@@ -129,6 +108,26 @@
         </div>
         <p class="reg-pie"><a href="#bases" data-bases>Condiciones del registro</a></p>
       </div>
+
+    <section class="franja" id="cuenta-bloque" aria-label="Cuenta regresiva">
+      <div class="franja-in">
+        <div class="franja-txt">
+          <p class="franja-linea" id="cuentaEb">Sábado 5 de diciembre · Zipaquirá · Puertas 5:00 p. m.</p>
+          <h2 class="sr" id="cuentaTitulo">Cuenta regresiva</h2>
+        </div>
+        <div class="cuenta num" id="cuenta" role="timer" aria-label="Tiempo que falta">
+          <div class="cuenta-caja"><b id="cD">--</b><span>Días</span></div>
+          <div class="cuenta-caja"><b id="cH">--</b><span>Horas</span></div>
+          <div class="cuenta-caja"><b id="cM">--</b><span>Min</span></div>
+          <div class="cuenta-caja"><b id="cS">--</b><span>Seg</span></div>
+        </div>
+        <div class="franja-acc">
+          <button class="btn btn-oro btn-grande" type="button" data-abrir="dlgCompra">Comprar boleta</button>
+          <a class="btn btn-linea btn-grande" href="#registro">Registrarme gratis</a>
+        </div>
+        <p class="sr" id="cuentaPie">Cuenta regresiva para la Rasca Salinera.</p>
+      </div>
+    </section>
     </div>
   </section>
 
@@ -213,7 +212,7 @@
             <dt>Quién organiza</dt>
             <dd><span data-cfg="productor"></span>, productora de La Rasca Salinera (PULEP <span data-cfg="pulep"></span>).</dd>
             <dt>Cómo se registra</dt>
-            <dd>Paso 1: complete el formulario con nombre, celular, correo y municipio. Paso 2: siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es obligatorio y lo revisamos: sin ese paso, el registro no cuenta y no queda en la lista de invitados. Un registro por persona.</dd>
+            <dd>Paso 1: complete el formulario con nombre, celular, correo y municipio. También puede contarnos, si quiere, por qué desea ver a Jhonny Rivera y Jhon Alex Castaño: ese campo es opcional y no es necesario para registrarse. Paso 2: siga a <span data-cfg="participe.igDugoent"></span> en Instagram. Es obligatorio y lo revisamos: sin ese paso, el registro no cuenta y no queda en la lista de invitados. Un registro por persona.</dd>
             <dt>Costo</dt>
             <dd>Registrarse no tiene costo y no exige comprar boletas.</dd>
             <dt>Quién puede registrarse</dt>
@@ -224,10 +223,12 @@
             <dd data-cfg="participe.cortesias"></dd>
             <dt>Alcance del registro</dt>
             <dd>Las primeras 50 personas que completen los dos pasos, en el orden en que llegan los registros, tienen cortesía asegurada. Si alguna de ellas no sigue a <span data-cfg="participe.igDugoent"></span>, el cupo pasa a la siguiente de la lista. Dugoent puede dar cortesías adicionales a otras personas de la lista, según el aforo. Las cortesías se entregan el día del evento.</dd>
+            <dt>Conocer a los artistas</dt>
+            <dd>Con las respuestas a la pregunta opcional «¿Por qué quiere ver a Jhonny Rivera y Jhon Alex Castaño?» escogemos a 3 personas registradas para conocer a Jhonny Rivera y Jhon Alex Castaño. Nos comunicamos por WhatsApp con las 3 personas escogidas. Dejar la respuesta en blanco no afecta su registro en la lista de invitados.</dd>
             <dt>Cómo lo contactamos</dt>
             <dd>Por el WhatsApp o el correo que dejó en el registro.</dd>
             <dt>Sus datos</dt>
-            <dd>Su nombre, celular, correo y municipio se usan solo para el registro a la lista de invitados y para contactarlo por WhatsApp o correo sobre su cortesía y este evento. Se guardan en Google. Puede conocer, actualizar o suprimir sus datos y revocar la autorización según el <a id="linkPolitica3" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</dd>
+            <dd>Su nombre, celular, correo y municipio se usan solo para el registro a la lista de invitados y para contactarlo por WhatsApp o correo sobre su cortesía y este evento. Si responde la pregunta opcional sobre por qué quiere ver a los artistas, ese texto se usa solo para escoger a las 3 personas que los conocerán. Se guardan en Google. Puede conocer, actualizar o suprimir sus datos y revocar la autorización según el <a id="linkPolitica3" href="#" target="_blank" rel="noopener">Aviso de privacidad</a>.</dd>
           </dl>
     </div>
   </div>
@@ -251,7 +252,7 @@
 
 <noscript><p style="padding:20px;text-align:center">La Rasca Salinera · sábado 5 de diciembre · Gran Pabellón La Fraguita, Zipaquirá. Boletas por WhatsApp: 322 204 5398.</p></noscript>
 
-<script src="evento.config.js?v=20261203f"></script>
-<script src="js/app.js?v=20261203f" defer></script>
+<script src="evento.config.js?v=20261203h"></script>
+<script src="js/app.js?v=20261203h" defer></script>
 </body>
 </html>

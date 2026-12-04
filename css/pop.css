@@ -446,20 +446,15 @@ html.fx .rv.ya .eb{opacity:1;transform:rotate(var(--r,-2deg));transition:opacity
 .n-jhonny{left:4%;right:auto;bottom:14%;--r:-2.4deg}
 .n-jhon{right:4%;left:auto;bottom:14%;--r:2.2deg}
 
-/* la cuña encabeza el recuadro: el 16:9 se ve COMPLETO (sin textos ni botones encima) en cualquier ancho; debajo, el mismo cuadro
-   desenfocado queda detrás del formulario. El filete dorado marca el corte entre video y fondo */
+/* el sonido de fondo es solo audio (ver js/app.js) */
 .reg{isolation:isolate;overflow:hidden}
 .reg::before{z-index:-3}
-.reg::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(14,14,14,.55),rgba(14,14,14,.9) 45%),url(../assets/video/cuna-fondo.webp) center top/cover}
-.reg-video{position:relative;margin:-30px -18px 14px;aspect-ratio:16/9;border-bottom:4px solid var(--oro-vivo);background:#0e0e0e}
-.reg-video video{width:100%;height:100%;object-fit:contain;display:block}
 .reg-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .reg-sonido{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:2px solid var(--oro-vivo);border-radius:999px;background:rgba(14,14,14,.78);color:var(--oro-vivo);font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .reg-sonido::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
 .reg-sonido.on::before{width:10px;height:12px;border:0;border-left:3px solid;border-right:3px solid}
 .reg-sonido:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
 .reg input,.reg select{background:rgba(14,14,14,.78)}
-@media (min-width:900px){.reg-video{margin:-34px -30px 16px}}
 @media (min-width:900px){
   #hero .hero-grid{max-width:1480px;grid-template-columns:minmax(0,1fr) minmax(460px,560px) minmax(0,1fr);grid-template-areas:"izq reg der" ". panel .";align-items:start;gap:0 0}
   .duo{display:contents}
@@ -628,3 +623,29 @@ footer{font-size:14px}
 .pv-lista .pv-sin .btn:hover{background:#000}
 .aviso-ig b{text-transform:none;letter-spacing:0}
 @media (min-width:900px){.paso[data-paso="1"] .aviso-ig{grid-column:1 / -1}}
+
+
+/* ===== 2026-12-03 · formulario primero, la franja de cuenta regresiva debajo · sonido de fondo solo en audio ===== */
+.franja{grid-area:franja}
+.hero-grid{grid-template-areas:"reg" "franja" "duo"}
+#hero .franja{margin:14px calc(var(--g) * -1) 0;border-top:4px solid var(--oro-vivo)}
+.reg{padding-top:22px}
+@media (min-width:900px){
+  :root{--cab:0px}
+  #cuenta-bloque.franja{position:relative;top:auto}
+  #hero .franja{margin:0;border-top:4px solid var(--oro-vivo)}
+  #hero .hero-grid{grid-template-areas:"izq reg der" "franja franja franja"}
+  .reg{padding-top:30px}
+  html{scroll-padding-top:16px}
+}
+@media (min-width:900px) and (max-width:1099px){:root{--cab:0px}html{scroll-padding-top:16px}}
+
+/* ===== 2026-12-03 · campo opcional «motivo» (por qué quiere ver a los artistas) ===== */
+.reg textarea{width:100%;min-height:96px;padding:12px 14px;border-radius:12px;border:1px solid var(--filete-fuerte);background:rgba(14,14,14,.6);color:var(--crema);font:400 16px/1.45 var(--sans);letter-spacing:0;resize:vertical;display:block}
+.reg textarea:focus{outline:2px solid var(--oro-vivo);outline-offset:1px}
+.reg label.c-motivo{line-height:1.35;letter-spacing:.02em}
+.reg .c-motivo .op{font-weight:500;color:var(--champan)}
+.reg .c-motivo .ayuda{font:500 12.5px/1.4 var(--sans);letter-spacing:0;color:var(--champan)}
+@media (min-width:900px){
+  .paso[data-paso="1"] .c-motivo{grid-column:1 / -1}
+}
