@@ -75,15 +75,15 @@ window.EVENTO = {
   // Lista de invitados: registro para recibir cortesías el día del evento. Lo que va entre [CORCHETES] es un marcador y bloquea el registro en producción.
   participe: {
     activo: true,
-    // Cierre del registro: viernes 4 de diciembre, 11:59 p. m. (hora de Colombia)
-    cierre: "2026-12-04T23:59:00-05:00",
+    // Cierre del registro: sábado 5 de diciembre, 12:00 m. (hora de Colombia). Extendido por Ian el 2026-12-05
+    cierre: "2026-12-05T12:00:00-05:00",
     igDugoent: "@dugoent_producciones",
     igDugoentUrl: "https://www.instagram.com/dugoent_producciones/",
     // Qué se entrega: cortesía asegurada a los primeros 50 por orden de registro; la localidad no se promete
     cortesias: "Cortesía asegurada para las primeras 50 personas con el registro completo. La localidad la define Dugoent según el aforo.",
-    cierreTexto: "el viernes 4 de diciembre a las 11:59 p. m.",
+    cierreTexto: "hoy, sábado 5 de diciembre, a las 12:00 del mediodía.",
     // Avisos a quienes reciben cortesía: dos momentos
-    avisoTexto: "El sábado 5 de diciembre antes de las 10:00 a. m.",
+    avisoTexto: "Hoy, después del cierre,",
     // Receptor de los registros (Google Apps Script): tools/apps-script-registro.gs. Vacío = el formulario no envía.
     formUrl: "https://script.google.com/macros/s/AKfycbwRkp9OCeYyyHsfZSpCgXRhu7Uma-g_Qw6FFrwAbuUHn5wKu2-BRLPZcaTLBgftIDJ04w/exec"
   },
